@@ -93,7 +93,7 @@ export default function LoginForm() {
       const supabase = createClient();
 
       // AUTENTICAR NO SUPABASE
-      const { error } = await supabase.auth.signInWithPassword({
+      const { data, error } = await supabase.auth.signInWithPassword({
         email,
         password: senha,
       });
@@ -126,6 +126,11 @@ export default function LoginForm() {
         }
       } catch {
         // O login não depende do armazenamento local.
+      }
+
+      if (data.user?.user_metadata.account_type === "cliente") {
+        window.location.replace("/cliente");
+        return;
       }
 
       // LOGIN REALIZADO
