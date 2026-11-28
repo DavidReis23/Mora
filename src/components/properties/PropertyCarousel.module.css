@@ -1,0 +1,18 @@
+.carousel {
+    width: 100%;
+    margin-top: 32px;
+    margin-bottom: 32px;
+}
+
+.carousel h2 {
+    font-size: 21px;
+    font-weight: 700;
+    color: #17233b;
+    margin-bottom: 12px;
+}
+
+.track {
+    display: flex;
+    gap: 16px;
+    overflow: hidden;
+}
