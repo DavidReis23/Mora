@@ -1,0 +1,74 @@
+.categories {
+    width: 100%;
+    margin-top: 32px;
+    margin-bottom: 32px;
+}
+
+.categories h2 {
+    font-size: 21px;
+    font-weight: 700;
+    color: #17233b;
+    margin-bottom: 16px;
+}
+
+.categoryList {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 16px;
+}
+
+.categoryButton {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+    min-height: 48px;
+    padding: 10px 12px;
+
+    background: #ffffff;
+    color: #12458f;
+
+    border: 1px solid #dbe3ef;
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.categoryButton:hover {
+    background: #f0f5fc;
+    border-color: #12458f;
+}
+
+.categoryButton.active {
+    background: #12458f;
+    color: #ffffff;
+    border-color: #12458f;
+}
+
+@media (max-width: 900px) {
+    .categoryList {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .categoryList {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .categoryButton {
+        min-height: 44px;
+        padding: 10px 8px;
+        font-size: 13px;
+    }
+}

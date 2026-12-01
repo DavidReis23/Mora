@@ -1,4 +1,7 @@
 .carousel {
+    --carousel-visible: 3;
+    --carousel-gap: 16px;
+
     width: 100%;
     margin-top: 32px;
     margin-bottom: 32px;
@@ -11,8 +14,145 @@
     margin-bottom: 12px;
 }
 
-.track {
-    display: flex;
-    gap: 16px;
+.carouselWrapper {
+    position: relative;
+    width: 100%;
+}
+
+.viewport {
+    width: 100%;
     overflow: hidden;
+    border-radius: 16px;
+}
+
+.track {
+    --slide-step: calc((100% + var(--carousel-gap)) / var(--carousel-visible));
+
+    display: flex;
+    gap: var(--carousel-gap);
+    width: 100%;
+
+    transform: translateX(calc(-1 * var(--slide-step)));
+    transition: none;
+}
+
+.track.forward {
+    transform: translateX(calc(-2 * var(--slide-step)));
+    transition: transform 0.45s ease-in-out;
+}
+
+.track.backward {
+    transform: translateX(0);
+    transition: transform 0.45s ease-in-out;
+}
+
+.prevButton,
+.nextButton {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #ffffff;
+    color: #12458f;
+    border: 1px solid #dbe3ef;
+    border-radius: 50%;
+
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.prevButton {
+    left: -21px;
+}
+
+.nextButton {
+    right: -21px;
+}
+
+.prevButton:hover,
+.nextButton:hover {
+    background: #12458f;
+    color: #ffffff;
+}
+
+.indicators {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+
+    border: none;
+    border-radius: 20px;
+    background: #c5d1df;
+
+    cursor: pointer;
+    transition: width 0.3s ease, background 0.3s ease;
+}
+
+.dot.active {
+    width: 24px;
+    background: #12458f;
+}
+
+@media (max-width: 900px) {
+    .carousel {
+        --carousel-visible: 2;
+    }
+
+    .prevButton {
+        left: -10px;
+    }
+
+    .nextButton {
+        right: -10px;
+    }
+}
+
+@media (max-width: 600px) {
+    .carousel {
+        --carousel-visible: 1;
+    }
+
+    .prevButton,
+    .nextButton {
+        width: 36px;
+        height: 36px;
+    }
+
+    .prevButton {
+        left: 8px;
+    }
+
+    .nextButton {
+        right: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .track.forward,
+    .track.backward {
+        transition-duration: 1ms;
+    }
+
+    .dot,
+    .prevButton,
+    .nextButton {
+        transition: none;
+    }
 }

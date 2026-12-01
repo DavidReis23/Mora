@@ -2,6 +2,8 @@ import type { PropertyFilterValues } from "@/types/propertyFilter";
 import FilterSelect from "./FilterSelect";
 import CurrencyInput from "./CurrencyInput";
 
+import { SlidersHorizontal } from "lucide-react";
+
 import styles from "./PropertyFilters.module.css";
 
 type PropertyFiltersProps = {
@@ -39,11 +41,12 @@ export default function PropertyFilters({
     <section className={styles.panel} aria-labelledby="filters-title">
       <div className={styles.heading}>
         <div>
-          <h2 id="filters-title">Encontre seu imóvel</h2>
-          <p>
-            Utilize os filtros para encontrar oportunidades que combinam com
-            você.
-          </p>
+          <h2 id="filters-title">
+            <SlidersHorizontal size={20} />
+            Filtros
+          </h2>
+
+          <p>Refine sua busca por imóveis.</p>
         </div>
 
         <button type="button" className={styles.clearButton} onClick={onClear}>

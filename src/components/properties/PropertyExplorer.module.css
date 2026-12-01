@@ -1,0 +1,147 @@
+.explorer {
+    width: 100%;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+
+    align-items: start;
+    gap: 24px;
+}
+
+.filtersContainer {
+    width: 100%;
+    min-width: 0;
+}
+
+.filterPanel {
+    width: 100%;
+}
+
+.toggleFilters {
+    display: none;
+
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 16px;
+
+    align-items: center;
+    gap: 10px;
+
+    background: #ffffff;
+    color: #12458f;
+
+    border: 1px solid #12458f;
+    border-radius: 10px;
+
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease;
+}
+
+.toggleFilters span {
+    flex: 1;
+    text-align: left;
+}
+
+.toggleFilters svg {
+    flex-shrink: 0;
+}
+
+.toggleFilters:hover {
+    background: #f0f5fc;
+}
+
+.toggleFilters:focus-visible {
+    outline: 2px solid #12458f;
+    outline-offset: 3px;
+}
+
+.results {
+    min-width: 0;
+    width: 100%;
+}
+
+.resultsHeading {
+    margin-bottom: 20px;
+}
+
+.resultsHeading h2 {
+    font-size: 21px;
+    font-weight: 700;
+    color: #17233b;
+
+    margin-bottom: 6px;
+}
+
+.resultsHeading p {
+    font-size: 14px;
+    color: #64748b;
+}
+
+.propertyGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 16px;
+}
+
+@media (max-width: 1100px) {
+    .propertyGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .layout {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .toggleFilters {
+        display: flex;
+    }
+
+    .filterPanel {
+        display: none;
+    }
+
+    .filterPanelOpen {
+        display: block;
+        margin-top: 12px;
+    }
+
+    .propertyGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .layout {
+        gap: 20px;
+    }
+
+    .propertyGrid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .resultsHeading {
+        margin-bottom: 16px;
+    }
+
+    .resultsHeading h2 {
+        font-size: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .toggleFilters {
+        transition: none;
+    }
+}

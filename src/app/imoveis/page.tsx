@@ -1,6 +1,8 @@
 ﻿import styles from "./page.module.css";
+
 import Header from "@/components/layout/Header";
 import PropertyCarousel from "@/components/properties/PropertyCarousel";
+import PropertyExplorer from "@/components/properties/PropertyExplorer";
 
 export default function PropertiesPage() {
   return (
@@ -14,6 +16,8 @@ export default function PropertiesPage() {
         </section>
 
         <PropertyCarousel />
+
+        <PropertyExplorer />
       </main>
     </>
   );
