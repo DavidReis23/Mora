@@ -1,59 +1,29 @@
+import Link from "next/link";
+
+import { Heart, MessageCircle } from "lucide-react";
+
 import type { Property } from "@/types/property";
+
+import {
+  typeLabels,
+  purposeLabels,
+  propertyImages,
+  formatPrice,
+} from "@/lib/properties/presentation";
+
+import PropertyAdvertiser from "./PropertyAdvertiser";
+
 import styles from "./PropertyCard.module.css";
 
 type PropertyCardProps = {
   property: Property;
+  showActions?: boolean;
 };
 
-/* NOMES DOS TIPOS DE IMÓVEIS */
-
-const typeLabels: Record<Property["type"], string> = {
-  casa: "Casa",
-  apartamento: "Apartamento",
-  terreno: "Terreno",
-  chacara: "Chácara",
-  espaco_eventos: "Espaço para eventos",
-};
-
-/* FINALIDADES DOS IMÓVEIS */
-
-const purposeLabels: Record<Property["purpose"], string> = {
-  venda: "Venda",
-  aluguel: "Aluguel",
-  evento: "Locação para eventos",
-};
-
-/* FOTOGRAFIAS ILUSTRATIVAS */
-
-const propertyImages: Record<Property["type"], string> = {
-  casa: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=85",
-
-  apartamento:
-    "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85",
-
-  terreno:
-    "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=85",
-
-  chacara:
-    "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1000&q=85",
-
-  espaco_eventos:
-    "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1000&q=85",
-};
-
-/* FORMATAÇÃO DOS PREÇOS */
-
-function formatPrice(price: number) {
-  return new Intl.NumberFormat("pt-BR", {
-    style: "currency",
-    currency: "BRL",
-    maximumFractionDigits: 0,
-  }).format(price);
-}
-
-/* COMPONENTE DO CARTÃO */
-
-export default function PropertyCard({ property }: PropertyCardProps) {
+export default function PropertyCard({
+  property,
+  showActions = false,
+}: PropertyCardProps) {
   const priceSuffix =
     property.priceUnit === "mes"
       ? "/mês"
@@ -65,18 +35,13 @@ export default function PropertyCard({ property }: PropertyCardProps) {
 
   return (
     <article className={styles.card}>
-      {/* FOTO DO IMÓVEL */}
       <div className={styles.imageArea}>
-        <div
-          role="img"
-          aria-label={`Foto ilustrativa de ${typeLabels[property.type]}`}
+        <Link
+          href={`/imoveis/${property.id}`}
+          aria-label={`Ver detalhes de ${property.title}`}
+          className={styles.imageLink}
           style={{
-            position: "absolute",
-            inset: 0,
             backgroundImage: `url("${imageUrl}")`,
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-            backgroundRepeat: "no-repeat",
           }}
         />
 
@@ -84,38 +49,70 @@ export default function PropertyCard({ property }: PropertyCardProps) {
           {purposeLabels[property.purpose]}
         </span>
 
+        {showActions && (
+          <Link
+            href="/login"
+            className={styles.favoriteButton}
+            aria-label={`Favoritar ${property.title}`}
+            title="Favoritar imóvel"
+          >
+            <Heart size={20} />
+          </Link>
+        )}
+
         <span className={styles.imageLabel}>Imagem ilustrativa</span>
       </div>
 
-      {/* INFORMAÇÕES DO IMÓVEL */}
       <div className={styles.content}>
         <span className={styles.type}>{typeLabels[property.type]}</span>
 
-        <h2 className={styles.title}>{property.title}</h2>
+        <h2 className={styles.title}>
+          <Link href={`/imoveis/${property.id}`} className={styles.titleLink}>
+            {property.title}
+          </Link>
+        </h2>
 
         <p className={styles.location}>
           {property.neighborhood} · {property.city} - {property.state}
         </p>
 
-        {/* CARACTERÍSTICAS */}
         <div className={styles.details}>
           <span>{property.area} m²</span>
 
           {property.bedrooms !== undefined && (
-            <span>{property.bedrooms} quartos</span>
+            <span>
+              {property.bedrooms}{" "}
+              {property.bedrooms === 1 ? "quarto" : "quartos"}
+            </span>
           )}
 
           {property.bathrooms !== undefined && (
-            <span>{property.bathrooms} banheiros</span>
+            <span>
+              {property.bathrooms}{" "}
+              {property.bathrooms === 1 ? "banheiro" : "banheiros"}
+            </span>
           )}
         </div>
 
-        {/* PREÇO */}
         <div className={styles.price}>
           <strong>{formatPrice(property.price)}</strong>
 
           <span>{priceSuffix}</span>
         </div>
+
+        {showActions && (
+          <div className={styles.actions}>
+            {property.advertiser && (
+              <PropertyAdvertiser advertiser={property.advertiser} />
+            )}
+
+            <Link href="/login" className={styles.messageButton}>
+              <MessageCircle size={17} />
+
+              <span>Enviar mensagem</span>
+            </Link>
+          </div>
+        )}
       </div>
     </article>
   );

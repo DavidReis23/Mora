@@ -3,68 +3,28 @@
 import { useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-import styles from "./PropertyCarousel.module.css";
+import { properties } from "@/constants/properties";
+
+import { propertyImages, purposeLabels } from "@/lib/properties/presentation";
+
 import FeaturedPropertyCard from "./FeaturedPropertyCard";
 
-const featuredProperties = [
-  {
-    id: 1,
-    title: "Casa residencial no Centro",
-    image: "/casa.png",
-    purpose: "Venda",
-    location: "Tauá, CE",
-    price: 280000,
-    area: 130,
-  },
-  {
-    id: 2,
-    title: "Terreno",
-    image: "/casa.png",
-    purpose: "Venda",
-    location: "Tauá, CE",
-    price: 280000,
-    area: 130,
-  },
-  {
-    id: 3,
-    title: "Chácara",
-    image: "/casa.png",
-    purpose: "Venda",
-    location: "Tauá, CE",
-    price: 280000,
-    area: 130,
-  },
-  {
-    id: 4,
-    title: "Apartamento no Centro",
-    image: "/casa.png",
-    purpose: "Aluguel",
-    location: "Tauá, CE",
-    price: 1200,
-    area: 85,
-  },
-  {
-    id: 5,
-    title: "Casa com piscina",
-    image: "/casa.png",
-    purpose: "Venda",
-    location: "Tauá, CE",
-    price: 450000,
-    area: 210,
-  },
-  {
-    id: 6,
-    title: "Ponto comercial",
-    image: "/casa.png",
-    purpose: "Aluguel",
-    location: "Tauá, CE",
-    price: 1800,
-    area: 100,
-  },
-];
+import styles from "./PropertyCarousel.module.css";
+
+const featuredProperties = properties.slice(0, 6).map((property) => ({
+  id: property.id,
+  title: property.title,
+  image: propertyImages[property.type],
+  purpose: purposeLabels[property.purpose],
+  location: `${property.city}, ${property.state}`,
+  price: property.price,
+  priceUnit: property.priceUnit,
+  area: property.area,
+}));
 
 export default function PropertyCarousel() {
   const [currentIndex, setCurrentIndex] = useState(0);
+
   const [direction, setDirection] = useState<-1 | 0 | 1>(0);
 
   useEffect(() => {
@@ -151,6 +111,8 @@ export default function PropertyCarousel() {
                 location={property.location}
                 price={property.price}
                 area={property.area}
+                priceUnit={property.priceUnit}
+                href={`/imoveis/${property.id}`}
               />
             ))}
           </div>
@@ -165,6 +127,7 @@ export default function PropertyCarousel() {
           <ChevronRight size={24} />
         </button>
       </div>
+
       <div className={styles.indicators}>
         {featuredProperties.map((property, index) => (
           <button

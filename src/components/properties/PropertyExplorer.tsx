@@ -2,10 +2,22 @@
 
 import { useState } from "react";
 
-import { SlidersHorizontal, ChevronDown, ChevronUp } from "lucide-react";
+import {
+  SlidersHorizontal,
+  ChevronDown,
+  ChevronUp,
+  SearchX,
+} from "lucide-react";
 
 import type { PropertyFilterValues } from "@/types/propertyFilter";
+
 import { properties } from "@/constants/properties";
+import { nearbyCities } from "@/constants/nearbyCities";
+
+import {
+  filterProperties,
+  hasInvalidPriceRange,
+} from "@/lib/properties/filterProperties";
 
 import PropertyCategories from "./PropertyCategories";
 import PropertyFilters from "./PropertyFilters";
@@ -24,20 +36,32 @@ const initialFilters: PropertyFilterValues = {
   includeNearby: false,
 };
 
-const cities = [...new Set(properties.map((property) => property.city))];
+const cities = [...new Set(properties.map((property) => property.city))].sort(
+  (a, b) => a.localeCompare(b, "pt-BR"),
+);
 
 export default function PropertyExplorer() {
   const [filters, setFilters] = useState<PropertyFilterValues>(initialFilters);
 
   const [filtersOpen, setFiltersOpen] = useState(false);
 
+  const nearby =
+    filters.includeNearby && filters.city
+      ? (nearbyCities[filters.city] ?? [])
+      : [];
+
   const neighborhoods = [
     ...new Set(
       properties
-        .filter((property) => !filters.city || property.city === filters.city)
+        .filter(
+          (property) =>
+            !filters.city ||
+            property.city === filters.city ||
+            nearby.includes(property.city),
+        )
         .map((property) => property.neighborhood),
     ),
-  ];
+  ].sort((a, b) => a.localeCompare(b, "pt-BR"));
 
   function handleChange(values: Partial<PropertyFilterValues>) {
     setFilters((previous) => ({
@@ -54,14 +78,16 @@ export default function PropertyExplorer() {
     setFiltersOpen((previous) => !previous);
   }
 
-  const invalidPriceRange =
-    filters.minPrice !== "" &&
-    filters.maxPrice !== "" &&
-    Number(filters.minPrice) > Number(filters.maxPrice);
+  const invalidPriceRange = hasInvalidPriceRange(filters);
+
+  const filteredProperties = filterProperties(properties, filters);
 
   return (
     <div className={styles.explorer}>
-      <PropertyCategories />
+      <PropertyCategories
+        selectedCategory={filters.type}
+        onChange={(type) => handleChange({ type })}
+      />
 
       <div className={styles.layout}>
         <div className={styles.filtersContainer}>
@@ -100,14 +126,41 @@ export default function PropertyExplorer() {
           <div className={styles.resultsHeading}>
             <h2>Imóveis disponíveis</h2>
 
-            <p>{properties.length} imóveis encontrados</p>
+            <p aria-live="polite">
+              {filteredProperties.length}{" "}
+              {filteredProperties.length === 1
+                ? "imóvel encontrado"
+                : "imóveis encontrados"}
+            </p>
           </div>
 
-          <div className={styles.propertyGrid}>
-            {properties.map((property) => (
-              <PropertyCard key={property.id} property={property} />
-            ))}
-          </div>
+          {filteredProperties.length > 0 ? (
+            <div className={styles.propertyGrid}>
+              {filteredProperties.map((property) => (
+                <PropertyCard
+                  key={property.id}
+                  property={property}
+                  showActions
+                />
+              ))}
+            </div>
+          ) : (
+            <div className={styles.emptyState}>
+              <SearchX size={40} strokeWidth={1.5} />
+
+              <h3>Nenhum imóvel encontrado</h3>
+
+              <p>
+                {invalidPriceRange
+                  ? "Corrija os valores de preço para continuar."
+                  : "Tente alterar os filtros ou ampliar sua pesquisa."}
+              </p>
+
+              <button type="button" onClick={handleClear}>
+                Limpar filtros
+              </button>
+            </div>
+          )}
         </section>
       </div>
     </div>

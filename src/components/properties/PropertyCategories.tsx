@@ -1,7 +1,5 @@
 "use client";
 
-import { useState } from "react";
-
 import {
   LayoutGrid,
   House,
@@ -9,46 +7,67 @@ import {
   LandPlot,
   Trees,
   Store,
+  CalendarDays,
+  type LucideIcon,
 } from "lucide-react";
+
+import type { PropertyFilterValues } from "@/types/propertyFilter";
 
 import styles from "./PropertyCategories.module.css";
 
-const categories = [
+type PropertyCategoriesProps = {
+  selectedCategory: PropertyFilterValues["type"];
+  onChange: (category: PropertyFilterValues["type"]) => void;
+};
+
+type Category = {
+  id: PropertyFilterValues["type"];
+  label: string;
+  icon: LucideIcon;
+};
+
+const categories: Category[] = [
   {
-    id: "todos",
+    id: "",
     label: "Todos",
     icon: LayoutGrid,
   },
   {
-    id: "casas",
+    id: "casa",
     label: "Casas",
     icon: House,
   },
   {
-    id: "apartamentos",
+    id: "apartamento",
     label: "Apartamentos",
     icon: Building2,
   },
   {
-    id: "terrenos",
+    id: "terreno",
     label: "Terrenos",
     icon: LandPlot,
   },
   {
-    id: "chacaras",
+    id: "chacara",
     label: "Chácaras",
     icon: Trees,
   },
   {
-    id: "comerciais",
+    id: "comercial",
     label: "Comerciais",
     icon: Store,
   },
+  {
+    id: "espaco_eventos",
+    label: "Eventos",
+    icon: CalendarDays,
+  },
 ];
 
-export default function PropertyCategories() {
-  const [selectedCategory, setSelectedCategory] = useState("todos");
-
+export default function PropertyCategories({
+  selectedCategory,
+  onChange,
+}: PropertyCategoriesProps) {
   return (
     <section className={styles.categories}>
       <h2>Categorias de imóveis</h2>
@@ -64,7 +83,7 @@ export default function PropertyCategories() {
               className={`${styles.categoryButton} ${
                 selectedCategory === category.id ? styles.active : ""
               }`}
-              onClick={() => setSelectedCategory(category.id)}
+              onClick={() => onChange(category.id)}
               aria-pressed={selectedCategory === category.id}
             >
               <Icon size={20} />

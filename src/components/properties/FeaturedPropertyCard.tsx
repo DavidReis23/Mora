@@ -1,5 +1,8 @@
-import styles from "./FeaturedPropertyCard.module.css";
+import Link from "next/link";
 
+import { formatPrice } from "@/lib/properties/presentation";
+
+import styles from "./FeaturedPropertyCard.module.css";
 interface FeaturedPropertyCardProps {
   title: string;
   image: string;
@@ -7,6 +10,8 @@ interface FeaturedPropertyCardProps {
   location: string;
   price: number;
   area: number;
+  href: string;
+  priceUnit?: "mes" | "diaria";
 }
 
 export default function FeaturedPropertyCard({
@@ -16,15 +21,24 @@ export default function FeaturedPropertyCard({
   location,
   price,
   area,
+  href,
+  priceUnit,
 }: FeaturedPropertyCardProps) {
+  const priceSuffix =
+    priceUnit === "mes" ? "/mês" : priceUnit === "diaria" ? "/diária" : "";
+
   return (
     <article
       className={styles.card}
       style={{
         backgroundImage: `
-      linear-gradient(to top, rgba(7, 22, 38, 0.95), transparent),
-      url("${image}")
-    `,
+          linear-gradient(
+            to top,
+            rgba(7, 22, 38, 0.95),
+            transparent
+          ),
+          url("${image}")
+        `,
       }}
     >
       <span className={styles.badge}>Em destaque</span>
@@ -37,13 +51,16 @@ export default function FeaturedPropertyCard({
         <h3>{title}</h3>
 
         <p>
-          {price.toLocaleString("pt-BR", {
-            style: "currency",
-            currency: "BRL",
-          })}{" "}
-          · {area} m²
+          {formatPrice(price)}
+          {priceSuffix} · {area} m²
         </p>
       </div>
+
+      <Link
+        href={href}
+        className={styles.cardLink}
+        aria-label={`Ver detalhes de ${title}`}
+      />
     </article>
   );
 }

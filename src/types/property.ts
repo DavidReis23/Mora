@@ -3,9 +3,16 @@ export type PropertyType =
   | "apartamento"
   | "terreno"
   | "chacara"
-  | "espaco_eventos";
+  | "espaco_eventos"
+  | "comercial";
 
 export type PropertyPurpose = "venda" | "aluguel" | "evento";
+
+export interface PropertyAdvertiser {
+  name: string;
+  initials: string;
+  logo?: string;
+}
 
 export interface Property {
   id: string;
@@ -23,4 +30,6 @@ export interface Property {
   area: number;
   bedrooms?: number;
   bathrooms?: number;
+
+  advertiser?: PropertyAdvertiser;
 }

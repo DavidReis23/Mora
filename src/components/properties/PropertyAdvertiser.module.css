@@ -1,0 +1,50 @@
+.advertiser {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+
+    overflow: hidden;
+    border-radius: 50%;
+
+    background: #eaf1fb;
+    color: #12458f;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.information {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 3px;
+}
+
+.information strong {
+    color: #17233b;
+    font-size: 12px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.information span {
+    color: #64748b;
+    font-size: 11px;
+}

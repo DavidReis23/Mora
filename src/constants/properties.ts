@@ -1,5 +1,20 @@
 import type { Property } from "@/types/property";
 
+const advertiserA = {
+  name: "Horizonte Imóveis (demo)",
+  initials: "HI",
+};
+
+const advertiserB = {
+  name: "Morada Imóveis (demo)",
+  initials: "MI",
+};
+
+const advertiserC = {
+  name: "Sertão Imóveis (demo)",
+  initials: "SI",
+};
+
 export const properties: Property[] = [
   {
     id: "1",
@@ -13,6 +28,7 @@ export const properties: Property[] = [
     area: 130,
     bedrooms: 3,
     bathrooms: 2,
+    advertiser: advertiserA,
   },
   {
     id: "2",
@@ -27,6 +43,7 @@ export const properties: Property[] = [
     area: 75,
     bedrooms: 2,
     bathrooms: 1,
+    advertiser: advertiserB,
   },
   {
     id: "3",
@@ -38,6 +55,7 @@ export const properties: Property[] = [
     neighborhood: "Bairro demonstrativo",
     price: 85000,
     area: 250,
+    advertiser: advertiserA,
   },
   {
     id: "4",
@@ -52,6 +70,7 @@ export const properties: Property[] = [
     area: 1500,
     bedrooms: 3,
     bathrooms: 2,
+    advertiser: advertiserC,
   },
   {
     id: "5",
@@ -66,6 +85,7 @@ export const properties: Property[] = [
     area: 95,
     bedrooms: 2,
     bathrooms: 1,
+    advertiser: advertiserB,
   },
   {
     id: "6",
@@ -79,5 +99,19 @@ export const properties: Property[] = [
     priceUnit: "diaria",
     area: 1200,
     bathrooms: 3,
+    advertiser: advertiserC,
+  },
+  {
+    id: "7",
+    title: "Ponto comercial",
+    type: "comercial",
+    purpose: "aluguel",
+    city: "Tauá",
+    state: "CE",
+    neighborhood: "Centro",
+    price: 1800,
+    priceUnit: "mes",
+    area: 100,
+    advertiser: advertiserA,
   },
 ];

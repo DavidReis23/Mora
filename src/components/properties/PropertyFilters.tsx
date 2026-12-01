@@ -26,6 +26,7 @@ const typeOptions = [
   { value: "apartamento", label: "Apartamento" },
   { value: "terreno", label: "Terreno" },
   { value: "chacara", label: "Chácara" },
+  { value: "comercial", label: "Comercial" },
   { value: "espaco_eventos", label: "Espaço para eventos" },
 ];
 

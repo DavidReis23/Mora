@@ -91,6 +91,67 @@
     gap: 16px;
 }
 
+.emptyState {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+    min-height: 300px;
+    padding: 32px 20px;
+
+    background: #ffffff;
+    border: 1px dashed #dbe3ef;
+    border-radius: 12px;
+
+    text-align: center;
+}
+
+.emptyState svg {
+    color: #94a3b8;
+}
+
+.emptyState h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #17233b;
+}
+
+.emptyState p {
+    max-width: 320px;
+
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.emptyState button {
+    margin-top: 8px;
+    padding: 10px 18px;
+
+    background: #12458f;
+    color: #ffffff;
+
+    border: none;
+    border-radius: 8px;
+
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.emptyState button:hover {
+    background: #0d3673;
+}
+
+.emptyState button:focus-visible {
+    outline: 2px solid #12458f;
+    outline-offset: 3px;
+}
+
 @media (max-width: 1100px) {
     .propertyGrid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
