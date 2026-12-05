@@ -22,3 +22,38 @@
     margin-top: 5px;
     color: #53657c;
 }
+
+.favoriteButton,
+.messageButton {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.favoriteButton:disabled,
+.messageButton:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+.favoriteButton[aria-busy="true"] svg,
+.messageButton[aria-busy="true"] svg {
+    animation: authenticationLoading 0.8s linear infinite;
+}
+
+@keyframes authenticationLoading {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .favoriteButton[aria-busy="true"] svg,
+    .messageButton[aria-busy="true"] svg {
+        animation: none;
+    }
+}

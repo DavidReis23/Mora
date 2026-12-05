@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { Heart, MessageCircle } from "lucide-react";
+import PropertyActionButton from "./PropertyActionButton";
 
 import type { Property } from "@/types/property";
 
@@ -50,14 +50,12 @@ export default function PropertyCard({
         </span>
 
         {showActions && (
-          <Link
-            href="/login"
+          <PropertyActionButton
+            action="favorite"
+            propertyTitle={property.title}
             className={styles.favoriteButton}
-            aria-label={`Favoritar ${property.title}`}
-            title="Favoritar imóvel"
-          >
-            <Heart size={20} />
-          </Link>
+            iconOnly
+          />
         )}
 
         <span className={styles.imageLabel}>Imagem ilustrativa</span>
@@ -106,11 +104,11 @@ export default function PropertyCard({
               <PropertyAdvertiser advertiser={property.advertiser} />
             )}
 
-            <Link href="/login" className={styles.messageButton}>
-              <MessageCircle size={17} />
-
-              <span>Enviar mensagem</span>
-            </Link>
+            <PropertyActionButton
+              action="message"
+              propertyTitle={property.title}
+              className={styles.messageButton}
+            />
           </div>
         )}
       </div>

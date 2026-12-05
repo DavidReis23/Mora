@@ -2,15 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import {
-  ArrowLeft,
-  MapPin,
-  Maximize,
-  BedDouble,
-  Bath,
-  Heart,
-  MessageCircle,
-} from "lucide-react";
+import { ArrowLeft, MapPin, Maximize, BedDouble, Bath } from "lucide-react";
 
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -20,6 +12,7 @@ import PropertyAdvertiser from "@/components/properties/PropertyAdvertiser";
 import PropertyGallery from "@/components/properties/PropertyGallery";
 
 import { properties } from "@/constants/properties";
+import PropertyActionButton from "@/components/properties/PropertyActionButton";
 
 import {
   typeLabels,
@@ -199,15 +192,17 @@ async function PropertyDetails({ params }: PropertyPageProps) {
           )}
 
           <div className={styles.contactActions}>
-            <Link href="/login" className={styles.messageButton}>
-              <MessageCircle size={20} />
-              Enviar mensagem
-            </Link>
+            <PropertyActionButton
+              action="message"
+              propertyTitle={property.title}
+              className={styles.messageButton}
+            />
 
-            <Link href="/login" className={styles.favoriteButton}>
-              <Heart size={20} />
-              Favoritar imóvel
-            </Link>
+            <PropertyActionButton
+              action="favorite"
+              propertyTitle={property.title}
+              className={styles.favoriteButton}
+            />
           </div>
 
           <p className={styles.contactHint}>
