@@ -1,0 +1,355 @@
+.gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.mainImage {
+    position: relative;
+
+    width: 100%;
+    height: 420px;
+
+    overflow: hidden;
+    border-radius: 16px;
+
+    background: #e9eef5;
+}
+
+
+.viewport {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    touch-action: pan-y pinch-zoom;
+}
+
+.track {
+    display: flex;
+
+    width: 100%;
+    height: 100%;
+
+    transition: none;
+}
+
+.moving {
+    transition: transform 0.45s ease-in-out;
+}
+
+.slide {
+    position: relative;
+
+    flex: 0 0 100%;
+
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+
+    overflow: hidden;
+}
+
+.image {
+    object-fit: cover;
+    object-position: center;
+}
+
+.containedImage {
+    object-fit: contain;
+    object-position: center;
+}
+
+.imageButton {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 0;
+
+    border: none;
+    background: transparent;
+
+    cursor: zoom-in;
+}
+
+.navButton {
+    position: absolute;
+    top: 50%;
+    z-index: 3;
+
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 48px;
+
+    background: rgba(255, 255, 255, 0.95);
+    color: #12458f;
+
+    border: 1px solid #dbe4f0;
+    border-radius: 50%;
+
+    cursor: pointer;
+
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+.navButton:hover {
+    background: #12458f;
+    color: #ffffff;
+}
+
+.prevButton {
+    left: 14px;
+}
+
+.nextButton {
+    right: 14px;
+}
+
+.topActions {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 4;
+}
+
+.iconButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    background: rgba(255, 255, 255, 0.96);
+    color: #12458f;
+
+    border: 1px solid #dbe4f0;
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+.iconButton:hover {
+    background: #12458f;
+    color: #ffffff;
+}
+
+.counter {
+    position: absolute;
+    left: 14px;
+    bottom: 14px;
+    z-index: 4;
+
+    padding: 8px 14px;
+
+    background: rgba(15, 23, 42, 0.75);
+    color: #ffffff;
+
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    pointer-events: none;
+}
+
+.imageLabel {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    z-index: 4;
+
+    padding: 8px 12px;
+
+    background: rgba(15, 23, 42, 0.65);
+    color: #ffffff;
+
+    border-radius: 8px;
+
+    font-size: 12px;
+
+    pointer-events: none;
+}
+
+.thumbnails {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+
+    padding: 3px;
+
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+.thumbnail {
+    flex: 0 0 120px;
+    height: 78px;
+
+    padding: 0;
+
+    overflow: hidden;
+
+    background: #e9eef5;
+
+    border: 2px solid transparent;
+    border-radius: 8px;
+
+    opacity: 0.65;
+
+    cursor: pointer;
+
+    transition:
+        border-color 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.thumbnail:hover {
+    opacity: 1;
+}
+
+.thumbnail.active {
+    border-color: #12458f;
+    opacity: 1;
+}
+
+.thumbnailImage {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.navButton:focus-visible,
+.iconButton:focus-visible,
+.thumbnail:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 3px;
+}
+
+.imageButton:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: -4px;
+}
+
+@media (max-width: 900px) {
+    .mainImage {
+        height: 340px;
+    }
+
+    .thumbnail {
+        flex-basis: 100px;
+        height: 70px;
+    }
+}
+
+@media (max-width: 600px) {
+    .gallery {
+        gap: 10px;
+    }
+
+    .mainImage {
+        height: 240px;
+        border-radius: 12px;
+    }
+
+    .navButton {
+        width: 36px;
+        height: 36px;
+    }
+
+    .navButton svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .prevButton {
+        left: 10px;
+    }
+
+    .nextButton {
+        right: 10px;
+    }
+
+    .topActions {
+        top: 10px;
+        right: 10px;
+    }
+
+    .iconButton {
+        width: 36px;
+        height: 36px;
+
+        border-radius: 8px;
+    }
+
+    .iconButton svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .counter {
+        left: 10px;
+        bottom: 10px;
+
+        padding: 6px 10px;
+        font-size: 11px;
+    }
+
+    .imageLabel {
+        right: 10px;
+        bottom: 10px;
+
+        padding: 6px 8px;
+        font-size: 10px;
+    }
+
+    .thumbnails {
+        gap: 8px;
+    }
+
+    .thumbnail {
+        flex-basis: 78px;
+        height: 56px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .moving,
+    .navButton,
+    .iconButton,
+    .thumbnail {
+        transition: none;
+    }
+}

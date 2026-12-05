@@ -7,13 +7,11 @@ export type PropertyType =
   | "comercial";
 
 export type PropertyPurpose = "venda" | "aluguel" | "evento";
-
 export interface PropertyAdvertiser {
   name: string;
   initials: string;
   logo?: string;
 }
-
 export interface Property {
   id: string;
   title: string;
@@ -30,6 +28,8 @@ export interface Property {
   area: number;
   bedrooms?: number;
   bathrooms?: number;
+
+  images?: string[];
 
   advertiser?: PropertyAdvertiser;
 }

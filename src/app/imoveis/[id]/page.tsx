@@ -17,6 +17,7 @@ import Footer from "@/components/layout/Footer";
 
 import PropertyCard from "@/components/properties/PropertyCard";
 import PropertyAdvertiser from "@/components/properties/PropertyAdvertiser";
+import PropertyGallery from "@/components/properties/PropertyGallery";
 
 import { properties } from "@/constants/properties";
 
@@ -81,6 +82,11 @@ async function PropertyDetails({ params }: PropertyPageProps) {
     .filter((item) => item.id !== property.id && item.type === property.type)
     .slice(0, 3);
 
+  const galleryImages =
+    property.images && property.images.length > 0
+      ? property.images
+      : [propertyImages[property.type]];
+
   return (
     <main className={styles.main}>
       <Link href="/imoveis" className={styles.backLink}>
@@ -99,16 +105,11 @@ async function PropertyDetails({ params }: PropertyPageProps) {
         </p>
       </section>
 
-      <div
-        className={styles.propertyImage}
-        role="img"
-        aria-label={`Imagem ilustrativa de ${property.title}`}
-        style={{
-          backgroundImage: `url("${propertyImages[property.type]}")`,
-        }}
-      >
-        <span className={styles.imageLabel}>Imagem ilustrativa</span>
-      </div>
+      <PropertyGallery
+        key={property.id}
+        images={galleryImages}
+        title={property.title}
+      />
 
       <div className={styles.layout}>
         <div className={styles.information}>
