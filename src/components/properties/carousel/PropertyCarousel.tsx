@@ -7,8 +7,7 @@ import { properties } from "@/constants/properties";
 
 import { propertyImages, purposeLabels } from "@/lib/properties/presentation";
 
-import FeaturedPropertyCard from "./FeaturedPropertyCard";
-
+import FeaturedPropertyCard from "../cards/FeaturedPropertyCard";
 import styles from "./PropertyCarousel.module.css";
 
 const featuredProperties = properties.slice(0, 6).map((property) => ({

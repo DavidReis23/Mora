@@ -1,7 +1,6 @@
 import Link from "next/link";
 
-import PropertyActionButton from "./PropertyActionButton";
-
+import PropertyActionButton from "../actions/PropertyActionButton";
 import type { Property } from "@/types/property";
 
 import {

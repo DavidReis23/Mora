@@ -20,9 +20,8 @@ import {
 } from "@/lib/properties/filterProperties";
 
 import PropertyCategories from "./PropertyCategories";
-import PropertyFilters from "./PropertyFilters";
-import PropertyCard from "./PropertyCard";
-
+import PropertyFilters from "../filters/PropertyFilters";
+import PropertyCard from "../cards/PropertyCard";
 import styles from "./PropertyExplorer.module.css";
 
 const initialFilters: PropertyFilterValues = {

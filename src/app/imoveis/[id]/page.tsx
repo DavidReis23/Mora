@@ -7,12 +7,11 @@ import { ArrowLeft, MapPin, Maximize, BedDouble, Bath } from "lucide-react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 
-import PropertyCard from "@/components/properties/PropertyCard";
-import PropertyAdvertiser from "@/components/properties/PropertyAdvertiser";
-import PropertyGallery from "@/components/properties/PropertyGallery";
-
+import PropertyCard from "@/components/properties/cards/PropertyCard";
+import PropertyAdvertiser from "@/components/properties/cards/PropertyAdvertiser";
+import PropertyGallery from "@/components/properties/gallery/PropertyGallery";
 import { properties } from "@/constants/properties";
-import PropertyActionButton from "@/components/properties/PropertyActionButton";
+import PropertyActionButton from "@/components/properties/actions/PropertyActionButton";
 
 import {
   typeLabels,

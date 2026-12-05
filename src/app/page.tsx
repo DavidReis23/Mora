@@ -5,8 +5,7 @@ import { House, KeyRound, Megaphone } from "lucide-react";
 import Header from "@/components/layout/Header";
 import Hero from "@/components/home/Hero";
 import Footer from "@/components/layout/Footer";
-import PropertyCard from "@/components/properties/PropertyCard";
-
+import PropertyCard from "@/components/properties/cards/PropertyCard";
 import { properties } from "@/constants/properties";
 
 import styles from "./page.module.css";
@@ -19,10 +18,8 @@ export default function HomePage() {
       <Header />
 
       <main className={styles.main}>
-        {/* 1. INÍCIO */}
         <Hero />
 
-        {/* 2. IMÓVEIS EM DESTAQUE */}
         <section
           id="imoveis"
           className={styles.section}
@@ -53,7 +50,6 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 3. ANUNCIAR */}
         <section
           id="anunciar"
           className={styles.announceSection}
@@ -83,7 +79,6 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 4. SOBRE O MORA */}
         <section
           id="sobre"
           className={styles.aboutSection}
@@ -118,7 +113,6 @@ export default function HomePage() {
                 </p>
               </div>
 
-              {/* COMPRA */}
               <div className={styles.benefit}>
                 <span className={styles.benefitIcon}>
                   <House size={24} strokeWidth={1.8} aria-hidden="true" />
@@ -128,7 +122,6 @@ export default function HomePage() {
                 <p>Explore imóveis disponíveis para venda.</p>
               </div>
 
-              {/* ALUGUEL */}
               <div className={styles.benefit}>
                 <span className={styles.benefitIcon}>
                   <KeyRound size={24} strokeWidth={1.8} aria-hidden="true" />
@@ -138,7 +131,6 @@ export default function HomePage() {
                 <p>Encontre opções para morar ou alugar.</p>
               </div>
 
-              {/* ANÚNCIOS */}
               <div className={styles.benefit}>
                 <span className={styles.benefitIcon}>
                   <Megaphone size={24} strokeWidth={1.8} aria-hidden="true" />
