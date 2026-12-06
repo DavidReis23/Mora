@@ -6,6 +6,8 @@ import { SlidersHorizontal } from "lucide-react";
 
 import styles from "./PropertyFilters.module.css";
 
+import { typeOptions, purposeOptions } from "@/constants/propertyOptions";
+
 type PropertyFiltersProps = {
   filters: PropertyFilterValues;
   cities: string[];
@@ -14,21 +16,6 @@ type PropertyFiltersProps = {
   onClear: () => void;
   invalidPriceRange: boolean;
 };
-
-const purposeOptions = [
-  { value: "venda", label: "Comprar" },
-  { value: "aluguel", label: "Alugar" },
-  { value: "evento", label: "Locação para eventos" },
-];
-
-const typeOptions = [
-  { value: "casa", label: "Casa" },
-  { value: "apartamento", label: "Apartamento" },
-  { value: "terreno", label: "Terreno" },
-  { value: "chacara", label: "Chácara" },
-  { value: "comercial", label: "Comercial" },
-  { value: "espaco_eventos", label: "Espaço para eventos" },
-];
 
 export default function PropertyFilters({
   filters,

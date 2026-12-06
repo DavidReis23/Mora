@@ -1,8 +1,11 @@
 import Link from "next/link";
 
-import { formatPrice } from "@/lib/properties/presentation";
+import type { PropertyPriceUnit } from "@/types/property";
+
+import { formatPrice, formatPriceUnit } from "@/lib/properties/presentation";
 
 import styles from "./FeaturedPropertyCard.module.css";
+
 interface FeaturedPropertyCardProps {
   title: string;
   image: string;
@@ -11,7 +14,7 @@ interface FeaturedPropertyCardProps {
   price: number;
   area: number;
   href: string;
-  priceUnit?: "mes" | "diaria";
+  priceUnit?: PropertyPriceUnit;
 }
 
 export default function FeaturedPropertyCard({
@@ -24,8 +27,7 @@ export default function FeaturedPropertyCard({
   href,
   priceUnit,
 }: FeaturedPropertyCardProps) {
-  const priceSuffix =
-    priceUnit === "mes" ? "/mês" : priceUnit === "diaria" ? "/diária" : "";
+  const priceSuffix = formatPriceUnit(priceUnit);
 
   return (
     <article

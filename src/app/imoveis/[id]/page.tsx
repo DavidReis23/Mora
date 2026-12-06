@@ -10,7 +10,7 @@ import Footer from "@/components/layout/Footer";
 import PropertyCard from "@/components/properties/cards/PropertyCard";
 import PropertyAdvertiser from "@/components/properties/cards/PropertyAdvertiser";
 import PropertyGallery from "@/components/properties/gallery/PropertyGallery";
-import { properties } from "@/constants/properties";
+import { properties } from "@/mocks/properties";
 import PropertyActionButton from "@/components/properties/actions/PropertyActionButton";
 
 import {
@@ -18,6 +18,7 @@ import {
   purposeLabels,
   propertyImages,
   formatPrice,
+  formatPriceUnit,
 } from "@/lib/properties/presentation";
 
 import styles from "./page.module.css";
@@ -63,12 +64,7 @@ async function PropertyDetails({ params }: PropertyPageProps) {
     notFound();
   }
 
-  const priceSuffix =
-    property.priceUnit === "mes"
-      ? "/mês"
-      : property.priceUnit === "diaria"
-        ? "/diária"
-        : "";
+  const priceSuffix = formatPriceUnit(property.priceUnit);
 
   const similarProperties = properties
     .filter((item) => item.id !== property.id && item.type === property.type)

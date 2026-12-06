@@ -3,8 +3,7 @@
 import { useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-import { properties } from "@/constants/properties";
-
+import { properties } from "@/mocks/properties";
 import { propertyImages, purposeLabels } from "@/lib/properties/presentation";
 
 import FeaturedPropertyCard from "../cards/FeaturedPropertyCard";

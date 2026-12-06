@@ -15,6 +15,13 @@ import type { PropertyFilterValues } from "@/types/propertyFilter";
 
 import styles from "./PropertyCategories.module.css";
 
+import type { PropertyType } from "@/types/property";
+
+import {
+  categoryLabels,
+  propertyTypeValues,
+} from "@/constants/propertyOptions";
+
 type PropertyCategoriesProps = {
   selectedCategory: PropertyFilterValues["type"];
   onChange: (category: PropertyFilterValues["type"]) => void;
@@ -26,42 +33,27 @@ type Category = {
   icon: LucideIcon;
 };
 
+const categoryIcons: Record<PropertyType, LucideIcon> = {
+  casa: House,
+  apartamento: Building2,
+  terreno: LandPlot,
+  chacara: Trees,
+  comercial: Store,
+  espaco_eventos: CalendarDays,
+};
+
 const categories: Category[] = [
   {
     id: "",
     label: "Todos",
     icon: LayoutGrid,
   },
-  {
-    id: "casa",
-    label: "Casas",
-    icon: House,
-  },
-  {
-    id: "apartamento",
-    label: "Apartamentos",
-    icon: Building2,
-  },
-  {
-    id: "terreno",
-    label: "Terrenos",
-    icon: LandPlot,
-  },
-  {
-    id: "chacara",
-    label: "Chácaras",
-    icon: Trees,
-  },
-  {
-    id: "comercial",
-    label: "Comerciais",
-    icon: Store,
-  },
-  {
-    id: "espaco_eventos",
-    label: "Eventos",
-    icon: CalendarDays,
-  },
+
+  ...propertyTypeValues.map((id) => ({
+    id,
+    label: categoryLabels[id],
+    icon: categoryIcons[id],
+  })),
 ];
 
 export default function PropertyCategories({

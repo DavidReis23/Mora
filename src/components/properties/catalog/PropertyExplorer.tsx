@@ -11,56 +11,37 @@ import {
 
 import type { PropertyFilterValues } from "@/types/propertyFilter";
 
-import { properties } from "@/constants/properties";
-import { nearbyCities } from "@/constants/nearbyCities";
+import { properties } from "@/mocks/properties";
+
+import { initialPropertyFilters } from "@/constants/propertyFilters";
 
 import {
   filterProperties,
   hasInvalidPriceRange,
+  getPropertyCities,
+  getPropertyNeighborhoods,
 } from "@/lib/properties/filterProperties";
 
 import PropertyCategories from "./PropertyCategories";
 import PropertyFilters from "../filters/PropertyFilters";
 import PropertyCard from "../cards/PropertyCard";
+
 import styles from "./PropertyExplorer.module.css";
 
-const initialFilters: PropertyFilterValues = {
-  search: "",
-  city: "",
-  neighborhood: "",
-  type: "",
-  purpose: "",
-  minPrice: "",
-  maxPrice: "",
-  includeNearby: false,
-};
-
-const cities = [...new Set(properties.map((property) => property.city))].sort(
-  (a, b) => a.localeCompare(b, "pt-BR"),
-);
+const cities = getPropertyCities(properties);
 
 export default function PropertyExplorer() {
-  const [filters, setFilters] = useState<PropertyFilterValues>(initialFilters);
+  const [filters, setFilters] = useState<PropertyFilterValues>(
+    initialPropertyFilters,
+  );
 
   const [filtersOpen, setFiltersOpen] = useState(false);
 
-  const nearby =
-    filters.includeNearby && filters.city
-      ? (nearbyCities[filters.city] ?? [])
-      : [];
+  const neighborhoods = getPropertyNeighborhoods(properties, filters);
 
-  const neighborhoods = [
-    ...new Set(
-      properties
-        .filter(
-          (property) =>
-            !filters.city ||
-            property.city === filters.city ||
-            nearby.includes(property.city),
-        )
-        .map((property) => property.neighborhood),
-    ),
-  ].sort((a, b) => a.localeCompare(b, "pt-BR"));
+  const invalidPriceRange = hasInvalidPriceRange(filters);
+
+  const filteredProperties = filterProperties(properties, filters);
 
   function handleChange(values: Partial<PropertyFilterValues>) {
     setFilters((previous) => ({
@@ -70,16 +51,12 @@ export default function PropertyExplorer() {
   }
 
   function handleClear() {
-    setFilters(initialFilters);
+    setFilters(initialPropertyFilters);
   }
 
   function handleToggleFilters() {
     setFiltersOpen((previous) => !previous);
   }
-
-  const invalidPriceRange = hasInvalidPriceRange(filters);
-
-  const filteredProperties = filterProperties(properties, filters);
 
   return (
     <div className={styles.explorer}>

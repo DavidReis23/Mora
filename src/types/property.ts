@@ -7,6 +7,8 @@ export type PropertyType =
   | "comercial";
 
 export type PropertyPurpose = "venda" | "aluguel" | "evento";
+
+export type PropertyPriceUnit = "mes" | "diaria";
 export interface PropertyAdvertiser {
   name: string;
   initials: string;
@@ -23,7 +25,7 @@ export interface Property {
   neighborhood: string;
 
   price: number;
-  priceUnit?: "mes" | "diaria";
+  priceUnit?: PropertyPriceUnit;
 
   area: number;
   bedrooms?: number;

@@ -8,6 +8,7 @@ import {
   purposeLabels,
   propertyImages,
   formatPrice,
+  formatPriceUnit,
 } from "@/lib/properties/presentation";
 
 import PropertyAdvertiser from "./PropertyAdvertiser";
@@ -23,12 +24,7 @@ export default function PropertyCard({
   property,
   showActions = false,
 }: PropertyCardProps) {
-  const priceSuffix =
-    property.priceUnit === "mes"
-      ? "/mês"
-      : property.priceUnit === "diaria"
-        ? "/diária"
-        : "";
+  const priceSuffix = formatPriceUnit(property.priceUnit);
 
   const imageUrl = propertyImages[property.type];
 

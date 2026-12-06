@@ -6,7 +6,7 @@ import Header from "@/components/layout/Header";
 import Hero from "@/components/home/Hero";
 import Footer from "@/components/layout/Footer";
 import PropertyCard from "@/components/properties/cards/PropertyCard";
-import { properties } from "@/constants/properties";
+import { properties } from "@/mocks/properties";
 
 import styles from "./page.module.css";
 
