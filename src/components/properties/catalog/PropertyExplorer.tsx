@@ -9,18 +9,9 @@ import {
   SearchX,
 } from "lucide-react";
 
-import type { PropertyFilterValues } from "@/types/propertyFilter";
-
 import { properties } from "@/mocks/properties";
 
-import { initialPropertyFilters } from "@/constants/propertyFilters";
-
-import {
-  filterProperties,
-  hasInvalidPriceRange,
-  getPropertyCities,
-  getPropertyNeighborhoods,
-} from "@/lib/properties/filterProperties";
+import { usePropertyFilters } from "@/hooks/usePropertyFilters";
 
 import PropertyCategories from "./PropertyCategories";
 import PropertyFilters from "../filters/PropertyFilters";
@@ -28,31 +19,18 @@ import PropertyCard from "../cards/PropertyCard";
 
 import styles from "./PropertyExplorer.module.css";
 
-const cities = getPropertyCities(properties);
-
 export default function PropertyExplorer() {
-  const [filters, setFilters] = useState<PropertyFilterValues>(
-    initialPropertyFilters,
-  );
-
   const [filtersOpen, setFiltersOpen] = useState(false);
 
-  const neighborhoods = getPropertyNeighborhoods(properties, filters);
-
-  const invalidPriceRange = hasInvalidPriceRange(filters);
-
-  const filteredProperties = filterProperties(properties, filters);
-
-  function handleChange(values: Partial<PropertyFilterValues>) {
-    setFilters((previous) => ({
-      ...previous,
-      ...values,
-    }));
-  }
-
-  function handleClear() {
-    setFilters(initialPropertyFilters);
-  }
+  const {
+    filters,
+    cities,
+    neighborhoods,
+    invalidPriceRange,
+    filteredProperties,
+    handleChange,
+    handleClear,
+  } = usePropertyFilters(properties);
 
   function handleToggleFilters() {
     setFiltersOpen((previous) => !previous);

@@ -1,0 +1,30 @@
+.similarSection {
+    margin-top: 16px;
+}
+
+.similarSection h2 {
+    margin-bottom: 18px;
+
+    color: #17233b;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.similarGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 20px;
+}
+
+@media (max-width: 900px) {
+    .similarGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .similarGrid {
+        grid-template-columns: 1fr;
+    }
+}

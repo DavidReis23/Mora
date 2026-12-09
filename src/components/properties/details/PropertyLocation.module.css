@@ -1,0 +1,43 @@
+.section {
+    margin-bottom: 28px;
+    padding-bottom: 28px;
+
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.section h2 {
+    margin-bottom: 18px;
+
+    color: #17233b;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.location {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 18px;
+
+    border: 1px solid #dbe3ef;
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+.location svg {
+    color: #12458f;
+    flex-shrink: 0;
+}
+
+.location strong {
+    color: #17233b;
+    font-size: 15px;
+}
+
+.location p {
+    margin-top: 4px;
+
+    color: #64748b;
+    font-size: 13px;
+}

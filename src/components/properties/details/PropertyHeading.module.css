@@ -1,0 +1,32 @@
+.heading {
+    margin-bottom: 24px;
+}
+
+.type {
+    display: inline-block;
+
+    margin-bottom: 8px;
+
+    color: #12458f;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.heading h1 {
+    color: #17233b;
+    font-size: clamp(26px, 4vw, 36px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+}
+
+.heading p {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    margin-top: 10px;
+
+    color: #64748b;
+    font-size: 14px;
+}

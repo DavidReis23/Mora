@@ -1,0 +1,64 @@
+.section {
+    margin-bottom: 28px;
+    padding-bottom: 28px;
+
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.section h2 {
+    margin-bottom: 18px;
+
+    color: #17233b;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.feature {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    flex: 1 1 130px;
+
+    min-height: 105px;
+    padding: 14px;
+
+    gap: 8px;
+
+    border: 1px solid #dbe3ef;
+    border-radius: 10px;
+    background: #ffffff;
+}
+
+.feature svg {
+    color: #12458f;
+}
+
+.feature strong {
+    color: #17233b;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.feature span {
+    color: #64748b;
+    font-size: 12px;
+}
+
+@media (max-width: 600px) {
+    .features {
+        gap: 8px;
+    }
+
+    .feature {
+        flex-basis: 90px;
+        padding: 12px 6px;
+    }
+}

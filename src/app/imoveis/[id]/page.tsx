@@ -1,25 +1,30 @@
 import { Suspense } from "react";
+
 import Link from "next/link";
+
 import { notFound } from "next/navigation";
 
-import { ArrowLeft, MapPin, Maximize, BedDouble, Bath } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 
-import PropertyCard from "@/components/properties/cards/PropertyCard";
-import PropertyAdvertiser from "@/components/properties/cards/PropertyAdvertiser";
 import PropertyGallery from "@/components/properties/gallery/PropertyGallery";
+
+import PropertyHeading from "@/components/properties/details/PropertyHeading";
+import PropertyContactPanel from "@/components/properties/details/PropertyContactPanel";
+import PropertyFeatures from "@/components/properties/details/PropertyFeatures";
+import PropertyDescription from "@/components/properties/details/PropertyDescription";
+import PropertyLocation from "@/components/properties/details/PropertyLocation";
+import SimilarProperties from "@/components/properties/details/SimilarProperties";
+
 import { properties } from "@/mocks/properties";
-import PropertyActionButton from "@/components/properties/actions/PropertyActionButton";
 
 import {
-  typeLabels,
-  purposeLabels,
-  propertyImages,
-  formatPrice,
-  formatPriceUnit,
-} from "@/lib/properties/presentation";
+  getPropertyById,
+  getSimilarProperties,
+  getPropertyImages,
+} from "@/lib/properties/propertyQueries";
 
 import styles from "./page.module.css";
 
@@ -58,22 +63,15 @@ export default function PropertyPage({ params }: PropertyPageProps) {
 async function PropertyDetails({ params }: PropertyPageProps) {
   const { id } = await params;
 
-  const property = properties.find((item) => item.id === id);
+  const property = getPropertyById(properties, id);
 
   if (!property) {
     notFound();
   }
 
-  const priceSuffix = formatPriceUnit(property.priceUnit);
+  const similarProperties = getSimilarProperties(properties, property);
 
-  const similarProperties = properties
-    .filter((item) => item.id !== property.id && item.type === property.type)
-    .slice(0, 3);
-
-  const galleryImages =
-    property.images && property.images.length > 0
-      ? property.images
-      : [propertyImages[property.type]];
+  const galleryImages = getPropertyImages(property);
 
   return (
     <main className={styles.main}>
@@ -82,16 +80,7 @@ async function PropertyDetails({ params }: PropertyPageProps) {
         Voltar aos imóveis
       </Link>
 
-      <section className={styles.heading}>
-        <span className={styles.type}>{typeLabels[property.type]}</span>
-
-        <h1>{property.title}</h1>
-
-        <p>
-          <MapPin size={18} />
-          {property.neighborhood} · {property.city} - {property.state}
-        </p>
-      </section>
+      <PropertyHeading property={property} />
 
       <PropertyGallery
         key={property.id}
@@ -101,123 +90,17 @@ async function PropertyDetails({ params }: PropertyPageProps) {
 
       <div className={styles.layout}>
         <div className={styles.information}>
-          <section className={styles.section}>
-            <h2>Características do imóvel</h2>
+          <PropertyFeatures property={property} />
 
-            <div className={styles.features}>
-              <div className={styles.feature}>
-                <Maximize size={24} />
+          <PropertyDescription property={property} />
 
-                <strong>{property.area} m²</strong>
-
-                <span>Área do imóvel</span>
-              </div>
-
-              {property.bedrooms !== undefined && (
-                <div className={styles.feature}>
-                  <BedDouble size={24} />
-
-                  <strong>{property.bedrooms}</strong>
-
-                  <span>{property.bedrooms === 1 ? "Quarto" : "Quartos"}</span>
-                </div>
-              )}
-
-              {property.bathrooms !== undefined && (
-                <div className={styles.feature}>
-                  <Bath size={24} />
-
-                  <strong>{property.bathrooms}</strong>
-
-                  <span>
-                    {property.bathrooms === 1 ? "Banheiro" : "Banheiros"}
-                  </span>
-                </div>
-              )}
-            </div>
-          </section>
-
-          <section className={styles.section}>
-            <h2>Sobre o imóvel</h2>
-
-            <p className={styles.description}>
-              {typeLabels[property.type]} localizado em {property.neighborhood},
-              na cidade de {property.city} - {property.state}, com área de{" "}
-              {property.area} m².
-            </p>
-
-            <p className={styles.description}>
-              Este anúncio é demonstrativo e foi disponibilizado para testes da
-              plataforma Mora.
-            </p>
-          </section>
-
-          <section className={styles.section}>
-            <h2>Localização</h2>
-
-            <div className={styles.location}>
-              <MapPin size={24} />
-
-              <div>
-                <strong>{property.neighborhood}</strong>
-
-                <p>
-                  {property.city} - {property.state}
-                </p>
-              </div>
-            </div>
-          </section>
+          <PropertyLocation property={property} />
         </div>
 
-        <aside className={styles.contactPanel}>
-          <span className={styles.purpose}>
-            {purposeLabels[property.purpose]}
-          </span>
-
-          <div className={styles.price}>
-            <strong>{formatPrice(property.price)}</strong>
-
-            <span>{priceSuffix}</span>
-          </div>
-
-          <div className={styles.divider} />
-
-          {property.advertiser && (
-            <PropertyAdvertiser advertiser={property.advertiser} />
-          )}
-
-          <div className={styles.contactActions}>
-            <PropertyActionButton
-              action="message"
-              propertyTitle={property.title}
-              className={styles.messageButton}
-            />
-
-            <PropertyActionButton
-              action="favorite"
-              propertyTitle={property.title}
-              className={styles.favoriteButton}
-            />
-          </div>
-
-          <p className={styles.contactHint}>
-            Entre na sua conta para salvar imóveis e conversar com os
-            anunciantes.
-          </p>
-        </aside>
+        <PropertyContactPanel property={property} />
       </div>
 
-      {similarProperties.length > 0 && (
-        <section className={styles.similarSection}>
-          <h2>Imóveis semelhantes</h2>
-
-          <div className={styles.similarGrid}>
-            {similarProperties.map((item) => (
-              <PropertyCard key={item.id} property={item} showActions />
-            ))}
-          </div>
-        </section>
-      )}
+      <SimilarProperties properties={similarProperties} />
     </main>
   );
 }

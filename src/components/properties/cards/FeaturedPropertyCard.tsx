@@ -1,33 +1,43 @@
 import Link from "next/link";
 
-import type { PropertyPriceUnit } from "@/types/property";
+import type { Property } from "@/types/property";
 
-import { formatPrice, formatPriceUnit } from "@/lib/properties/presentation";
+import {
+  propertyImages,
+  purposeLabels,
+  formatPrice,
+  formatPriceUnit,
+} from "@/lib/properties/presentation";
 
 import styles from "./FeaturedPropertyCard.module.css";
 
-interface FeaturedPropertyCardProps {
-  title: string;
-  image: string;
-  purpose: string;
-  location: string;
-  price: number;
-  area: number;
-  href: string;
-  priceUnit?: PropertyPriceUnit;
-}
+type FeaturedPropertyCardProps = {
+  property: Pick<
+    Property,
+    | "id"
+    | "title"
+    | "type"
+    | "purpose"
+    | "city"
+    | "state"
+    | "price"
+    | "priceUnit"
+    | "area"
+  >;
+};
 
 export default function FeaturedPropertyCard({
-  title,
-  image,
-  purpose,
-  location,
-  price,
-  area,
-  href,
-  priceUnit,
+  property,
 }: FeaturedPropertyCardProps) {
-  const priceSuffix = formatPriceUnit(priceUnit);
+  const image = propertyImages[property.type];
+
+  const purpose = purposeLabels[property.purpose];
+
+  const location = `${property.city}, ${property.state}`;
+
+  const priceSuffix = formatPriceUnit(property.priceUnit);
+
+  const href = `/imoveis/${property.id}`;
 
   return (
     <article
@@ -50,18 +60,18 @@ export default function FeaturedPropertyCard({
           {purpose} · {location}
         </span>
 
-        <h3>{title}</h3>
+        <h3>{property.title}</h3>
 
         <p>
-          {formatPrice(price)}
-          {priceSuffix} · {area} m²
+          {formatPrice(property.price)}
+          {priceSuffix} · {property.area} m²
         </p>
       </div>
 
       <Link
         href={href}
         className={styles.cardLink}
-        aria-label={`Ver detalhes de ${title}`}
+        aria-label={`Ver detalhes de ${property.title}`}
       />
     </article>
   );
