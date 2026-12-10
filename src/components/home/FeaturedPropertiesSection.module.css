@@ -1,7 +1,7 @@
 .section {
     padding: 88px 0 100px;
 
-    background: #ffffff;
+    background: var(--background);
 
     scroll-margin-top: 90px;
 }
@@ -27,7 +27,7 @@
 
     margin-bottom: 14px;
 
-    color: #12458f;
+    color: var(--primary-dark);
 
     font-size: 12px;
     font-weight: 700;
@@ -35,7 +35,7 @@
 }
 
 .sectionTitle {
-    color: #14213b;
+    color: var(--heading-color);
 
     font-size: clamp(28px, 3vw, 36px);
     font-weight: 700;
@@ -46,7 +46,7 @@
 .moreLink {
     flex-shrink: 0;
 
-    color: #12458f;
+    color: var(--primary-dark);
 
     font-size: 14px;
     font-weight: 600;
@@ -56,11 +56,11 @@
 }
 
 .moreLink:hover {
-    color: #2563eb;
+    color: var(--primary-color);
 }
 
 .moreLink:focus-visible {
-    outline: 3px solid #93c5fd;
+    outline: 3px solid var(--focus-color);
     outline-offset: 4px;
 }
 

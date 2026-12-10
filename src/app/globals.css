@@ -9,10 +9,15 @@
   --border-color: #e5eaf1;
   --surface-light: #f8fafc;
 
+  /* TÍTULOS E ACESSIBILIDADE */
+  --heading-color: #14213b;
+  --focus-color: #93c5fd;
+
   /* LAYOUT */
   --container-width: 1200px;
   --page-spacing: 24px;
 }
+
 
 * {
   box-sizing: border-box;

@@ -5,7 +5,7 @@
     height: 100%;
     overflow: hidden;
 
-    background: #ffffff;
+    background: var(--background);
     border: 1px solid #e4e9f1;
     border-radius: 14px;
 
@@ -59,7 +59,7 @@
     border-radius: 7px;
 
     background: rgba(255, 255, 255, 0.96);
-    color: #12458f;
+    color: var(--primary-dark);
 
     font-size: 12px;
     font-weight: 700;
@@ -78,7 +78,7 @@
     border-radius: 5px;
 
     background: rgba(15, 23, 42, 0.65);
-    color: #ffffff;
+    color: var(--background);
 
     font-size: 10px;
     font-weight: 400;
@@ -103,8 +103,8 @@
     align-items: center;
     justify-content: center;
 
-    background: #ffffff;
-    color: #12458f;
+    background: var(--background);
+    color: var(--primary-dark);
 
     border: 1px solid #e2e8f0;
     border-radius: 50%;
@@ -133,7 +133,7 @@
 }
 
 .type {
-    color: #2563eb;
+    color: var(--primary-color);
     font-size: 11px;
     font-weight: 700;
     line-height: 1.4;
@@ -142,7 +142,7 @@
 .title {
     margin: 7px 0 6px;
 
-    color: #17233b;
+    color: var(--foreground);
     font-size: 17px;
     font-weight: 700;
     line-height: 1.4;
@@ -155,11 +155,11 @@
 }
 
 .titleLink:hover {
-    color: #12458f;
+    color: var(--primary-dark);
 }
 
 .location {
-    color: #64748b;
+    color: var(--text-secondary);
     font-size: 13px;
     font-weight: 400;
     line-height: 1.5;
@@ -194,7 +194,7 @@
 }
 
 .price strong {
-    color: #12458f;
+    color: var(--primary-dark);
     font-size: 22px;
     font-weight: 700;
     line-height: 1.2;
@@ -202,7 +202,7 @@
 }
 
 .price span {
-    color: #64748b;
+    color: var(--text-secondary);
     font-size: 12px;
 }
 
@@ -227,10 +227,10 @@
     min-height: 40px;
     padding: 10px;
 
-    background: #12458f;
-    color: #ffffff;
+    background: var(--primary-dark);
+    color: var(--background);
 
-    border: 1px solid #12458f;
+    border: 1px solid var(--primary-dark);
     border-radius: 8px;
 
     font-size: 13px;
@@ -249,12 +249,12 @@
 .favoriteButton:focus-visible,
 .messageButton:focus-visible,
 .titleLink:focus-visible {
-    outline: 2px solid #12458f;
+    outline: 2px solid var(--primary-dark);
     outline-offset: 3px;
 }
 
 .imageLink:focus-visible {
-    outline: 3px solid #12458f;
+    outline: 3px solid var(--primary-dark);
     outline-offset: -3px;
 }
 

@@ -1,7 +1,7 @@
 .footer {
     width: 100%;
-    background-color: #ffffff;
-    border-top: 1px solid #e5eaf1;
+    background-color: var(--background);
+    border-top: 1px solid var(--border-color);
 }
 
 .container {
@@ -20,7 +20,7 @@
 }
 
 .links a {
-    color: #17233b;
+    color: var(--foreground);
     font-size: 13px;
     font-weight: 400;
     line-height: 1.5;
@@ -30,12 +30,12 @@
 }
 
 .links a:hover {
-    color: #12458f;
+    color: var(--primary-dark);
     text-decoration: underline;
 }
 
 .pending {
-    color: #64748b;
+    color: var(--text-secondary);
     font-size: 13px;
     line-height: 1.5;
 }
@@ -47,15 +47,14 @@
 }
 
 .legal p {
-    color: #64748b;
+    color: var(--text-secondary);
     font-size: 12px;
     font-weight: 400;
     line-height: 1.6;
 }
 
-
 .links a:focus-visible {
-    outline: 2px solid #2563eb;
+    outline: 2px solid var(--primary-color);
     outline-offset: 4px;
     border-radius: 2px;
 }

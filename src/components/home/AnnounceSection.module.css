@@ -37,7 +37,7 @@
 
     margin-bottom: 14px;
 
-    color: #12458f;
+    color: var(--primary-dark);
 
     font-size: 12px;
     font-weight: 700;
@@ -45,7 +45,7 @@
 }
 
 .announceTitle {
-    color: #14213b;
+    color: var(--heading-color);
 
     font-size: clamp(30px, 3vw, 42px);
     font-weight: 700;
@@ -74,11 +74,11 @@
     margin-top: 24px;
     padding: 14px 26px;
 
-    background: #12458f;
+    background: var(--primary-dark);
 
     border-radius: 9px;
 
-    color: #ffffff;
+    color: var(--background);
     font-size: 15px;
     font-weight: 600;
     text-decoration: none;
@@ -94,14 +94,14 @@
 }
 
 .announceButton:focus-visible {
-    outline: 3px solid #93c5fd;
+    outline: 3px solid var(--focus-color);
     outline-offset: 4px;
 }
 
 .announceNote {
     margin-top: 14px;
 
-    color: #64748b;
+    color: var(--text-secondary);
 
     font-size: 13px;
     line-height: 1.5;
