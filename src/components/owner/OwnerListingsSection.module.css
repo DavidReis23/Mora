@@ -1,0 +1,137 @@
+/* PAINEL DE ANÚNCIOS */
+.section {
+  overflow: hidden;
+  border: 1px solid #dce5f1;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 12px 32px rgba(27, 50, 86, 0.04);
+}
+
+/* CABEÇALHO DA SEÇÃO */
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 24px;
+  border-bottom: 1px solid #e5ebf3;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.titleRow h2 {
+  color: #17233b;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.activeCount {
+  display: inline-flex;
+  min-height: 26px;
+  align-items: center;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: #edf4ff;
+  color: #1552a4;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.description {
+  margin-top: 7px;
+  color: #687b99;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* FILTROS */
+.filters {
+  display: flex;
+  flex-shrink: 0;
+  gap: 8px;
+}
+
+.filter,
+.filterActive {
+  min-height: 36px;
+  padding: 0 13px;
+  border: 1px solid #dce5f1;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #526783;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.filter:hover {
+  background: #f6f9fe;
+}
+
+.filterActive {
+  border-color: #d6e5fc;
+  background: #edf4ff;
+  color: #1552a4;
+}
+
+/* LISTA E ESTADO VAZIO */
+.list {
+  display: grid;
+  gap: 14px;
+  padding: 20px 24px 24px;
+}
+
+.emptyState {
+  display: grid;
+  min-height: 130px;
+  place-items: center;
+  border: 1px dashed #cbd8e9;
+  border-radius: 14px;
+  color: #687b99;
+  font-size: 14px;
+}
+
+/* AVISO DAS AÇÕES DEMONSTRATIVAS */
+.notice {
+  margin: 0 24px 20px;
+  padding: 11px 14px;
+  border: 1px solid #d6e5fc;
+  border-radius: 10px;
+  background: #f4f8ff;
+  color: #214b8d;
+  font-size: 13px;
+}
+
+/* AJUSTE PARA CELULARES */
+@media (max-width: 640px) {
+  .header {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 20px 16px;
+  }
+
+  .filters {
+    width: 100%;
+  }
+
+  .filter,
+  .filterActive {
+    flex: 1;
+    padding: 0 8px;
+    font-size: 12px;
+  }
+
+  .list {
+    padding: 16px;
+  }
+
+  .notice {
+    margin: 0 16px 16px;
+  }
+}

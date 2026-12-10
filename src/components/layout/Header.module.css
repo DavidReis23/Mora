@@ -185,3 +185,318 @@
         transition: none;
     }
 }
+
+/* CABEÇALHO DA CONTA DO PROPRIETÁRIO */
+.accountNavigation {
+  gap: 22px;
+}
+
+.announce {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 18px;
+  border-radius: 9px;
+  background: #12458f;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+}
+
+.announce:hover {
+  background: #0c3471;
+}
+
+/* BOTÃO DO AVATAR */
+.accountMenu {
+  position: relative;
+}
+
+.accountTrigger {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px 4px 5px;
+  border: 1px solid #e1e8f2;
+  border-radius: 999px;
+  background: #ffffff;
+  cursor: pointer;
+  list-style: none;
+}
+
+.accountTrigger::-webkit-details-marker {
+  display: none;
+}
+
+.avatar,
+.dropdownAvatar {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: #e6efff;
+  color: #164d9b;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.avatar {
+  width: 34px;
+  height: 34px;
+}
+
+.chevron {
+  color: #526783;
+  font-size: 14px;
+}
+
+/* MENU SUSPENSO */
+.dropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  z-index: 1100;
+  width: 288px;
+  padding: 10px;
+  border: 1px solid #e1e8f2;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 16px 36px rgba(18, 37, 69, 0.14);
+}
+
+.dropdownHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px 16px;
+  border-bottom: 1px solid #edf1f6;
+}
+
+.dropdownAvatar {
+  width: 42px;
+  height: 42px;
+}
+
+.dropdownHeader div {
+  display: grid;
+  gap: 4px;
+}
+
+.dropdownHeader strong {
+  color: #17233b;
+  font-size: 14px;
+}
+
+.dropdownHeader div span {
+  color: #687b99;
+  font-size: 12px;
+}
+
+/* OPÇÕES DO MENU */
+.menuLinks {
+  display: grid;
+  gap: 4px;
+  padding: 10px 0;
+}
+
+.menuLink {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  border-radius: 9px;
+  color: #526783;
+  font-size: 14px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.menuLink:hover {
+  background: #f4f8ff;
+  color: #164d9b;
+}
+
+.activeMenuLink {
+  background: #edf4ff;
+  color: #164d9b;
+  font-weight: 600;
+}
+
+.menuCount {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border-radius: 50%;
+  background: #dce9ff;
+  color: #164d9b;
+  font-size: 12px;
+}
+
+.signOutLink {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 0 12px;
+  border-top: 1px solid #edf1f6;
+  color: #d12e49;
+  font-size: 14px;
+}
+
+.signOutLink:hover {
+  color: #a91f37;
+}
+
+/* AJUSTE DO MENU DO PROPRIETÁRIO NO CELULAR */
+@media (max-width: 760px) {
+  .accountNavigation {
+    gap: 0;
+  }
+
+  .announce {
+    width: 100%;
+    margin: 12px 0;
+  }
+
+  .accountMenu {
+    align-self: flex-start;
+  }
+
+  .dropdown {
+    right: 0;
+    width: min(288px, calc(100vw - 48px));
+  }
+}
+
+/* ACESSIBILIDADE */
+.announce:focus-visible,
+.accountTrigger:focus-visible,
+.menuLink:focus-visible,
+.signOutLink:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+/* SETA DO MENU DE PERFIL */
+.chevron {
+  width: 7px;
+  height: 7px;
+  margin-top: -4px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.2s ease;
+}
+
+.accountMenu[open] .chevron {
+  margin-top: 4px;
+  transform: rotate(225deg);
+}
+
+/* BOTÃO MOBILE */
+.menuToggle {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .menuToggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* IDENTIFICAÇÃO DA ÁREA DO PROPRIETÁRIO */
+.accountLabel {
+  flex: 1;
+  padding-left: 24px;
+  border-left: 1px solid #dbe3ef;
+  color: #526783;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* CABEÇALHO EXCLUSIVO DA TELA DE ANÚNCIO */
+.announcementNavigation {
+  gap: 16px;
+}
+
+/* ACESSO ÀS MENSAGENS */
+.messagesLink {
+  position: relative;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border: 1px solid #dbe3ef;
+  border-radius: 10px;
+  color: #164d9b;
+  font-size: 14px;
+  font-weight: 600;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.messagesLink:hover {
+  border-color: #b8cbea;
+  background: #f4f8ff;
+}
+
+.messageCount {
+  display: grid;
+  min-width: 20px;
+  height: 20px;
+  place-items: center;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #164d9b;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.messagesLink:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+/* AJUSTES DO CABEÇALHO DO PROPRIETÁRIO EM TELAS PEQUENAS */
+@media (max-width: 760px) {
+  .accountLabel {
+    padding-left: 12px;
+    font-size: 13px;
+  }
+
+  .announcementNavigation {
+  gap: 8px;
+}
+
+  .messagesLink {
+    width: 44px;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .messagesLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
+}
+
+@media (max-width: 420px) {
+  .accountLabel {
+    display: none;
+  }
+}

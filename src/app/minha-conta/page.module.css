@@ -1,0 +1,69 @@
+/* PÁGINA DO PROPRIETÁRIO */
+.page {
+  min-height: calc(100vh - 80px);
+  padding: 52px 0 80px;
+  background: #f4f7fc;
+  color: #17233b;
+}
+
+/* CONTEÚDO CENTRAL */
+.container {
+  width: calc(100% - 48px);
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+/* APRESENTAÇÃO DA PÁGINA */
+.heading {
+  margin-bottom: 36px;
+}
+
+.eyebrow {
+  color: #164d9b;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+
+.title {
+  margin-top: 10px;
+  color: #17233b;
+  font-size: clamp(32px, 4vw, 44px);
+  font-weight: 750;
+  letter-spacing: -1.5px;
+  line-height: 1.1;
+}
+
+.description {
+  max-width: 720px;
+  margin-top: 12px;
+  color: #687b99;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* AJUSTE PARA CELULARES */
+@media (max-width: 640px) {
+  .page {
+    padding: 36px 0 56px;
+  }
+
+  .container {
+    width: calc(100% - 32px);
+  }
+
+  .heading {
+    margin-bottom: 26px;
+  }
+
+  .description {
+    font-size: 14px;
+  }
+}
+
+/* CONTEÚDO ALINHADO AO CABEÇALHO */
+.container {
+  width: calc(100% - (var(--page-spacing) * 2));
+max-width: var(--container-width);
+  margin: 0 auto;
+}

@@ -1,0 +1,181 @@
+/* CARD DO ANÚNCIO */
+.card {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+
+  padding: 16px;
+  border: 1px solid #e2eaf4;
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+/* FOTO DO IMÓVEL */
+.photo,
+.photoPlaceholder {
+  width: 132px;
+  height: 104px;
+  border-radius: 12px;
+}
+
+.photo {
+  background-position: center;
+  background-size: cover;
+}
+
+.photoPlaceholder {
+  display: grid;
+  place-items: center;
+  background: #edf4ff;
+  color: #2455a6;
+}
+
+.photoPlaceholder span {
+  font-size: 38px;
+}
+
+/* INFORMAÇÕES DO ANÚNCIO */
+.details {
+  min-width: 0;
+}
+
+.title {
+  overflow: hidden;
+  color: #17233b;
+  font-size: 16px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.location {
+  margin-top: 7px;
+  color: #687b99;
+  font-size: 14px;
+}
+
+.price {
+  margin-top: 7px;
+  color: #17233b;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.price span {
+  color: #687b99;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+/* ETIQUETAS */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.visibleStatus,
+.inactiveStatus,
+.demoTag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.visibleStatus {
+  background: #e7f8f0;
+  color: #08784f;
+}
+
+.inactiveStatus {
+  background: #fff4dc;
+  color: #936100;
+}
+
+.demoTag {
+  border: 1px dashed #cbd8e9;
+  background: #ffffff;
+  color: #687b99;
+}
+
+/* AÇÕES DO ANÚNCIO */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.actions button {
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid #d7e2f0;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #214b8d;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.actions button:hover {
+  border-color: #9bb9e8;
+  background: #f4f8ff;
+}
+
+.actions .deleteButton {
+  color: #c42d48;
+}
+
+.actions .deleteButton:hover {
+  border-color: #f0b9c3;
+  background: #fff5f6;
+}
+
+/* AJUSTE PARA TABLETS */
+@media (max-width: 900px) {
+  .card {
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .photo,
+  .photoPlaceholder {
+    width: 112px;
+    height: 96px;
+  }
+
+  .actions {
+    grid-column: 2;
+    justify-content: flex-start;
+  }
+}
+
+/* AJUSTE PARA CELULARES */
+@media (max-width: 560px) {
+  .card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .photo,
+  .photoPlaceholder {
+    width: 100%;
+    height: 180px;
+  }
+
+  .actions {
+    grid-column: 1;
+  }
+
+  .actions button {
+    flex: 1;
+  }
+}

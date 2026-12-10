@@ -1,0 +1,116 @@
+/* FORMULÁRIO DE ANÚNCIO */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* GRUPOS DE OPÇÕES */
+.group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  color: #17233b;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.helpText {
+  margin: 8px 0 18px;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* CATEGORIAS E FINALIDADES */
+.optionsGrid,
+.purposesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.option {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+.option input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.optionContent {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 82px;
+  padding: 16px;
+  border: 1px solid #dbe5f2;
+  border-radius: 12px;
+  background: #ffffff;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.optionContent strong {
+  color: #17233b;
+  font-size: 15px;
+}
+
+.optionContent small {
+  margin-top: 5px;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.option input:checked + .optionContent {
+  border-color: #12458f;
+  background: #eef4ff;
+  box-shadow: 0 0 0 1px #12458f;
+}
+
+.option input:focus-visible + .optionContent {
+  outline: 3px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+/* RETORNO DA SELEÇÃO */
+.selectionSummary {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: #f4f7fc;
+  color: #526581;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* AJUSTES PARA TABLETS E CELULARES */
+@media (max-width: 760px) {
+  .optionsGrid,
+  .purposesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .optionsGrid,
+  .purposesGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .legend {
+    font-size: 18px;
+  }
+}
