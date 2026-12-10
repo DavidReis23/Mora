@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import styles from "./AuthForm.module.css";
+import styles from "../AuthForm.module.css";
 
 type FormFieldProps = {
   id: string;

@@ -1,6 +1,6 @@
 import type { ChangeEventHandler } from "react";
 
-import styles from "./AuthForm.module.css";
+import styles from "../AuthForm.module.css";
 
 type PasswordFieldProps = {
   id: string;

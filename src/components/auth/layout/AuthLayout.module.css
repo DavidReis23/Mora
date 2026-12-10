@@ -11,7 +11,7 @@
     padding: 48px 24px;
 
     background: #263b4d;
-    color: #17233b;
+    color: var(--foreground);
 }
 
 .background {
@@ -59,7 +59,7 @@
     width: fit-content;
     margin-bottom: 18px;
 
-    color: #12458f;
+    color: var(--primary-dark);
     font-size: 30px;
     font-weight: 700;
     letter-spacing: -1px;
@@ -94,7 +94,7 @@
 }
 
 .brand:focus-visible {
-    outline: 3px solid #93c5fd;
+    outline: 3px solid var(--focus-color);
     outline-offset: 5px;
     border-radius: 8px;
 }
@@ -185,7 +185,7 @@
         border: 1px solid #e7ecf3;
         border-radius: 22px;
 
-        background: #ffffff;
+        background: var(--background);
 
         box-shadow:
             0 12px 32px rgba(15, 23, 42, 0.1);
@@ -212,16 +212,6 @@
 
 @media (max-width: 380px) {
     .layout {
-        padding: 115px 12px 24px;
-    }
-
-    .shell {
-        padding: 24px 18px 28px;
-    }
-}
-
-@media (max-width: 380px) {
-    .layout {
         padding: 16px 12px;
     }
 
@@ -232,27 +222,19 @@
 
 @media (max-width: 600px) {
 
-    /* APROXIMAR O CADASTRO DO TOPO */
-
     .layout:has(input[name="accountType"]) {
         padding-top: 36px;
         padding-bottom: 20px;
     }
 
-    /* DIMINUIR A FAIXA DA FOTOGRAFIA */
-
     .layout:has(input[name="accountType"]) .background {
         height: 140px;
     }
-
-    /* REDUZIR ESPAÇOS EXTERNOS DO CARTÃO */
 
     .layout:has(input[name="accountType"]) .shell {
         padding-top: 20px;
         padding-bottom: 24px;
     }
-
-    /* APROXIMAR LOGO E FORMULÁRIO */
 
     .layout:has(input[name="accountType"]) .brand {
         margin-bottom: 14px;

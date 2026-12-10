@@ -4,24 +4,25 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 
 import Link from "next/link";
 
-import FormField from "./FormField";
-import PasswordField from "./PasswordField";
-import styles from "./AuthForm.module.css";
+import FormField from "../fields/FormField";
+import PasswordField from "../fields/PasswordField";
 
-import { createClient } from "@/lib/supabase/client";
+import styles from "../AuthForm.module.css";
 
-type LoginErrors = {
-  email?: string;
-  password?: string;
-};
+import { signInWithEmail } from "@/lib/auth/authService";
+import { getPostLoginDestination } from "@/lib/auth/redirect";
+
+import { validateLogin, type LoginErrors } from "@/lib/auth/validation";
 
 export default function LoginForm() {
   const [mostrarSenha, setMostrarSenha] = useState(false);
+
   const [errors, setErrors] = useState<LoginErrors>({});
+
   const [mensagem, setMensagem] = useState("");
+  const [erroGeral, setErroGeral] = useState("");
 
   const [entrando, setEntrando] = useState(false);
-  const [erroGeral, setErroGeral] = useState("");
 
   const emailInputRef = useRef<HTMLInputElement>(null);
   const rememberRef = useRef<HTMLInputElement>(null);
@@ -38,8 +39,8 @@ export default function LoginForm() {
   }, []);
 
   function clearError(field: keyof LoginErrors) {
-    setErrors((prev) => ({
-      ...prev,
+    setErrors((previous) => ({
+      ...previous,
       [field]: undefined,
     }));
 
@@ -56,19 +57,10 @@ export default function LoginForm() {
 
     const senha = String(dados.get("password") ?? "");
 
-    const novosErros: LoginErrors = {};
-
-    const emailValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if (!email) {
-      novosErros.email = "Informe seu e-mail.";
-    } else if (!emailValido.test(email)) {
-      novosErros.email = "Digite um e-mail válido.";
-    }
-
-    if (!senha) {
-      novosErros.password = "Informe sua senha.";
-    }
+    const novosErros = validateLogin({
+      email,
+      password: senha,
+    });
 
     setErrors(novosErros);
     setMensagem("");
@@ -81,9 +73,7 @@ export default function LoginForm() {
     setEntrando(true);
 
     try {
-      const supabase = createClient();
-
-      const { data, error } = await supabase.auth.signInWithPassword({
+      const { data, error } = await signInWithEmail({
         email,
         password: senha,
       });
@@ -115,17 +105,13 @@ export default function LoginForm() {
         }
       } catch {}
 
-      const searchParams = new URLSearchParams(window.location.search);
+      const destination = getPostLoginDestination(
+        window.location.search,
+        data.user?.user_metadata.account_type,
+      );
 
-      const returnTo = searchParams.get("next");
-
-      if (returnTo && /^\/imoveis(?:\/[a-zA-Z0-9_-]+)?$/.test(returnTo)) {
-        window.location.replace(returnTo);
-        return;
-      }
-
-      if (data.user?.user_metadata.account_type === "cliente") {
-        window.location.replace("/cliente");
+      if (destination) {
+        window.location.replace(destination);
         return;
       }
 
@@ -152,9 +138,7 @@ export default function LoginForm() {
         reservas.
       </p>
 
-      {/* FORMULÁRIO */}
       <form className={styles.form} onSubmit={handleSubmit} noValidate>
-        {/* E-MAIL */}
         <FormField id="email" label="E-mail" error={errors.email}>
           <input
             ref={emailInputRef}
@@ -178,7 +162,7 @@ export default function LoginForm() {
             placeholder="Digite sua senha"
             autoComplete="current-password"
             visible={mostrarSenha}
-            onToggle={() => setMostrarSenha(!mostrarSenha)}
+            onToggle={() => setMostrarSenha((previous) => !previous)}
             onChange={() => clearError("password")}
             error={errors.password}
           />

@@ -3,31 +3,28 @@
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 
-import FormField from "./FormField";
-import PasswordField from "./PasswordField";
-import styles from "./AuthForm.module.css";
+import FormField from "../fields/FormField";
+import PasswordField from "../fields/PasswordField";
 
-import { createClient } from "@/lib/supabase/client";
+import styles from "../AuthForm.module.css";
 
-type FormErrors = {
-  fullName?: string;
-  email?: string;
-  password?: string;
-  confirmPassword?: string;
-  accountType?: string;
-};
+import { registerAccount } from "@/lib/auth/authService";
+
+import { validateRegister, type RegisterErrors } from "@/lib/auth/validation";
 
 export default function RegisterForm() {
   const [mostrarSenha, setMostrarSenha] = useState(false);
 
-  const [errors, setErrors] = useState<FormErrors>({});
+  const [errors, setErrors] = useState<RegisterErrors>({});
+
   const [mensagem, setMensagem] = useState("");
   const [erroGeral, setErroGeral] = useState("");
+
   const [enviando, setEnviando] = useState(false);
 
-  function clearError(field: keyof FormErrors) {
-    setErrors((prev) => ({
-      ...prev,
+  function clearError(field: keyof RegisterErrors) {
+    setErrors((previous) => ({
+      ...previous,
       [field]: undefined,
     }));
 
@@ -41,42 +38,24 @@ export default function RegisterForm() {
     const dados = new FormData(event.currentTarget);
 
     const nome = String(dados.get("fullName") ?? "").trim();
+
     const email = String(dados.get("email") ?? "").trim();
+
     const senha = String(dados.get("password") ?? "");
+
     const confirmarSenha = String(dados.get("confirmPassword") ?? "");
+
     const tipoConta = String(dados.get("accountType") ?? "");
 
-    const novosErros: FormErrors = {};
-    const emailValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const registerData = {
+      fullName: nome,
+      email,
+      password: senha,
+      confirmPassword: confirmarSenha,
+      accountType: tipoConta,
+    };
 
-    // VALIDAR NOME
-    if (nome.length < 3) {
-      novosErros.fullName = "Digite seu nome completo.";
-    } else if (nome.includes("@")) {
-      novosErros.fullName = "Informe seu nome, não um e-mail.";
-    }
-
-    // VALIDAR E-MAIL
-    if (!emailValido.test(email)) {
-      novosErros.email = "Digite um e-mail válido.";
-    }
-
-    // VALIDAR SENHA
-    if (senha.length < 8) {
-      novosErros.password = "Sua senha deve ter pelo menos 8 caracteres.";
-    }
-
-    // CONFIRMAR SENHA
-    if (!confirmarSenha) {
-      novosErros.confirmPassword = "Confirme sua senha.";
-    } else if (senha !== confirmarSenha) {
-      novosErros.confirmPassword = "As senhas não coincidem.";
-    }
-
-    // VALIDAR TIPO DE CONTA
-    if (tipoConta !== "cliente" && tipoConta !== "proprietario") {
-      novosErros.accountType = "Escolha o tipo de conta.";
-    }
+    const novosErros = validateRegister(registerData);
 
     setErrors(novosErros);
     setMensagem("");
@@ -89,19 +68,10 @@ export default function RegisterForm() {
     setEnviando(true);
 
     try {
-      const supabase = createClient();
-
-      const { error } = await supabase.auth.signUp({
-        email,
-        password: senha,
-        options: {
-          data: {
-            full_name: nome,
-            account_type: tipoConta,
-          },
-          emailRedirectTo: `${window.location.origin}/login`,
-        },
-      });
+      const { error } = await registerAccount(
+        registerData,
+        window.location.origin,
+      );
 
       if (error) {
         if (error.code === "email_address_not_authorized") {
@@ -116,8 +86,8 @@ export default function RegisterForm() {
               "Tente novamente mais tarde.",
           );
         } else if (error.code === "weak_password") {
-          setErrors((prev) => ({
-            ...prev,
+          setErrors((previous) => ({
+            ...previous,
             password: "A senha não atende aos requisitos de segurança.",
           }));
         } else {
@@ -157,7 +127,6 @@ export default function RegisterForm() {
       </p>
 
       <form className={styles.form} onSubmit={handleSubmit} noValidate>
-        {/* TIPO DE CONTA */}
         <fieldset
           className={styles.accountTypeField}
           aria-invalid={!!errors.accountType}
@@ -212,7 +181,6 @@ export default function RegisterForm() {
           </div>
         </fieldset>
 
-        {/* NOME COMPLETO */}
         <FormField id="fullName" label="Nome completo" error={errors.fullName}>
           <input
             id="fullName"
@@ -229,7 +197,6 @@ export default function RegisterForm() {
           />
         </FormField>
 
-        {/* E-MAIL */}
         <FormField id="registerEmail" label="E-mail" error={errors.email}>
           <input
             id="registerEmail"
@@ -245,7 +212,6 @@ export default function RegisterForm() {
           />
         </FormField>
 
-        {/* SENHA */}
         <FormField id="registerPassword" label="Senha" error={errors.password}>
           <PasswordField
             id="registerPassword"
@@ -253,13 +219,12 @@ export default function RegisterForm() {
             placeholder="Crie uma senha"
             autoComplete="new-password"
             visible={mostrarSenha}
-            onToggle={() => setMostrarSenha(!mostrarSenha)}
+            onToggle={() => setMostrarSenha((previous) => !previous)}
             onChange={() => clearError("password")}
             error={errors.password}
           />
         </FormField>
 
-        {/* CONFIRMAR SENHA */}
         <FormField
           id="confirmPassword"
           label="Confirmar senha"
@@ -282,27 +247,23 @@ export default function RegisterForm() {
           />
         </FormField>
 
-        {/* BOTÃO */}
         <button type="submit" className={styles.submit} disabled={enviando}>
           {enviando ? "Criando conta..." : "Criar conta"}
         </button>
       </form>
 
-      {/* ERRO DO SUPABASE */}
       {erroGeral && (
         <p className={styles.generalError} role="alert">
           {erroGeral}
         </p>
       )}
 
-      {/* SUCESSO */}
       {mensagem && (
         <p className={styles.message} role="status">
           {mensagem}
         </p>
       )}
 
-      {/* LOGIN */}
       <p className={styles.signup}>
         Já possui uma conta? <Link href="/login">Entrar</Link>
       </p>

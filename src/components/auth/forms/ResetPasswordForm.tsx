@@ -1,26 +1,35 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+
 import Link from "next/link";
 
-import { createClient } from "@/lib/supabase/client";
+import FormField from "../fields/FormField";
+import PasswordField from "../fields/PasswordField";
 
-import FormField from "./FormField";
-import PasswordField from "./PasswordField";
-import styles from "./AuthForm.module.css";
+import styles from "../AuthForm.module.css";
+
+import {
+  getCurrentUser,
+  updatePasswordAndSignOut,
+} from "@/lib/auth/authService";
+
+import {
+  validatePasswordReset,
+  type ResetPasswordErrors,
+} from "@/lib/auth/validation";
 
 type Etapa = "verificando" | "pronto" | "invalido" | "concluido";
 
-type ErrosCampos = {
-  senha?: string;
-  confirmacao?: string;
-};
-
 export default function ResetPasswordForm() {
   const [etapa, setEtapa] = useState<Etapa>("verificando");
+
   const [mostrarSenha, setMostrarSenha] = useState(false);
+
   const [erro, setErro] = useState("");
-  const [errosCampos, setErrosCampos] = useState<ErrosCampos>({});
+
+  const [errosCampos, setErrosCampos] = useState<ResetPasswordErrors>({});
+
   const [salvando, setSalvando] = useState(false);
 
   useEffect(() => {
@@ -28,12 +37,10 @@ export default function ResetPasswordForm() {
 
     async function verificarSessao() {
       try {
-        const supabase = createClient();
-
         const {
           data: { user },
           error,
-        } = await supabase.auth.getUser();
+        } = await getCurrentUser();
 
         if (ativo) {
           setEtapa(!error && user ? "pronto" : "invalido");
@@ -55,53 +62,43 @@ export default function ResetPasswordForm() {
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    if (etapa !== "pronto" || salvando) return;
+    if (etapa !== "pronto" || salvando) {
+      return;
+    }
 
     setErro("");
 
     const dados = new FormData(event.currentTarget);
+
     const senha = String(dados.get("password") ?? "");
+
     const confirmarSenha = String(dados.get("confirmPassword") ?? "");
-    const avisos: ErrosCampos = {};
 
-    if (!senha) {
-      avisos.senha = "Informe sua nova senha.";
-    } else if (senha.length < 8) {
-      avisos.senha = "Use pelo menos 8 caracteres.";
-    }
-
-    if (!confirmarSenha) {
-      avisos.confirmacao = "Confirme sua nova senha.";
-    } else if (!avisos.senha && senha !== confirmarSenha) {
-      avisos.confirmacao = "As senhas não coincidem.";
-    }
+    const avisos = validatePasswordReset(senha, confirmarSenha);
 
     setErrosCampos(avisos);
 
-    if (avisos.senha || avisos.confirmacao) return;
+    if (avisos.senha || avisos.confirmacao) {
+      return;
+    }
 
     setSalvando(true);
 
     try {
-      const supabase = createClient();
-      const { error } = await supabase.auth.updateUser({
-        password: senha,
-      });
+      const { error } = await updatePasswordAndSignOut(senha);
 
       if (error) {
         setErro(
           "Não foi possível alterar a senha. " +
             "Solicite um novo link e tente novamente.",
         );
+
         return;
       }
 
-      // Após a alteração, solicitamos um novo login.
-      await supabase.auth.signOut();
-
       setEtapa("concluido");
     } catch {
-      setErro("Ocorreu um problema de conexão. Tente novamente.");
+      setErro("Ocorreu um problema de conexão. " + "Tente novamente.");
     } finally {
       setSalvando(false);
     }
@@ -157,7 +154,7 @@ export default function ResetPasswordForm() {
                 placeholder="Digite sua nova senha"
                 autoComplete="new-password"
                 visible={mostrarSenha}
-                onToggle={() => setMostrarSenha(!mostrarSenha)}
+                onToggle={() => setMostrarSenha((previous) => !previous)}
                 error={errosCampos.senha}
                 onChange={() => {
                   setErro("");
@@ -177,11 +174,14 @@ export default function ResetPasswordForm() {
                 placeholder="Confirme sua nova senha"
                 autoComplete="new-password"
                 visible={mostrarSenha}
-                onToggle={() => setMostrarSenha(!mostrarSenha)}
+                onToggle={() => setMostrarSenha((previous) => !previous)}
                 error={errosCampos.confirmacao}
                 onChange={() => {
                   setErro("");
-                  setErrosCampos((atual) => ({ senha: atual.senha }));
+
+                  setErrosCampos((previous) => ({
+                    senha: previous.senha,
+                  }));
                 }}
               />
             </FormField>

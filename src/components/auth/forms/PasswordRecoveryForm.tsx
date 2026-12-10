@@ -3,9 +3,13 @@
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 
-import { createClient } from "@/lib/supabase/client";
-import FormField from "./FormField";
-import styles from "./AuthForm.module.css";
+import FormField from "../fields/FormField";
+
+import styles from "../AuthForm.module.css";
+
+import { requestPasswordReset } from "@/lib/auth/authService";
+
+import { validateRecoveryEmail } from "@/lib/auth/validation";
 
 export default function PasswordRecoveryForm() {
   const [email, setEmail] = useState("");
@@ -20,26 +24,21 @@ export default function PasswordRecoveryForm() {
     setMensagem("");
 
     const endereco = email.trim();
-    const emailValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    if (!endereco) {
-      setErro("Informe seu e-mail.");
-      return;
-    }
+    const erroValidacao = validateRecoveryEmail(endereco);
 
-    if (!emailValido.test(endereco)) {
-      setErro("Digite um e-mail válido.");
+    if (erroValidacao) {
+      setErro(erroValidacao);
       return;
     }
 
     setEnviando(true);
 
     try {
-      const supabase = createClient();
-
-      const { error } = await supabase.auth.resetPasswordForEmail(endereco, {
-        redirectTo: `${window.location.origin}/auth/callback`,
-      });
+      const { error } = await requestPasswordReset(
+        endereco,
+        window.location.origin,
+      );
 
       if (error) {
         console.error("Erro do Supabase:", {
