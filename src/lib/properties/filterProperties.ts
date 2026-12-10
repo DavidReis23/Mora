@@ -11,6 +11,38 @@ function normalizeText(text: string) {
     .trim();
 }
 
+export function getNearbyCities(filters: PropertyFilterValues): string[] {
+  return filters.includeNearby && filters.city
+    ? (nearbyCities[filters.city] ?? [])
+    : [];
+}
+
+export function getPropertyCities(properties: Property[]): string[] {
+  return [...new Set(properties.map((property) => property.city))].sort(
+    (a, b) => a.localeCompare(b, "pt-BR"),
+  );
+}
+
+export function getPropertyNeighborhoods(
+  properties: Property[],
+  filters: PropertyFilterValues,
+): string[] {
+  const nearby = getNearbyCities(filters);
+
+  return [
+    ...new Set(
+      properties
+        .filter(
+          (property) =>
+            !filters.city ||
+            property.city === filters.city ||
+            nearby.includes(property.city),
+        )
+        .map((property) => property.neighborhood),
+    ),
+  ].sort((a, b) => a.localeCompare(b, "pt-BR"));
+}
+
 export function hasInvalidPriceRange(filters: PropertyFilterValues) {
   return (
     filters.minPrice !== "" &&
@@ -29,10 +61,7 @@ export function filterProperties(
 
   const search = normalizeText(filters.search);
 
-  const nearby =
-    filters.includeNearby && filters.city
-      ? (nearbyCities[filters.city] ?? [])
-      : [];
+  const nearby = getNearbyCities(filters);
 
   return properties.filter((property) => {
     const searchableText = normalizeText(

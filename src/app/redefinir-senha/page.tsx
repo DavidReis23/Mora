@@ -1,5 +1,5 @@
-import AuthLayout from "@/components/auth/AuthLayout";
-import ResetPasswordForm from "@/components/auth/ResetPasswordForm";
+import AuthLayout from "@/components/auth/layout/AuthLayout";
+import ResetPasswordForm from "@/components/auth/forms/ResetPasswordForm";
 
 export default function RedefinirSenhaPage() {
   return (

@@ -1,0 +1,162 @@
+.announceSection {
+    padding: 64px 0;
+
+    background: #edf4fc;
+
+    scroll-margin-top: 90px;
+}
+
+.container {
+    width: calc(100% - (var(--page-spacing) * 2));
+    max-width: var(--container-width);
+
+    margin: 0 auto;
+}
+
+.announceSection .container {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 390px), 1fr));
+
+    align-items: center;
+
+    gap: 48px;
+}
+
+.announceContent {
+    max-width: 560px;
+
+    margin: 0;
+
+    text-align: left;
+}
+
+.eyebrow {
+    display: inline-block;
+
+    margin-bottom: 14px;
+
+    color: var(--primary-dark);
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.announceTitle {
+    color: var(--heading-color);
+
+    font-size: clamp(30px, 3vw, 42px);
+    font-weight: 700;
+    line-height: 1.17;
+    letter-spacing: -1px;
+}
+
+.announceDescription {
+    max-width: 520px;
+
+    margin: 18px 0 0;
+
+    color: #526179;
+
+    font-size: 16px;
+    line-height: 1.75;
+}
+
+.announceButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 50px;
+
+    margin-top: 24px;
+    padding: 14px 26px;
+
+    background: var(--primary-dark);
+
+    border-radius: 9px;
+
+    color: var(--background);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.announceButton:hover {
+    background: #0c3471;
+    transform: translateY(-2px);
+}
+
+.announceButton:focus-visible {
+    outline: 3px solid var(--focus-color);
+    outline-offset: 4px;
+}
+
+.announceNote {
+    margin-top: 14px;
+
+    color: var(--text-secondary);
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.announceSection .container::after {
+    content: "";
+
+    display: block;
+
+    width: 100%;
+    min-height: 260px;
+
+    aspect-ratio: 16 / 10;
+
+    border-radius: 16px;
+
+    background-color: #dce7f3;
+
+    background-image: url("https://images.unsplash.com/photo-1722247523785-629e5cac9b3d?auto=format&fit=crop&w=1200&q=85"
+        );
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    box-shadow: 0 14px 35px rgba(15, 23, 42, 0.10);
+}
+
+@media (max-width: 640px) {
+    .announceSection {
+        padding: 48px 0;
+
+        scroll-margin-top: 170px;
+    }
+
+    .announceTitle {
+        font-size: 32px;
+    }
+
+    .announceDescription {
+        font-size: 15px;
+    }
+
+    .announceButton {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .announceButton {
+        transition: none;
+    }
+
+    .announceButton:hover {
+        transform: none;
+    }
+}

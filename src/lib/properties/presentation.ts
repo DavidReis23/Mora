@@ -1,19 +1,6 @@
-import type { Property } from "@/types/property";
+import type { Property, PropertyPriceUnit } from "@/types/property";
 
-export const typeLabels: Record<Property["type"], string> = {
-  casa: "Casa",
-  apartamento: "Apartamento",
-  terreno: "Terreno",
-  chacara: "Chácara",
-  espaco_eventos: "Espaço para eventos",
-  comercial: "Comercial",
-};
-
-export const purposeLabels: Record<Property["purpose"], string> = {
-  venda: "Venda",
-  aluguel: "Aluguel",
-  evento: "Locação para eventos",
-};
+export { typeLabels, purposeLabels } from "@/constants/propertyOptions";
 
 export const propertyImages: Record<Property["type"], string> = {
   casa: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=85",
@@ -33,10 +20,21 @@ export const propertyImages: Record<Property["type"], string> = {
   comercial: "/casa.png",
 };
 
-export function formatPrice(price: number) {
-  return new Intl.NumberFormat("pt-BR", {
-    style: "currency",
-    currency: "BRL",
-    maximumFractionDigits: 0,
-  }).format(price);
+const priceFormatter = new Intl.NumberFormat("pt-BR", {
+  style: "currency",
+  currency: "BRL",
+  maximumFractionDigits: 0,
+});
+
+export function formatPrice(price: number): string {
+  return priceFormatter.format(price);
+}
+
+const priceUnitLabels: Record<PropertyPriceUnit, string> = {
+  mes: "/mês",
+  diaria: "/diária",
+};
+
+export function formatPriceUnit(priceUnit?: PropertyPriceUnit): string {
+  return priceUnit ? priceUnitLabels[priceUnit] : "";
 }

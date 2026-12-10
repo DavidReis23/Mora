@@ -4,8 +4,8 @@
     z-index: 1000;
 
     width: 100%;
-    background: #ffffff;
-    border-bottom: 1px solid #e5eaf1;
+    background: var(--background);
+    border-bottom: 1px solid var(--border-color);
 }
 
 .container {
@@ -26,7 +26,7 @@
     gap: 8px;
     flex-shrink: 0;
 
-    color: #12458f;
+    color: var(--primary-dark);
     font-size: 27px;
     font-weight: 700;
     letter-spacing: -0.8px;
@@ -51,7 +51,7 @@
     align-items: center;
     justify-content: center;
 
-    color: #17233b;
+    color: var(--foreground);
     font-size: 14px;
     font-weight: 500;
     white-space: nowrap;
@@ -61,7 +61,7 @@
 
 .explore:hover,
 .login:hover {
-    color: #2563eb;
+    color: var(--primary-color);
 }
 
 .login {
@@ -80,9 +80,9 @@
     padding: 10px 20px;
 
     border-radius: 9px;
-    background: #12458f;
+    background: var(--primary-dark);
 
-    color: #ffffff;
+    color: var(--background);
     font-size: 14px;
     font-weight: 600;
     white-space: nowrap;
@@ -173,7 +173,7 @@
 .explore:focus-visible,
 .login:focus-visible,
 .signup:focus-visible {
-    outline: 3px solid #93c5fd;
+    outline: 3px solid var(--focus-color);
     outline-offset: 3px;
 }
 

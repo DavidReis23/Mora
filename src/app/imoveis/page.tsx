@@ -1,8 +1,8 @@
 ﻿import styles from "./page.module.css";
 
 import Header from "@/components/layout/Header";
-import PropertyCarousel from "@/components/properties/PropertyCarousel";
-import PropertyExplorer from "@/components/properties/PropertyExplorer";
+import PropertyCarousel from "@/components/properties/carousel/PropertyCarousel";
+import PropertyExplorer from "@/components/properties/catalog/PropertyExplorer";
 
 export default function PropertiesPage() {
   return (
