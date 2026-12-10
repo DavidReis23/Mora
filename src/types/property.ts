@@ -1,3 +1,4 @@
+
 export type PropertyType =
   | "casa"
   | "apartamento"

@@ -1,4 +1,8 @@
-import type { OwnerListing } from "@/types/owner";
+import type {
+  OwnerListing,
+  OwnerListingPurpose,
+} from "@/types/owner";
+
 import styles from "./OwnerListingCard.module.css";
 
 interface OwnerListingCardProps {
@@ -8,6 +12,12 @@ interface OwnerListingCardProps {
   onToggleStatus: (listingId: string) => void;
   onDelete: (listingId: string) => void;
 }
+
+const purposeLabels: Record<OwnerListingPurpose, string> = {
+  sale: "Venda",
+  rent: "Aluguel",
+  seasonal: "Temporada",
+};
 
 export default function OwnerListingCard({
   listing,
@@ -24,9 +34,15 @@ export default function OwnerListingCard({
   const location = `${listing.city}, ${listing.state}`;
   const isVisible = listing.status === "visible";
 
+  const statusLabel =
+    listing.status === "visible"
+      ? "Visível"
+      : listing.status === "paused"
+        ? "Pausado"
+        : "Rascunho";
+
   return (
     <article className={styles.card}>
-      {/* FOTO DO IMÓVEL */}
       {listing.coverImage ? (
         <div
           className={styles.photo}
@@ -44,30 +60,63 @@ export default function OwnerListingCard({
         </div>
       )}
 
-      {/* INFORMAÇÕES DO ANÚNCIO */}
       <div className={styles.details}>
+        <div className={styles.propertyLabels}>
+          {listing.category && (
+            <span className={styles.categoryTag}>{listing.category}</span>
+          )}
+
+          {listing.purpose && (
+            <span className={styles.purposeTag}>
+              {purposeLabels[listing.purpose]}
+            </span>
+          )}
+        </div>
+
         <h3 className={styles.title}>{listing.title}</h3>
         <p className={styles.location}>{location}</p>
+
         <p className={styles.price}>
-          {formattedPrice} <span>/ {listing.pricePeriod}</span>
+          {formattedPrice}
+          {listing.pricePeriod && (
+            <span> / {listing.pricePeriod}</span>
+          )}
         </p>
 
-        {/* ETIQUETAS */}
+        <ul className={styles.features} aria-label="Características do imóvel">
+          {listing.area !== undefined && (
+            <li>{listing.area} m²</li>
+          )}
+          {listing.bedrooms !== undefined && (
+            <li>
+              {listing.bedrooms}{" "}
+              {listing.bedrooms === 1 ? "quarto" : "quartos"}
+            </li>
+          )}
+          {listing.bathrooms !== undefined && (
+            <li>
+              {listing.bathrooms}{" "}
+              {listing.bathrooms === 1 ? "banheiro" : "banheiros"}
+            </li>
+          )}
+        </ul>
+
         <div className={styles.tags}>
           <span
             className={
               isVisible ? styles.visibleStatus : styles.inactiveStatus
             }
           >
-            {isVisible ? "Visível" : listing.status === "paused" ? "Pausado" : "Rascunho"}
+            {statusLabel}
           </span>
 
-          {listing.isDemo && <span className={styles.demoTag}>Demonstração</span>}
+          {listing.isDemo && (
+            <span className={styles.demoTag}>Demonstração</span>
+          )}
         </div>
       </div>
 
-      {/* AÇÕES DO ANÚNCIO */}
-      <div className={styles.actions} aria-label="Ações do anúncio">
+      <div className={styles.actions} role="group" aria-label="Ações do anúncio">
         <button type="button" onClick={() => onView(listing)}>
           Visualizar
         </button>

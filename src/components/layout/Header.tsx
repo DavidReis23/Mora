@@ -1,25 +1,65 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Mail } from "lucide-react";
 
 import Logo from "@/components/brand/Logo";
 import styles from "./Header.module.css";
 
+type AccountMenuSection =
+  | "perfil"
+  | "anuncios"
+  | "favoritos"
+  | "configuracoes";
+
 type HeaderProps = {
   variant?: "public" | "account" | "announcement";
+  activeSection?: AccountMenuSection;
+  unreadMessagesCount?: number;
 };
 
-export default function Header({ variant = "public" }: HeaderProps) {
+function getMenuLinkClass(
+  section: AccountMenuSection,
+  currentSection: AccountMenuSection,
+) {
+  return `${styles.menuLink} ${
+    currentSection === section ? styles.activeMenuLink : ""
+  }`;
+}
+
+export default function Header({
+  variant = "public",
+  activeSection = "anuncios",
+  unreadMessagesCount = 0,
+}: HeaderProps) {
   const [menuAberto, setMenuAberto] = useState(false);
+  const accountMenuRef = useRef<HTMLDetailsElement>(null);
 
   const isPublic = variant === "public";
   const isAccount = variant === "account";
   const isAnnouncement = variant === "announcement";
   const showAccountMenu = isAccount || isAnnouncement;
 
-  const unreadMessagesCount = 3; // Quantidade demonstrativa
+  useEffect(() => {
+    function fecharAoClicarFora(event: PointerEvent) {
+      const menu = accountMenuRef.current;
+
+      if (
+        menu &&
+        event.target instanceof Node &&
+        !menu.contains(event.target)
+      ) {
+        menu.open = false;
+      }
+    }
+
+    document.addEventListener("pointerdown", fecharAoClicarFora);
+
+    return () => {
+      document.removeEventListener("pointerdown", fecharAoClicarFora);
+    };
+  }, []);
 
   function fecharMenu() {
     setMenuAberto(false);
@@ -28,7 +68,6 @@ export default function Header({ variant = "public" }: HeaderProps) {
   return (
     <header className={styles.header}>
       <div className={styles.container}>
-        {/* LOGO */}
         <Link
           href="/#inicio"
           className={styles.brand}
@@ -39,7 +78,6 @@ export default function Header({ variant = "public" }: HeaderProps) {
           <span>Mora</span>
         </Link>
 
-        {/* BOTÃO DO MENU MOBILE */}
         {!isAnnouncement && (
           <button
             type="button"
@@ -53,7 +91,6 @@ export default function Header({ variant = "public" }: HeaderProps) {
           </button>
         )}
 
-        {/* NAVEGAÇÃO */}
         <nav
           id="menu-principal"
           className={`${styles.navigation} ${
@@ -69,7 +106,6 @@ export default function Header({ variant = "public" }: HeaderProps) {
                 : "Navegação principal"
           }
         >
-          {/* LINKS PÚBLICOS */}
           {!isAnnouncement && (
             <>
               <Link
@@ -88,7 +124,6 @@ export default function Header({ variant = "public" }: HeaderProps) {
                 Imóveis
               </Link>
 
-              {/* O LINK ANUNCIAR APARECE SOMENTE NAS TELAS PÚBLICAS */}
               {isPublic && (
                 <Link
                   href="/#anunciar"
@@ -109,7 +144,6 @@ export default function Header({ variant = "public" }: HeaderProps) {
             </>
           )}
 
-          {/* BOTÃO NA TELA DE CONTA DO PROPRIETÁRIO */}
           {isAccount && (
             <Link
               href="/minha-conta/novo-anuncio"
@@ -121,12 +155,15 @@ export default function Header({ variant = "public" }: HeaderProps) {
             </Link>
           )}
 
-          {/* MENSAGENS NA TELA DE ANÚNCIO */}
-          {isAnnouncement && (
+          {showAccountMenu && (
             <Link
-              href="/minha-conta?secao=mensagens"
+              href="/minha-conta/mensagens"
               className={styles.messagesLink}
-              aria-label={`Mensagens, ${unreadMessagesCount} não lidas`}
+              aria-label={
+                unreadMessagesCount > 0
+                  ? `Mensagens, ${unreadMessagesCount} não lidas`
+                  : "Mensagens"
+              }
               onClick={fecharMenu}
             >
               <Mail size={19} aria-hidden="true" />
@@ -139,9 +176,11 @@ export default function Header({ variant = "public" }: HeaderProps) {
             </Link>
           )}
 
-          {/* MENU DO PERFIL DO PROPRIETÁRIO */}
           {showAccountMenu && (
-            <details className={styles.accountMenu}>
+            <details
+              ref={accountMenuRef}
+              className={styles.accountMenu}
+            >
               <summary
                 className={styles.accountTrigger}
                 aria-label="Abrir menu do proprietário"
@@ -162,7 +201,7 @@ export default function Header({ variant = "public" }: HeaderProps) {
                 <div className={styles.menuLinks}>
                   <Link
                     href="/minha-conta?secao=perfil"
-                    className={styles.menuLink}
+                    className={getMenuLinkClass("perfil", activeSection)}
                     onClick={fecharMenu}
                   >
                     Meu perfil
@@ -170,7 +209,7 @@ export default function Header({ variant = "public" }: HeaderProps) {
 
                   <Link
                     href="/minha-conta?secao=anuncios"
-                    className={`${styles.menuLink} ${styles.activeMenuLink}`}
+                    className={getMenuLinkClass("anuncios", activeSection)}
                     onClick={fecharMenu}
                   >
                     Meus anúncios
@@ -179,7 +218,7 @@ export default function Header({ variant = "public" }: HeaderProps) {
 
                   <Link
                     href="/minha-conta?secao=favoritos"
-                    className={styles.menuLink}
+                    className={getMenuLinkClass("favoritos", activeSection)}
                     onClick={fecharMenu}
                   >
                     Favoritos
@@ -187,7 +226,10 @@ export default function Header({ variant = "public" }: HeaderProps) {
 
                   <Link
                     href="/minha-conta?secao=configuracoes"
-                    className={styles.menuLink}
+                    className={getMenuLinkClass(
+                      "configuracoes",
+                      activeSection,
+                    )}
                     onClick={fecharMenu}
                   >
                     Configurações
@@ -205,7 +247,6 @@ export default function Header({ variant = "public" }: HeaderProps) {
             </details>
           )}
 
-          {/* AÇÕES PÚBLICAS */}
           {isPublic && (
             <>
               <Link

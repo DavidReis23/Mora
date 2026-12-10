@@ -16,7 +16,7 @@ export default function NovoAnuncioPage() {
           {/* LINK DE VOLTA, LOGO ABAIXO DO CABEÇALHO */}
           <Link href="/minha-conta" className={styles.backLink}>
             <span aria-hidden="true">←</span>
-            <span>Voltar para a área do proprietário</span>
+            <span>Voltar para a Área do Proprietário</span>
           </Link>
 
           {/* TÍTULO DA PÁGINA */}

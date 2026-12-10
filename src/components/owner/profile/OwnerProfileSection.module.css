@@ -1,0 +1,318 @@
+.section {
+  padding: 28px;
+  border: 1px solid #dbe5f2;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 12px 32px rgba(23, 35, 59, 0.04);
+}
+
+.sectionHeading {
+  margin-bottom: 24px;
+}
+
+.sectionHeading h2,
+.previewHeading h3 {
+  color: #17233b;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.sectionHeading p {
+  margin-top: 6px;
+  color: #687b99;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.profileLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+  align-items: start;
+  gap: 24px;
+}
+
+.form {
+  display: grid;
+  gap: 22px;
+}
+
+.fieldset {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend,
+.field > span {
+  display: block;
+  margin-bottom: 9px;
+  color: #34445f;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.typeSelector,
+.fieldsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.typeButton,
+.typeButtonActive {
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #d5e0ef;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #526783;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.typeButtonActive {
+  border-color: #164d9b;
+  background: #edf4ff;
+  color: #164d9b;
+  box-shadow: inset 0 0 0 1px #164d9b;
+}
+
+.field {
+  min-width: 0;
+}
+
+.input,
+.textarea {
+  width: 100%;
+  border: 1px solid #d5e0ef;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #17233b;
+  font: inherit;
+  font-size: 14px;
+}
+
+.input {
+  min-height: 44px;
+  padding: 10px 12px;
+}
+
+.textarea {
+  min-height: 112px;
+  padding: 12px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: #8a9ab1;
+}
+
+.input:focus,
+.textarea:focus {
+  border-color: #164d9b;
+  outline: 3px solid rgba(22, 77, 155, 0.14);
+}
+
+.wideField {
+  grid-column: 1 / -1;
+}
+
+.checkboxRow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #526783;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.checkboxRow input {
+  width: 16px;
+  height: 16px;
+  accent-color: #164d9b;
+}
+
+.formFooter {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.saveButton {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 9px;
+  background: #164d9b;
+  color: #ffffff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.saveButton:hover {
+  background: #103c7b;
+}
+
+.saveMessage {
+  color: #35735a;
+  font-size: 13px;
+}
+
+.preview {
+  padding: 20px;
+  border: 1px solid #e0e9f5;
+  border-radius: 14px;
+  background: #f6f9fe;
+}
+
+.previewHeading,
+.publicIdentity {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.previewHeading {
+  margin-bottom: 18px;
+}
+
+.previewHeading h3 {
+  margin-top: 5px;
+  font-size: 16px;
+}
+
+.previewEyebrow {
+  color: #164d9b;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.previewBadge {
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: #edf4ff;
+  color: #164d9b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.publicCard {
+  padding: 18px;
+  border: 1px solid #e0e7f0;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.publicIdentity {
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+.avatar {
+  display: grid;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 50%;
+  background: #e6efff;
+  color: #164d9b;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.accountType {
+  color: #164d9b;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.publicIdentity h4 {
+  margin-top: 4px;
+  color: #17233b;
+  font-size: 15px;
+}
+
+.publicIdentity p,
+.bio,
+.publicCnpj,
+.contactDetails span {
+  color: #687b99;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.publicIdentity p {
+  margin-top: 4px;
+}
+
+.bio {
+  margin: 18px 0;
+}
+
+.publicCnpj {
+  margin: -8px 0 16px;
+}
+
+.contactDetails {
+  display: grid;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid #edf1f6;
+}
+
+.contactDetails p {
+  display: grid;
+  gap: 3px;
+}
+
+.contactDetails strong {
+  color: #34445f;
+  font-size: 12px;
+}
+
+.contactDetails span {
+  overflow-wrap: anywhere;
+}
+
+.typeButton:focus-visible,
+.typeButtonActive:focus-visible,
+.saveButton:focus-visible,
+.checkboxRow input:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+@media (max-width: 850px) {
+  .profileLayout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .section {
+    padding: 20px 16px;
+  }
+
+  .typeSelector,
+  .fieldsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .wideField {
+    grid-column: auto;
+  }
+
+  .preview {
+    padding: 14px;
+  }
+}

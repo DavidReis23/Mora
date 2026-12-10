@@ -1,15 +1,20 @@
 import type { OwnerListing } from "@/types/owner";
 
-/* ANÚNCIOS DEMONSTRATIVOS */
+/* ANÚNCIO DEMONSTRATIVO DA CASA EXIBIDA NO CATÁLOGO */
 export const ownerListingsDemo: OwnerListing[] = [
   {
     id: "demo-1",
-    title: "Chácara Jardim do Sertão",
+    title: "Casa residencial no Centro",
+    category: "Casa",
+    purpose: "sale",
     city: "Tauá",
     state: "CE",
-    price: 580,
-    pricePeriod: "diária",
+    price: 280000,
+    area: 130,
+    bedrooms: 3,
+    bathrooms: 2,
     status: "visible",
+    coverImage: "/casa.png",
     isDemo: true,
   },
 ];

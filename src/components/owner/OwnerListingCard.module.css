@@ -1,21 +1,29 @@
-/* CARD DO ANÚNCIO */
+/* CARTÃO DO ANÚNCIO */
 .card {
   display: grid;
-  grid-template-columns: 132px minmax(0, 1fr) auto;
+  grid-template-columns: 150px minmax(0, 1fr) auto;
   align-items: center;
   gap: 20px;
-
-  padding: 16px;
+  padding: 18px;
   border: 1px solid #e2eaf4;
   border-radius: 16px;
   background: #ffffff;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.card:hover {
+  border-color: #c7d8ef;
+  box-shadow: 0 8px 24px rgba(20, 43, 78, 0.06);
 }
 
 /* FOTO DO IMÓVEL */
 .photo,
 .photoPlaceholder {
-  width: 132px;
-  height: 104px;
+  width: 150px;
+  height: 122px;
+  overflow: hidden;
   border-radius: 12px;
 }
 
@@ -40,51 +48,107 @@
   min-width: 0;
 }
 
+.propertyLabels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 8px;
+}
+
+.categoryTag,
+.purposeTag {
+  display: inline-flex;
+  min-height: 24px;
+  align-items: center;
+  padding: 0 9px;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.categoryTag {
+  background: #f0f3f8;
+  color: #526581;
+}
+
+.purposeTag {
+  background: #edf4ff;
+  color: #164d9b;
+}
+
 .title {
   overflow: hidden;
+  margin: 0;
   color: #17233b;
   font-size: 16px;
   font-weight: 700;
+  line-height: 1.35;
   text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .location {
-  margin-top: 7px;
+  margin: 6px 0 0;
   color: #687b99;
-  font-size: 14px;
+  font-size: 13px;
 }
 
 .price {
-  margin-top: 7px;
-  color: #17233b;
-  font-size: 15px;
-  font-weight: 700;
+  margin: 9px 0 0;
+  color: #164d9b;
+  font-size: 16px;
+  font-weight: 750;
 }
 
 .price span {
   color: #687b99;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 400;
 }
 
-/* ETIQUETAS */
+/* CARACTERÍSTICAS */
+.features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 10px 0 0;
+  padding: 0;
+  color: #526581;
+  font-size: 12px;
+  list-style: none;
+}
+
+.features li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.features li::before {
+  width: 5px;
+  height: 5px;
+  flex: 0 0 5px;
+  border-radius: 50%;
+  background: #8ca8cd;
+  content: "";
+}
+
+/* STATUS DO ANÚNCIO */
 .tags {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 10px;
+  margin-top: 11px;
 }
 
 .visibleStatus,
 .inactiveStatus,
 .demoTag {
   display: inline-flex;
+  min-height: 26px;
   align-items: center;
-  min-height: 28px;
-  padding: 0 10px;
+  padding: 0 9px;
   border-radius: 8px;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
 }
 
@@ -104,25 +168,28 @@
   color: #687b99;
 }
 
-/* AÇÕES DO ANÚNCIO */
+/* AÇÕES */
 .actions {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: flex-end;
   gap: 8px;
 }
 
 .actions button {
   min-height: 38px;
-  padding: 0 12px;
+  padding: 0 9px;
   border: 1px solid #d7e2f0;
   border-radius: 9px;
   background: #ffffff;
   color: #214b8d;
   cursor: pointer;
   font: inherit;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
 }
 
 .actions button:hover {
@@ -139,43 +206,58 @@
   background: #fff5f6;
 }
 
-/* AJUSTE PARA TABLETS */
+.actions button:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+/* TABLETS */
 @media (max-width: 900px) {
   .card {
-    grid-template-columns: 112px minmax(0, 1fr);
+    grid-template-columns: 130px minmax(0, 1fr);
     gap: 16px;
   }
 
   .photo,
   .photoPlaceholder {
-    width: 112px;
-    height: 96px;
+    width: 130px;
+    height: 110px;
   }
 
   .actions {
     grid-column: 2;
-    justify-content: flex-start;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
-/* AJUSTE PARA CELULARES */
+/* CELULARES */
 @media (max-width: 560px) {
   .card {
     grid-template-columns: minmax(0, 1fr);
     gap: 14px;
+    padding: 14px;
   }
 
   .photo,
   .photoPlaceholder {
     width: 100%;
-    height: 180px;
+    height: 190px;
   }
 
   .actions {
     grid-column: 1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .actions button {
-    flex: 1;
+    min-height: 42px;
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .actions button {
+    transition: none;
   }
 }
