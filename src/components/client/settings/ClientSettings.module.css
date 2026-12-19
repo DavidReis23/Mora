@@ -1,0 +1,408 @@
+.page {
+    flex: 1;
+    min-height: 0;
+    padding: 20px 24px 24px;
+    background: #f5f7fb;
+}
+
+.container {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+.heading {
+    margin-bottom: 16px;
+}
+
+.heading>span {
+    color: #12458f;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.heading h1 {
+    margin: 5px 0 4px;
+    color: #14213b;
+    font-size: clamp(26px, 3vw, 32px);
+    font-weight: 700;
+}
+
+.heading p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.content {
+    display: grid;
+    gap: 12px;
+}
+
+.card {
+    min-width: 0;
+    padding: 18px 22px;
+    border: 1px solid #e5eaf1;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.cardHeading {
+    margin-bottom: 12px;
+}
+
+.card h2 {
+    color: #17233b;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.card p {
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.cardHeading p {
+    margin-top: 4px;
+}
+
+.themeOptions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.themeOption {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    min-width: 0;
+    min-height: 52px;
+    padding: 10px 14px;
+
+    border: 1px solid #dbe3ef;
+    border-radius: 9px;
+
+    background: #ffffff;
+    color: #334155;
+
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+}
+
+.themeOption>svg {
+    flex-shrink: 0;
+    color: #12458f;
+}
+
+.themeOption:hover {
+    border-color: #a8bfdf;
+    background: #f8fbff;
+}
+
+.themeOption.selected {
+    border-color: #12458f;
+    background: #f2f7ff;
+}
+
+.radioIndicator {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+
+    width: 18px;
+    height: 18px;
+    margin-left: auto;
+
+    border: 1.5px solid #94a3b8;
+    border-radius: 50%;
+}
+
+.selected .radioIndicator {
+    border-color: #12458f;
+}
+
+.radioDot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #12458f;
+}
+
+.settingRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.settingInfo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.settingInfo h2 {
+    margin-bottom: 3px;
+}
+
+.settingIcon,
+.dangerIcon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 40px;
+
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+}
+
+.settingIcon {
+    background: #edf4ff;
+    color: #12458f;
+}
+
+.dangerIcon {
+    background: #fff1f2;
+    color: #c1354b;
+}
+
+.secondaryButton,
+.primaryButton,
+.dangerButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    gap: 8px;
+
+    min-height: 38px;
+    padding: 8px 14px;
+
+    border-radius: 8px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.secondaryButton {
+    border: 1px solid #dbe3ef;
+    background: #ffffff;
+    color: #12458f;
+}
+
+.secondaryButton:hover {
+    background: #f4f8ff;
+}
+
+.secondaryButton>svg {
+    transition: transform 0.2s ease;
+}
+
+.chevronOpen {
+    transform: rotate(180deg);
+}
+
+.primaryButton {
+    border: 1px solid #12458f;
+    background: #12458f;
+    color: #ffffff;
+}
+
+.primaryButton:hover:not(:disabled) {
+    background: #0c3471;
+}
+
+.primaryButton:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.passwordForm {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #e5eaf1;
+}
+
+.formGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.field label {
+    color: #334155;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.field input {
+    width: 100%;
+    height: 42px;
+    padding: 0 12px;
+
+    border: 1px solid #dbe3ef;
+    border-radius: 8px;
+    background: #ffffff;
+
+    color: #17233b;
+    font: inherit;
+    font-size: 13px;
+}
+
+.field input:focus {
+    outline: none;
+    border-color: #12458f;
+    box-shadow: 0 0 0 3px rgba(18, 69, 143, 0.1);
+}
+
+.formFooter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-top: 16px;
+}
+
+.feedback {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 12px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.feedbackSuccess {
+    color: #16703b;
+}
+
+.feedbackError {
+    color: #b42332;
+}
+
+.dangerCard {
+    border-color: #efdadd;
+}
+
+.dangerButton {
+    border: 1px solid #e7bfc5;
+    background: #fff5f5;
+    color: #b42332;
+}
+
+.dangerButton:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.pendingNote {
+    display: inline-block;
+    margin-top: 4px;
+    color: #9a5962;
+    font-size: 11px;
+}
+
+.dangerNotice {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #f4e5e7;
+}
+
+.dangerNotice svg {
+    flex-shrink: 0;
+    color: #b4535f;
+}
+
+.dangerNotice p {
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.themeOption:focus-visible,
+.secondaryButton:focus-visible,
+.primaryButton:focus-visible,
+.dangerButton:focus-visible,
+.field input:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+    .formGrid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 760px) {
+    .page {
+        padding: 20px 16px 28px;
+    }
+
+    .heading {
+        margin-bottom: 18px;
+    }
+
+    .card {
+        padding: 18px 16px;
+    }
+
+    .themeOptions {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .themeOption {
+        min-height: 48px;
+        padding: 10px 12px;
+    }
+
+    .settingRow {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+    }
+
+    .settingInfo {
+        align-items: flex-start;
+    }
+
+    .secondaryButton,
+    .dangerButton {
+        align-self: flex-start;
+    }
+
+    .formFooter {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .primaryButton {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .secondaryButton>svg {
+        transition: none;
+    }
+}
