@@ -94,6 +94,171 @@
     background: #0c3471;
 }
 
+.clientNavigation {
+    gap: 28px;
+    margin-left: auto;
+}
+
+.clientActions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.accountMenu {
+    position: relative;
+}
+
+.accountTrigger {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 10px 4px 5px;
+    border: 1px solid #e1e8f2;
+    border-radius: 30px;
+    background: #fff;
+    cursor: pointer;
+    list-style: none;
+}
+
+.accountTrigger::-webkit-details-marker {
+    display: none;
+}
+
+.avatar {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #e6efff;
+    color: #12458f;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.dropdown {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    z-index: 1100;
+    width: 260px;
+    padding: 10px;
+    background: #fff;
+    border: 1px solid #e5eaf1;
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+}
+
+.dropdownHeader {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 12px;
+    border-bottom: 1px solid #e5eaf1;
+}
+
+.dropdownHeader strong {
+    font-size: 14px;
+    color: #17233b;
+}
+
+.dropdownHeader span {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.dropdownLink,
+.logoutButton {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #334155;
+    font-size: 13px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.dropdownLink:hover,
+.logoutButton:hover {
+    background: #f1f5fb;
+}
+
+.logoutButton {
+    margin-top: 6px;
+    border-top: 1px solid #e5eaf1;
+    color: #c1354b;
+}
+
+.mobileMenuButton {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    background: transparent;
+    color: #12458f;
+    cursor: pointer;
+}
+
+@media (max-width: 760px) {
+    .container {
+        position: relative;
+    }
+
+    .clientNavigation {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 12px;
+        background: #fff;
+        border: 1px solid #e5eaf1;
+        border-radius: 0 0 12px 12px;
+        box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    .clientNavigationOpen {
+        display: flex;
+    }
+
+    .clientNavigation .explore {
+        display: block;
+        padding: 12px;
+    }
+
+    .clientActions {
+        margin-left: auto;
+    }
+
+    .mobileMenuButton {
+        display: flex;
+    }
+
+    .dropdown {
+        width: min(260px, calc(100vw - 32px));
+    }
+}
+
+.accountTrigger:focus-visible,
+.dropdownLink:focus-visible,
+.logoutButton:focus-visible,
+.mobileMenuButton:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 2px;
+}
+
 @media (max-width: 1000px) {
     .container {
         gap: 16px;
