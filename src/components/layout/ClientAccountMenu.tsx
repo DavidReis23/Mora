@@ -199,7 +199,7 @@ export default function ClientAccountMenu() {
           </Link>
 
           <Link
-            href="/cliente?secao=configuracoes"
+            href="/cliente/configuracoes"
             className={styles.link}
             onClick={closeMenu}
           >
