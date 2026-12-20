@@ -2,13 +2,13 @@
     margin-bottom: 28px;
     padding-bottom: 28px;
 
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid var(--border-color);
 }
 
 .section h2 {
     margin-bottom: 18px;
 
-    color: #17233b;
+    color: var(--foreground);
     font-size: 21px;
     font-weight: 700;
 }
@@ -32,23 +32,23 @@
 
     gap: 8px;
 
-    border: 1px solid #dbe3ef;
+    border: 1px solid var(--control-border);
     border-radius: 10px;
-    background: #ffffff;
+    background: var(--surface);
 }
 
 .feature svg {
-    color: #12458f;
+    color: var(--primary-dark);
 }
 
 .feature strong {
-    color: #17233b;
+    color: var(--foreground);
     font-size: 17px;
     font-weight: 700;
 }
 
 .feature span {
-    color: #64748b;
+    color: var(--text-secondary);
     font-size: 12px;
 }
 

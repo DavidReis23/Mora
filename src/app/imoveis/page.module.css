@@ -14,13 +14,13 @@
     letter-spacing: -0.055em;
     line-height: 1.12;
     font-weight: 700;
-    color: #17233b;
+    color: var(--foreground);
 }
 
 .heading p {
     font-size: 16px;
     margin-top: 5px;
-    color: #53657c;
+    color: var(--text-body);
 }
 
 .favoriteButton,

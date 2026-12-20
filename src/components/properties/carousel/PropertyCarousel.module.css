@@ -10,7 +10,7 @@
 .carousel h2 {
     font-size: 21px;
     font-weight: 700;
-    color: #17233b;
+    color: var(--foreground);
     margin-bottom: 12px;
 }
 
@@ -60,9 +60,9 @@
     align-items: center;
     justify-content: center;
 
-    background: #ffffff;
-    color: #12458f;
-    border: 1px solid #dbe3ef;
+    background: var(--surface);
+    color: var(--primary-dark);
+    border: 1px solid var(--control-border);
     border-radius: 50%;
 
     cursor: pointer;
@@ -80,8 +80,8 @@
 
 .prevButton:hover,
 .nextButton:hover {
-    background: #12458f;
-    color: #ffffff;
+    background: var(--action);
+    color: var(--on-action);
 }
 
 .indicators {
@@ -98,7 +98,7 @@
 
     border: none;
     border-radius: 20px;
-    background: #c5d1df;
+    background: var(--control-border);
 
     cursor: pointer;
     transition: width 0.3s ease, background 0.3s ease;
@@ -106,7 +106,7 @@
 
 .dot.active {
     width: 24px;
-    background: #12458f;
+    background: var(--primary-dark);
 }
 
 @media (max-width: 900px) {

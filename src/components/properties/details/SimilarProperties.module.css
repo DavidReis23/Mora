@@ -5,7 +5,7 @@
 .similarSection h2 {
     margin-bottom: 18px;
 
-    color: #17233b;
+    color: var(--foreground);
     font-size: 21px;
     font-weight: 700;
 }

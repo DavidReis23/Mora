@@ -2,7 +2,9 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Sun, Moon } from "lucide-react";
+
+import { changeTheme, darkQuery, getTheme } from "@/lib/theme";
 
 import Logo from "@/components/brand/Logo";
 import ClientAccountMenu from "./ClientAccountMenu";
@@ -20,6 +22,16 @@ export default function Header({ variant = "public" }: HeaderProps) {
 
   function closeMenu() {
     setMobileOpen(false);
+  }
+
+  function toggleTheme() {
+    const preference = getTheme();
+
+    const isDark =
+      preference === "dark" ||
+      (preference === "system" && window.matchMedia(darkQuery).matches);
+
+    changeTheme(isDark ? "light" : "dark");
   }
 
   return (
@@ -93,6 +105,22 @@ export default function Header({ variant = "public" }: HeaderProps) {
                 Sobre
               </Link>
 
+              <button
+                type="button"
+                className={styles.themeToggle}
+                onClick={toggleTheme}
+                aria-label="Alternar tema claro ou escuro"
+                title="Alternar tema"
+              >
+                <Moon
+                  size={19}
+                  className={styles.moonIcon}
+                  aria-hidden="true"
+                />
+
+                <Sun size={19} className={styles.sunIcon} aria-hidden="true" />
+              </button>
+
               <Link href="/login" className={styles.login}>
                 Entrar
               </Link>
@@ -103,6 +131,7 @@ export default function Header({ variant = "public" }: HeaderProps) {
             </>
           )}
         </nav>
+
         {isClient && (
           <div className={styles.clientActions}>
             <button

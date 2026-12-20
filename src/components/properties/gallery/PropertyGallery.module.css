@@ -16,7 +16,7 @@
     overflow: hidden;
     border-radius: 16px;
 
-    background: #e9eef5;
+    background: var(--media-bg);
 }
 
 
@@ -95,10 +95,10 @@
     width: 48px;
     height: 48px;
 
-    background: rgba(255, 255, 255, 0.95);
-    color: #12458f;
+    background: var(--surface);
+    color: var(--primary-dark);
 
-    border: 1px solid #dbe4f0;
+    border: 1px solid var(--control-border);
     border-radius: 50%;
 
     cursor: pointer;
@@ -111,8 +111,8 @@
 }
 
 .navButton:hover {
-    background: #12458f;
-    color: #ffffff;
+    background: var(--action);
+    color: var(--on-action);
 }
 
 .prevButton {
@@ -138,10 +138,10 @@
     width: 44px;
     height: 44px;
 
-    background: rgba(255, 255, 255, 0.96);
-    color: #12458f;
+    background: var(--surface);
+    color: var(--primary-dark);
 
-    border: 1px solid #dbe4f0;
+    border: 1px solid var(--control-border);
     border-radius: 10px;
 
     cursor: pointer;
@@ -154,8 +154,8 @@
 }
 
 .iconButton:hover {
-    background: #12458f;
-    color: #ffffff;
+    background: var(--action);
+    color: var(--on-action);
 }
 
 .counter {
@@ -167,7 +167,7 @@
     padding: 8px 14px;
 
     background: rgba(15, 23, 42, 0.75);
-    color: #ffffff;
+    color: var(--on-action);
 
     border-radius: 8px;
 
@@ -186,7 +186,7 @@
     padding: 8px 12px;
 
     background: rgba(15, 23, 42, 0.65);
-    color: #ffffff;
+    color: var(--on-action);
 
     border-radius: 8px;
 
@@ -216,7 +216,7 @@
 
     overflow: hidden;
 
-    background: #e9eef5;
+    background: var(--media-bg);
 
     border: 2px solid transparent;
     border-radius: 8px;
@@ -235,7 +235,7 @@
 }
 
 .thumbnail.active {
-    border-color: #12458f;
+    border-color: var(--primary-dark);
     opacity: 1;
 }
 
@@ -253,12 +253,12 @@
 .navButton:focus-visible,
 .iconButton:focus-visible,
 .thumbnail:focus-visible {
-    outline: 3px solid #2563eb;
+    outline: 3px solid var(--primary-color);
     outline-offset: 3px;
 }
 
 .imageButton:focus-visible {
-    outline: 3px solid #2563eb;
+    outline: 3px solid var(--primary-color);
     outline-offset: -4px;
 }
 

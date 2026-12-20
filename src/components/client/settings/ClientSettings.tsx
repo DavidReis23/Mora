@@ -14,48 +14,21 @@ import {
 } from "lucide-react";
 
 import { createClient } from "@/lib/supabase/client";
+import { changeTheme, getTheme, subscribeTheme } from "@/lib/theme";
+
 import styles from "./ClientSettings.module.css";
 import DeleteAccount from "./DeleteAccount";
-
-type Theme = "light" | "dark" | "system";
 
 type Feedback = {
   type: "success" | "error";
   text: string;
 } | null;
 
-const STORAGE_KEY = "mora-theme";
-const THEME_EVENT = "mora-theme-change";
-
 const themes = [
   { value: "light", label: "Claro", Icon: Sun },
   { value: "dark", label: "Escuro", Icon: Moon },
   { value: "system", label: "Automático", Icon: Monitor },
 ] as const;
-
-function subscribeTheme(callback: () => void) {
-  window.addEventListener("storage", callback);
-  window.addEventListener(THEME_EVENT, callback);
-
-  return () => {
-    window.removeEventListener("storage", callback);
-    window.removeEventListener(THEME_EVENT, callback);
-  };
-}
-
-function getTheme(): Theme {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-
-    if (saved === "light" || saved === "dark") {
-      return saved;
-    }
-  } catch {
-    return "system";
-  }
-
-  return "system";
-}
 
 export default function ClientSettings() {
   const theme = useSyncExternalStore(subscribeTheme, getTheme, () => "system");
@@ -67,13 +40,6 @@ export default function ClientSettings() {
 
   const [saving, setSaving] = useState(false);
   const [feedback, setFeedback] = useState<Feedback>(null);
-
-  function changeTheme(value: Theme) {
-    try {
-      localStorage.setItem(STORAGE_KEY, value);
-      window.dispatchEvent(new Event(THEME_EVENT));
-    } catch {}
-  }
 
   async function handlePasswordChange(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -158,7 +124,9 @@ export default function ClientSettings() {
       <div className={styles.container}>
         <header className={styles.heading}>
           <span>ÁREA DO CLIENTE</span>
+
           <h1>Configurações</h1>
+
           <p>
             Personalize sua experiência e gerencie a segurança da sua conta.
           </p>
@@ -209,6 +177,7 @@ export default function ClientSettings() {
 
                 <div>
                   <h2>Alterar senha</h2>
+
                   <p>Atualize sua senha para manter sua conta protegida.</p>
                 </div>
               </div>
@@ -224,6 +193,7 @@ export default function ClientSettings() {
                 aria-controls="password-fields"
               >
                 {passwordOpen ? "Cancelar" : "Alterar senha"}
+
                 <ChevronDown
                   size={16}
                   className={passwordOpen ? styles.chevronOpen : ""}
@@ -240,6 +210,7 @@ export default function ClientSettings() {
                 <div className={styles.formGrid}>
                   <div className={styles.field}>
                     <label htmlFor="current-password">Senha atual</label>
+
                     <input
                       id="current-password"
                       type="password"
@@ -255,6 +226,7 @@ export default function ClientSettings() {
 
                   <div className={styles.field}>
                     <label htmlFor="new-password">Nova senha</label>
+
                     <input
                       id="new-password"
                       type="password"
@@ -271,6 +243,7 @@ export default function ClientSettings() {
                     <label htmlFor="confirm-password">
                       Confirmar nova senha
                     </label>
+
                     <input
                       id="confirm-password"
                       type="password"
@@ -294,6 +267,7 @@ export default function ClientSettings() {
                     disabled={saving}
                   >
                     <Save size={17} />
+
                     {saving ? "Salvando..." : "Salvar nova senha"}
                   </button>
                 </div>

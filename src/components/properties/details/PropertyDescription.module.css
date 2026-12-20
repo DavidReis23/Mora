@@ -2,13 +2,13 @@
     margin-bottom: 28px;
     padding-bottom: 28px;
 
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid var(--border-color);
 }
 
 .section h2 {
     margin-bottom: 18px;
 
-    color: #17233b;
+    color: var(--foreground);
     font-size: 21px;
     font-weight: 700;
 }
@@ -16,7 +16,7 @@
 .description {
     margin-bottom: 12px;
 
-    color: #53657c;
+    color: var(--text-body);
     font-size: 15px;
     line-height: 1.7;
 }

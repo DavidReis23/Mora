@@ -7,13 +7,13 @@
 
     margin-bottom: 8px;
 
-    color: #12458f;
+    color: var(--property-label, var(--primary-dark));
     font-size: 14px;
     font-weight: 600;
 }
 
 .heading h1 {
-    color: #17233b;
+    color: var(--foreground);
     font-size: clamp(26px, 4vw, 36px);
     font-weight: 700;
     line-height: 1.2;
@@ -27,6 +27,6 @@
 
     margin-top: 10px;
 
-    color: #64748b;
+    color: var(--text-secondary);
     font-size: 14px;
 }

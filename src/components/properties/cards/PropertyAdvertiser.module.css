@@ -17,8 +17,8 @@
     overflow: hidden;
     border-radius: 50%;
 
-    background: #eaf1fb;
-    color: #12458f;
+    background: var(--accent-soft);
+    color: var(--primary-dark);
 
     font-size: 12px;
     font-weight: 700;
@@ -38,13 +38,13 @@
 }
 
 .information strong {
-    color: #17233b;
+    color: var(--foreground);
     font-size: 12px;
     font-weight: 600;
     overflow-wrap: anywhere;
 }
 
 .information span {
-    color: #64748b;
+    color: var(--text-secondary);
     font-size: 11px;
 }

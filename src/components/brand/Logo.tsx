@@ -17,7 +17,7 @@ export default function Logo({ size = 64, plain = false }: LogoProps) {
       {!plain && <rect width="64" height="64" rx="14" fill="#2563EB" />}
 
       <g
-        stroke={plain ? "#11458F" : "#FFFFFF"}
+        stroke={plain ? "currentColor" : "#FFFFFF"}
         strokeWidth="2.7"
         strokeLinecap="round"
         strokeLinejoin="round"

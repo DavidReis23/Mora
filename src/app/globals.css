@@ -1,23 +1,125 @@
+/* TEMA CLARO */
 :root {
-  --background: #ffffff;
-  --foreground: #17233b;
+  color-scheme: light;
 
+  /* FUNDOS E SUPERFÍCIES */
+  --background: #ffffff;
+  --surface: #ffffff;
+  --surface-light: #f8fafc;
+  --page-bg: #f5f7fb;
+  --field-bg: #ffffff;
+
+  /* TEXTOS */
+  --foreground: #17233b;
+  --heading-color: #14213b;
+  --text-label: #334155;
+  --text-body: #526179;
+  --text-secondary: #617086;
+  --placeholder: #64748b;
+
+  /* BORDAS */
+  --border-color: #e5eaf1;
+  --control-border: #dbe3ef;
+  --control-hover: #94a3b8;
+
+  /* IDENTIDADE VISUAL E BOTÕES */
   --primary-color: #2563eb;
   --primary-dark: #12458f;
-
-  --text-secondary: #64748b;
-  --border-color: #e5eaf1;
-  --surface-light: #f8fafc;
-
-  /* TÍTULOS E ACESSIBILIDADE */
-  --heading-color: #14213b;
+  --action: #12458f;
+  --action-hover: #0c3471;
+  --action-bright: #2563eb;
+  --action-bright-hover: #1d4ed8;
+  --on-action: #ffffff;
   --focus-color: #93c5fd;
+
+  /* DESTAQUES E SELEÇÕES */
+  --accent-soft: #edf4ff;
+  --accent-selected: #f2f7ff;
+  --accent-hover: #f0f5fc;
+  --accent-border: #bfdbfe;
+  --section-bg: #edf4fc;
+  --media-bg: #e9eef5;
+
+  /* ERROS E EXCLUSÕES */
+  --danger: #b42332;
+  --danger-soft: #fff5f5;
+  --danger-border: #efdadd;
+  --danger-control: #e7bfc5;
+  --danger-hover: #ffe9eb;
+  --danger-action: #b42332;
+  --danger-action-hover: #931c2a;
+
+  /* SUCESSO */
+  --success: #166534;
+  --success-soft: #ecfdf3;
+  --success-border: #bbf7d0;
 
   /* LAYOUT */
   --container-width: 1200px;
   --page-spacing: 24px;
 }
 
+/* TEMA ESCURO — GRAFITE E AZUL */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* FUNDOS E SUPERFÍCIES */
+  --background: #111214;
+  --page-bg: var(--background);
+  --surface: #1c1d20;
+  --surface-light: #25262a;
+  --section-bg: #191a1e;
+  --field-bg: #151619;
+  --media-bg: #282a2f;
+
+  /* TEXTOS */
+  --foreground: #f1f2f4;
+  --heading-color: #fafafa;
+  --text-label: #dedfe3;
+  --text-body: #c6c9cf;
+  --text-secondary: #aeb2bb;
+  --placeholder: #9da2ad;
+
+  /* BORDAS */
+  --border-color: #33353b;
+  --control-border: #414349;
+  --control-hover: #878d99;
+
+  /* IDENTIDADE VISUAL E BOTÕES */
+  --brand: #92bbff;
+  --primary-color: #aac8ff;
+  --primary-dark: #86b2ff;
+  --action: #295ecb;
+  --action-hover: #204fac;
+  --action-bright: var(--action);
+  --action-bright-hover: var(--action-hover);
+  --on-action: #ffffff;
+  --focus-color: #92bbff;
+
+  /* DESTAQUES E SELEÇÕES */
+  --accent-soft: #22314b;
+  --accent-selected: #203451;
+  --accent-hover: #242e40;
+  --accent-border: #466696;
+
+  /* IMÓVEIS */
+  --property-price: var(--heading-color);
+  --property-label: var(--foreground);
+
+  /* ERROS E EXCLUSÕES */
+  --danger: #ff9caa;
+  --danger-soft: #342126;
+  --danger-border: #583239;
+  --danger-control: #95505e;
+  --danger-hover: #48272f;
+  --danger-action: #b42332;
+  --danger-action-hover: #931c2a;
+
+  /* SUCESSO */
+  --success: #82deac;
+  --success-soft: #153127;
+  --success-border: #286048;
+}
 
 * {
   box-sizing: border-box;
@@ -29,7 +131,6 @@ html {
   min-height: 100%;
   scroll-behavior: smooth;
   scroll-padding-top: 96px;
-  color-scheme: light;
   scrollbar-gutter: stable;
 }
 
@@ -78,7 +179,7 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid #93c5fd;
+  outline: 3px solid var(--focus-color);
   outline-offset: 3px;
 }
 

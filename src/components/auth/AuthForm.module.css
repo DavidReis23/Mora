@@ -3,9 +3,9 @@
     max-width: 470px;
     padding: 28px;
 
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--border-color);
     border-radius: 20px;
-    background: var(--background);
+    background: var(--surface);
 
     box-shadow: 0 12px 36px rgba(15, 23, 42, 0.08);
 }
@@ -65,7 +65,7 @@
 }
 
 .fieldError {
-    color: #dc2626;
+    color: var(--danger);
     font-size: 11px;
     font-weight: 400;
     line-height: 1.4;
@@ -80,10 +80,10 @@
     height: 44px;
     padding: 0 13px;
 
-    border: 1px solid #cbd5e1;
+    border: 1px solid var(--control-border);
     border-radius: 9px;
 
-    background: var(--background);
+    background: var(--field-bg);
     color: var(--foreground);
 
     font: inherit;
@@ -98,7 +98,7 @@
 }
 
 .field input::placeholder {
-    color: #94a3b8;
+    color: var(--placeholder);
 }
 
 .passwordField {
@@ -140,7 +140,7 @@
     align-items: center;
     gap: 8px;
 
-    color: #475569;
+    color: var(--text-body);
     font-size: 12px;
     cursor: pointer;
 }
@@ -175,8 +175,8 @@
     border: none;
     border-radius: 9px;
 
-    background: var(--primary-color);
-    color: var(--background);
+    background: var(--action-bright);
+    color: var(--on-action);
 
     font: inherit;
     font-size: 14px;
@@ -187,7 +187,7 @@
 }
 
 .submit:hover {
-    background: #1d4ed8;
+    background: var(--action-bright-hover);
 }
 
 .submit:disabled {
@@ -210,7 +210,7 @@
 
     margin: 14px 0;
 
-    color: #94a3b8;
+    color: var(--placeholder);
     font-size: 12px;
 }
 
@@ -219,17 +219,17 @@
     content: "";
     flex: 1;
     height: 1px;
-    background: #e2e8f0;
+    background: var(--border-color);
 }
 
 .explore {
     display: block;
     padding: 11px 12px;
 
-    border: 1px solid #cbd5e1;
+    border: 1px solid var(--control-border);
     border-radius: 9px;
 
-    color: #334155;
+    color: var(--text-label);
     font-size: 12px;
     font-weight: 600;
     text-align: center;
@@ -245,9 +245,9 @@
     padding: 11px;
 
     border-radius: 9px;
-    background: #eff6ff;
+    background: var(--accent-soft);
 
-    color: #1e40af;
+    color: var(--primary-color);
     font-size: 12px;
     line-height: 1.5;
 }
@@ -255,17 +255,17 @@
 .generalError {
     margin-top: 12px;
 
-    color: #dc2626;
+    color: var(--danger);
     font-size: 12px;
     line-height: 1.5;
 }
 
 .field .inputError {
-    border-color: #dc2626;
+    border-color: var(--danger);
 }
 
 .field .inputError:focus {
-    border-color: #dc2626;
+    border-color: var(--danger);
     box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
 }
 
@@ -273,7 +273,7 @@
     display: block;
     margin-top: 3px;
 
-    color: #dc2626;
+    color: var(--danger);
     font-size: 11px;
     line-height: 1.4;
 }
@@ -341,7 +341,7 @@
     min-width: 0;
     padding: 10px;
 
-    border: 1px solid #cbd5e1;
+    border: 1px solid var(--control-border);
     border-radius: 10px;
 
     cursor: pointer;
@@ -376,7 +376,7 @@
 
 .accountTypeOption:has(input:checked) {
     border-color: var(--primary-color);
-    background: #eff6ff;
+    background: var(--accent-soft);
 }
 
 .accountTypeOption:focus-within {

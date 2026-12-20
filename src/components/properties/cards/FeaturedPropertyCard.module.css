@@ -29,8 +29,8 @@
     left: 16px;
     z-index: 1;
 
-    background: #ffffff;
-    color: #12458f;
+    background: var(--surface);
+    color: var(--property-label, var(--primary-dark));
 
     padding: 5px 10px;
     border-radius: 6px;

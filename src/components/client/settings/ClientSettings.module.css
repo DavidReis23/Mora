@@ -2,7 +2,7 @@
     flex: 1;
     min-height: 0;
     padding: 20px 24px 24px;
-    background: #f5f7fb;
+    background: var(--page-bg);
 }
 
 .container {
@@ -16,7 +16,7 @@
 }
 
 .heading>span {
-    color: #12458f;
+    color: var(--primary-dark);
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 1.2px;
@@ -24,13 +24,13 @@
 
 .heading h1 {
     margin: 5px 0 4px;
-    color: #14213b;
+    color: var(--heading-color);
     font-size: clamp(26px, 3vw, 32px);
     font-weight: 700;
 }
 
 .heading p {
-    color: #64748b;
+    color: var(--text-secondary);
     font-size: 13px;
     line-height: 1.5;
 }
@@ -43,9 +43,11 @@
 .card {
     min-width: 0;
     padding: 18px 22px;
-    border: 1px solid #e5eaf1;
+
+    border: 1px solid var(--border-color);
     border-radius: 12px;
-    background: #ffffff;
+
+    background: var(--surface);
 }
 
 .cardHeading {
@@ -53,13 +55,13 @@
 }
 
 .card h2 {
-    color: #17233b;
+    color: var(--foreground);
     font-size: 17px;
     font-weight: 700;
 }
 
 .card p {
-    color: #64748b;
+    color: var(--text-secondary);
     font-size: 12px;
     line-height: 1.5;
 }
@@ -83,11 +85,11 @@
     min-height: 52px;
     padding: 10px 14px;
 
-    border: 1px solid #dbe3ef;
+    border: 1px solid var(--control-border);
     border-radius: 9px;
 
-    background: #ffffff;
-    color: #334155;
+    background: var(--surface);
+    color: var(--text-label);
 
     font: inherit;
     font-size: 13px;
@@ -98,17 +100,17 @@
 
 .themeOption>svg {
     flex-shrink: 0;
-    color: #12458f;
+    color: var(--primary-dark);
 }
 
 .themeOption:hover {
-    border-color: #a8bfdf;
-    background: #f8fbff;
+    border-color: var(--control-hover);
+    background: var(--accent-hover);
 }
 
 .themeOption.selected {
-    border-color: #12458f;
-    background: #f2f7ff;
+    border-color: var(--primary-dark);
+    background: var(--accent-selected);
 }
 
 .radioIndicator {
@@ -120,19 +122,20 @@
     height: 18px;
     margin-left: auto;
 
-    border: 1.5px solid #94a3b8;
+    border: 1.5px solid var(--control-hover);
     border-radius: 50%;
 }
 
 .selected .radioIndicator {
-    border-color: #12458f;
+    border-color: var(--primary-dark);
 }
 
 .radioDot {
     width: 9px;
     height: 9px;
+
     border-radius: 50%;
-    background: #12458f;
+    background: var(--primary-dark);
 }
 
 .settingRow {
@@ -153,30 +156,21 @@
     margin-bottom: 3px;
 }
 
-.settingIcon,
-.dangerIcon {
+.settingIcon {
     display: grid;
     place-items: center;
     flex: 0 0 40px;
 
     width: 40px;
     height: 40px;
+
     border-radius: 10px;
-}
-
-.settingIcon {
-    background: #edf4ff;
-    color: #12458f;
-}
-
-.dangerIcon {
-    background: #fff1f2;
-    color: #c1354b;
+    background: var(--accent-soft);
+    color: var(--primary-dark);
 }
 
 .secondaryButton,
-.primaryButton,
-.dangerButton {
+.primaryButton {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -187,6 +181,7 @@
     padding: 8px 14px;
 
     border-radius: 8px;
+
     font: inherit;
     font-size: 12px;
     font-weight: 600;
@@ -195,13 +190,13 @@
 }
 
 .secondaryButton {
-    border: 1px solid #dbe3ef;
-    background: #ffffff;
-    color: #12458f;
+    border: 1px solid var(--control-border);
+    background: var(--surface);
+    color: var(--primary-dark);
 }
 
 .secondaryButton:hover {
-    background: #f4f8ff;
+    background: var(--accent-hover);
 }
 
 .secondaryButton>svg {
@@ -213,13 +208,13 @@
 }
 
 .primaryButton {
-    border: 1px solid #12458f;
-    background: #12458f;
-    color: #ffffff;
+    border: 1px solid var(--action);
+    background: var(--action);
+    color: var(--on-action);
 }
 
 .primaryButton:hover:not(:disabled) {
-    background: #0c3471;
+    background: var(--action-hover);
 }
 
 .primaryButton:disabled {
@@ -230,7 +225,7 @@
 .passwordForm {
     margin-top: 16px;
     padding-top: 16px;
-    border-top: 1px solid #e5eaf1;
+    border-top: 1px solid var(--border-color);
 }
 
 .formGrid {
@@ -247,7 +242,7 @@
 }
 
 .field label {
-    color: #334155;
+    color: var(--text-label);
     font-size: 12px;
     font-weight: 600;
 }
@@ -257,19 +252,22 @@
     height: 42px;
     padding: 0 12px;
 
-    border: 1px solid #dbe3ef;
+    border: 1px solid var(--control-border);
     border-radius: 8px;
-    background: #ffffff;
 
-    color: #17233b;
+    background: var(--field-bg);
+    color: var(--foreground);
+
     font: inherit;
     font-size: 13px;
 }
 
+.field input::placeholder {
+    color: var(--placeholder);
+}
+
 .field input:focus {
-    outline: none;
-    border-color: #12458f;
-    box-shadow: 0 0 0 3px rgba(18, 69, 143, 0.1);
+    border-color: var(--primary-dark);
 }
 
 .formFooter {
@@ -284,66 +282,30 @@
     display: flex;
     align-items: center;
     gap: 9px;
+
     margin-top: 12px;
+
     font-size: 12px;
     line-height: 1.5;
+}
+
+.feedback svg {
+    flex-shrink: 0;
 }
 
 .feedbackSuccess {
-    color: #16703b;
+    color: var(--success);
 }
 
 .feedbackError {
-    color: #b42332;
-}
-
-.dangerCard {
-    border-color: #efdadd;
-}
-
-.dangerButton {
-    border: 1px solid #e7bfc5;
-    background: #fff5f5;
-    color: #b42332;
-}
-
-.dangerButton:disabled {
-    opacity: 0.65;
-    cursor: not-allowed;
-}
-
-.pendingNote {
-    display: inline-block;
-    margin-top: 4px;
-    color: #9a5962;
-    font-size: 11px;
-}
-
-.dangerNotice {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    margin-top: 10px;
-    padding-top: 10px;
-    border-top: 1px solid #f4e5e7;
-}
-
-.dangerNotice svg {
-    flex-shrink: 0;
-    color: #b4535f;
-}
-
-.dangerNotice p {
-    font-size: 12px;
-    line-height: 1.5;
+    color: var(--danger);
 }
 
 .themeOption:focus-visible,
 .secondaryButton:focus-visible,
 .primaryButton:focus-visible,
-.dangerButton:focus-visible,
 .field input:focus-visible {
-    outline: 3px solid #93c5fd;
+    outline: 3px solid var(--focus-color);
     outline-offset: 3px;
 }
 
@@ -386,8 +348,7 @@
         align-items: flex-start;
     }
 
-    .secondaryButton,
-    .dangerButton {
+    .secondaryButton {
         align-self: flex-start;
     }
 

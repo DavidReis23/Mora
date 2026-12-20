@@ -1,7 +1,7 @@
 .announceSection {
     padding: 64px 0;
 
-    background: #edf4fc;
+    background: var(--section-bg);
 
     scroll-margin-top: 90px;
 }
@@ -58,7 +58,7 @@
 
     margin: 18px 0 0;
 
-    color: #526179;
+    color: var(--text-body);
 
     font-size: 16px;
     line-height: 1.75;
@@ -74,11 +74,11 @@
     margin-top: 24px;
     padding: 14px 26px;
 
-    background: var(--primary-dark);
+    background: var(--action);
 
     border-radius: 9px;
 
-    color: var(--background);
+    color: var(--on-action);
     font-size: 15px;
     font-weight: 600;
     text-decoration: none;
@@ -89,7 +89,7 @@
 }
 
 .announceButton:hover {
-    background: #0c3471;
+    background: var(--action-hover);
     transform: translateY(-2px);
 }
 
@@ -119,7 +119,7 @@
 
     border-radius: 16px;
 
-    background-color: #dce7f3;
+    background-color: var(--media-bg);
 
     background-image: url("https://images.unsplash.com/photo-1722247523785-629e5cac9b3d?auto=format&fit=crop&w=1200&q=85"
         );

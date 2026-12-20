@@ -2,7 +2,7 @@
     flex: 1;
     min-height: calc(100vh - 80px);
     padding: 28px 24px 40px;
-    background: #f5f7fb;
+    background: var(--page-bg);
 }
 
 .container {
@@ -16,7 +16,7 @@
 }
 
 .heading span {
-    color: #12458f;
+    color: var(--primary-dark);
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 1.3px;
@@ -24,14 +24,14 @@
 
 .heading h1 {
     margin: 8px 0 6px;
-    color: #14213b;
+    color: var(--heading-color);
     font-size: clamp(28px, 4vw, 36px);
     font-weight: 700;
 }
 
 .heading p,
 .subtitle {
-    color: #64748b;
+    color: var(--text-secondary);
     font-size: 14px;
     line-height: 1.6;
 }
@@ -50,15 +50,15 @@
     height: 100%;
     padding: 26px;
 
-    border: 1px solid #e5eaf1;
+    border: 1px solid var(--border-color);
     border-radius: 16px;
 
-    background: #ffffff;
+    background: var(--surface);
 }
 
 .card h2 {
     margin-bottom: 6px;
-    color: #17233b;
+    color: var(--foreground);
     font-size: 20px;
     font-weight: 700;
 }
@@ -81,8 +81,8 @@
     overflow: hidden;
 
     border-radius: 50%;
-    background: #e6efff;
-    color: #12458f;
+    background: var(--accent-soft);
+    color: var(--primary-dark);
 
     font-size: 34px;
     font-weight: 700;
@@ -124,7 +124,7 @@
     min-height: 40px;
     padding: 9px 10px;
 
-    border: 1px solid #dbe3ef;
+    border: 1px solid var(--control-border);
     border-radius: 9px;
 
     font: inherit;
@@ -142,13 +142,13 @@
 
 .uploadButton {
     overflow: hidden;
-    border-color: #12458f;
-    background: #12458f;
-    color: #ffffff;
+    border-color: var(--action);
+    background: var(--action);
+    color: var(--on-action);
 }
 
 .uploadButton:hover {
-    background: #0c3471;
+    background: var(--action-hover);
 }
 
 .uploadButton:has(input:disabled) {
@@ -167,12 +167,12 @@
 }
 
 .removeButton {
-    background: #ffffff;
-    color: #475569;
+    background: var(--surface);
+    color: var(--text-body);
 }
 
 .removeButton:hover:not(:disabled) {
-    background: #f8fafc;
+    background: var(--surface-light);
 }
 
 .removeButton:disabled {
@@ -182,13 +182,13 @@
 
 .uploadButton:focus-within,
 .removeButton:focus-visible {
-    outline: 3px solid #93c5fd;
+    outline: 3px solid var(--focus-color);
     outline-offset: 3px;
 }
 
 .hint {
     margin-top: 12px;
-    color: #64748b;
+    color: var(--text-secondary);
     font-size: 12px;
     line-height: 1.5;
 }
@@ -208,7 +208,7 @@
 }
 
 .field label {
-    color: #334155;
+    color: var(--text-label);
     font-size: 13px;
     font-weight: 600;
 }
@@ -218,11 +218,11 @@
     height: 46px;
     padding: 0 14px;
 
-    border: 1px solid #dbe3ef;
+    border: 1px solid var(--control-border);
     border-radius: 9px;
 
-    background: #ffffff;
-    color: #334155;
+    background: var(--field-bg);
+    color: var(--text-label);
 
     font: inherit;
     font-size: 14px;
@@ -230,13 +230,13 @@
 
 .field input:focus {
     outline: none;
-    border-color: #12458f;
+    border-color: var(--primary-dark);
     box-shadow: 0 0 0 3px rgba(18, 69, 143, 0.1);
 }
 
 .field input:read-only {
-    background: #f8fafc;
-    color: #64748b;
+    background: var(--surface-light);
+    color: var(--text-secondary);
     cursor: default;
 }
 
@@ -264,8 +264,8 @@
     border: none;
     border-radius: 9px;
 
-    background: #12458f;
-    color: #ffffff;
+    background: var(--action);
+    color: var(--on-action);
 
     font: inherit;
     font-size: 13px;
@@ -276,7 +276,7 @@
 }
 
 .saveButton:hover:not(:disabled) {
-    background: #0c3471;
+    background: var(--action-hover);
 }
 
 .saveButton:disabled {
@@ -285,7 +285,7 @@
 }
 
 .saveButton:focus-visible {
-    outline: 3px solid #93c5fd;
+    outline: 3px solid var(--focus-color);
     outline-offset: 3px;
 }
 
@@ -313,21 +313,21 @@
 }
 
 .feedbackSuccess {
-    background: #ecfdf3;
-    color: #166534;
-    border-color: #bbf7d0;
+    background: var(--success-soft);
+    color: var(--success);
+    border-color: var(--success-border);
 }
 
 .feedbackError {
-    background: #fef2f2;
-    color: #991b1b;
-    border-color: #fecaca;
+    background: var(--danger-soft);
+    color: var(--danger);
+    border-color: var(--danger-border);
 }
 
 .feedbackInfo {
-    background: #eff6ff;
-    color: #1d4ed8;
-    border-color: #bfdbfe;
+    background: var(--accent-soft);
+    color: var(--primary-color);
+    border-color: var(--accent-border);
 }
 
 @media (max-width: 980px) {
