@@ -10,19 +10,16 @@ import type { User } from "@supabase/supabase-js";
 import { ChevronDown, UserRound, Settings, LogOut } from "lucide-react";
 
 import { createClient } from "@/lib/supabase/client";
+import { useAvatarUrl } from "@/hooks/useAvatarUrl";
+
+import {
+  DEFAULT_PROFILE_NAME,
+  getInitials,
+  getUserProfile,
+  type Profile,
+} from "@/lib/profile";
+
 import styles from "./ClientAccountMenu.module.css";
-
-function getInitials(name: string) {
-  const names = name.trim().split(/\s+/).filter(Boolean);
-
-  if (!names.length) return "CL";
-
-  if (names.length === 1) {
-    return names[0].slice(0, 2).toUpperCase();
-  }
-
-  return (names[0][0] + names[names.length - 1][0]).toUpperCase();
-}
 
 export default function ClientAccountMenu() {
   const router = useRouter();
@@ -30,9 +27,12 @@ export default function ClientAccountMenu() {
 
   const supabase = useMemo(() => createClient(), []);
 
-  const [name, setName] = useState("Cliente");
-  const [email, setEmail] = useState("");
-  const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
+  const [profile, setProfile] = useState<Profile | null>(null);
+
+  const name = profile?.name ?? DEFAULT_PROFILE_NAME;
+  const email = profile?.email ?? "";
+
+  const avatarUrl = useAvatarUrl(supabase, profile?.avatarPath ?? null);
 
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
@@ -43,32 +43,7 @@ export default function ClientAccountMenu() {
     function updateAccount(user: User | null) {
       if (!active) return;
 
-      if (!user) {
-        setName("Cliente");
-        setEmail("");
-        setAvatarUrl(null);
-        return;
-      }
-
-      const fullName = user.user_metadata?.full_name;
-
-      const displayName =
-        typeof fullName === "string" && fullName.trim()
-          ? fullName.trim()
-          : user.email?.split("@")[0] || "Cliente";
-
-      setName(displayName);
-      setEmail(user.email || "");
-
-      const path = user.user_metadata?.avatar_path;
-
-      if (typeof path === "string" && path.startsWith(`${user.id}/`)) {
-        const { data } = supabase.storage.from("avatars").getPublicUrl(path);
-
-        setAvatarUrl(data.publicUrl);
-      } else {
-        setAvatarUrl(null);
-      }
+      setProfile(user ? getUserProfile(user) : null);
     }
 
     void supabase.auth
@@ -170,6 +145,7 @@ export default function ClientAccountMenu() {
               alt="Foto de perfil"
               width={36}
               height={36}
+              loading="eager"
               unoptimized
               className={styles.avatarImage}
             />

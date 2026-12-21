@@ -1,11 +1,5 @@
-import Header from "@/components/layout/Header";
-import ClientProfile from "@/components/client/profile/ClientProfile";
+import { redirect } from "next/navigation";
 
-export default function ClientProfilePage() {
-  return (
-    <>
-      <Header variant="client" />
-      <ClientProfile />
-    </>
-  );
+export default function ClientPage() {
+  redirect("/cliente/perfil");
 }

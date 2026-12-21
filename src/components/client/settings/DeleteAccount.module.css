@@ -160,7 +160,8 @@
     border-color: var(--primary-dark);
 }
 
-.field input:disabled {
+.field input:disabled,
+.checkRow input:disabled {
     opacity: 0.6;
     cursor: not-allowed;
 }

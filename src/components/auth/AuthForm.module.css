@@ -269,15 +269,6 @@
     box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
 }
 
-.errorText {
-    display: block;
-    margin-top: 3px;
-
-    color: var(--danger);
-    font-size: 11px;
-    line-height: 1.4;
-}
-
 .registerCard {
     padding: 0;
 }

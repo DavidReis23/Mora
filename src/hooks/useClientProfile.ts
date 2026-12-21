@@ -2,23 +2,18 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+
 import { createClient } from "@/lib/supabase/client";
+import { useAvatarUrl } from "@/hooks/useAvatarUrl";
 
-const BUCKET = "avatars";
-const MAX_SIZE = 2 * 1024 * 1024;
+import type { Profile } from "@/lib/profile";
 
-const extensions: Record<string, string> = {
-  "image/jpeg": "jpg",
-  "image/png": "png",
-  "image/webp": "webp",
-};
-
-type Profile = {
-  id: string;
-  name: string;
-  email: string;
-  avatarPath: string | null;
-};
+import {
+  loadUserProfile,
+  saveUserProfile,
+  validateAvatar,
+  validateProfileName,
+} from "@/lib/profileService";
 
 type FeedbackType = "success" | "error" | "info" | "";
 
@@ -31,7 +26,9 @@ export function useClientProfile() {
 
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+
   const previewUrlRef = useRef<string | null>(null);
+
   const [removeRequested, setRemoveRequested] = useState(false);
 
   const [loading, setLoading] = useState(true);
@@ -40,41 +37,24 @@ export function useClientProfile() {
   const [message, setMessage] = useState("");
   const [messageType, setMessageType] = useState<FeedbackType>("");
 
+  const avatarUrl = useAvatarUrl(supabase, profile?.avatarPath ?? null);
+
   useEffect(() => {
     let active = true;
 
     async function loadProfile() {
       try {
-        const { data, error } = await supabase.auth.getUser();
+        const loadedProfile = await loadUserProfile(supabase);
 
         if (!active) return;
 
-        if (error || !data.user) {
+        if (!loadedProfile) {
           router.replace("/login");
           return;
         }
 
-        const user = data.user;
-        const fullName = user.user_metadata?.full_name;
-        const storedPath = user.user_metadata?.avatar_path;
-
-        const name =
-          typeof fullName === "string" && fullName.trim()
-            ? fullName.trim()
-            : user.email?.split("@")[0] || "Cliente";
-
-        setProfile({
-          id: user.id,
-          name,
-          email: user.email || "",
-          avatarPath:
-            typeof storedPath === "string" &&
-            storedPath.startsWith(`${user.id}/`)
-              ? storedPath
-              : null,
-        });
-
-        setDraftName(name);
+        setProfile(loadedProfile);
+        setDraftName(loadedProfile.name);
       } catch (error) {
         console.error("Erro ao carregar perfil:", error);
 
@@ -116,10 +96,9 @@ export function useClientProfile() {
     setPreviewUrl(null);
   }
 
-  const avatarUrl = profile?.avatarPath
-    ? supabase.storage.from(BUCKET).getPublicUrl(profile.avatarPath).data
-        .publicUrl
-    : null;
+  const hasPhoto = Boolean(
+    !removeRequested && (selectedFile || profile?.avatarPath),
+  );
 
   const photoUrl = removeRequested
     ? null
@@ -137,14 +116,10 @@ export function useClientProfile() {
   function selectAvatar(file: File) {
     if (busy) return;
 
-    if (!extensions[file.type]) {
-      setMessage("Escolha uma imagem JPG, PNG ou WebP.");
-      setMessageType("error");
-      return;
-    }
+    const error = validateAvatar(file);
 
-    if (file.size > MAX_SIZE) {
-      setMessage("A imagem deve ter no máximo 2 MB.");
+    if (error) {
+      setMessage(error);
       setMessageType("error");
       return;
     }
@@ -152,13 +127,15 @@ export function useClientProfile() {
     clearPreview();
 
     const url = URL.createObjectURL(file);
-    previewUrlRef.current = url;
-    setPreviewUrl(url);
 
+    previewUrlRef.current = url;
+
+    setPreviewUrl(url);
     setSelectedFile(file);
     setRemoveRequested(false);
 
     setMessage("Foto selecionada. Clique em salvar alterações para confirmar.");
+
     setMessageType("info");
   }
 
@@ -183,15 +160,10 @@ export function useClientProfile() {
     if (!profile || busy || !hasChanges) return;
 
     const name = draftName.trim();
+    const nameError = validateProfileName(name);
 
-    if (name.length < 3) {
-      setMessage("O nome deve possuir pelo menos 3 caracteres.");
-      setMessageType("error");
-      return;
-    }
-
-    if (name.length > 100) {
-      setMessage("O nome deve possuir no máximo 100 caracteres.");
+    if (nameError) {
+      setMessage(nameError);
       setMessageType("error");
       return;
     }
@@ -200,89 +172,27 @@ export function useClientProfile() {
     setMessage("");
     setMessageType("");
 
-    let uploadedPath: string | null = null;
-    let metadataSaved = false;
-
     try {
-      const { data, error: authError } = await supabase.auth.getUser();
-
-      if (authError || data.user?.id !== profile.id) {
-        throw new Error("Sessão inválida.");
-      }
-
-      const previousPath = profile.avatarPath;
-      let nextPath = removeRequested ? null : previousPath;
-
-      if (selectedFile) {
-        const extension = extensions[selectedFile.type];
-
-        if (!extension || selectedFile.size > MAX_SIZE) {
-          throw new Error("Arquivo inválido.");
-        }
-
-        uploadedPath = `${profile.id}/${crypto.randomUUID()}.${extension}`;
-
-        const { error: uploadError } = await supabase.storage
-          .from(BUCKET)
-          .upload(uploadedPath, selectedFile, {
-            contentType: selectedFile.type,
-            cacheControl: "3600",
-            upsert: false,
-          });
-
-        if (uploadError) {
-          throw uploadError;
-        }
-
-        nextPath = uploadedPath;
-      }
-
-      const { error: updateError } = await supabase.auth.updateUser({
-        data: {
-          full_name: name,
-          avatar_path: nextPath,
-        },
-      });
-
-      if (updateError) {
-        throw updateError;
-      }
-
-      metadataSaved = true;
-
-      setProfile({
-        ...profile,
+      const result = await saveUserProfile(supabase, {
+        userId: profile.id,
         name,
-        avatarPath: nextPath,
+        selectedFile,
+        removeAvatar: removeRequested,
       });
 
-      setDraftName(name);
+      setProfile(result.profile);
+      setDraftName(result.profile.name);
       setSelectedFile(null);
+
       clearPreview();
+
       setRemoveRequested(false);
 
-      if (previousPath && previousPath !== nextPath) {
-        try {
-          const { error: deleteError } = await supabase.storage
-            .from(BUCKET)
-            .remove([previousPath]);
+      if (result.oldAvatarRemovalFailed) {
+        setMessage("Perfil salvo, mas não foi possível excluir a foto antiga.");
 
-          if (deleteError) {
-            console.error("Erro ao excluir foto antiga:", deleteError);
-            setMessage(
-              "Perfil salvo, mas não foi possível excluir a foto antiga.",
-            );
-            setMessageType("info");
-            return;
-          }
-        } catch (deleteError) {
-          console.error("Erro ao excluir foto antiga:", deleteError);
-          setMessage(
-            "Perfil salvo, mas não foi possível excluir a foto antiga.",
-          );
-          setMessageType("info");
-          return;
-        }
+        setMessageType("info");
+        return;
       }
 
       setMessage("Alterações salvas com sucesso.");
@@ -290,21 +200,8 @@ export function useClientProfile() {
     } catch (error) {
       console.error("Erro ao salvar perfil:", error);
 
-      if (uploadedPath && !metadataSaved) {
-        const { error: cleanupError } = await supabase.storage
-          .from(BUCKET)
-          .remove([uploadedPath]);
+      setMessage("Não foi possível salvar as alterações. Tente novamente.");
 
-        if (cleanupError) {
-          console.error("Erro ao limpar upload:", cleanupError);
-        }
-      }
-
-      setMessage(
-        metadataSaved
-          ? "Perfil atualizado, mas ocorreu um erro ao finalizar."
-          : "Não foi possível salvar as alterações. Tente novamente.",
-      );
       setMessageType("error");
     } finally {
       setBusy(false);
@@ -320,6 +217,7 @@ export function useClientProfile() {
     message,
     messageType,
     photoUrl,
+    hasPhoto,
     hasChanges,
     selectAvatar,
     removeAvatar,

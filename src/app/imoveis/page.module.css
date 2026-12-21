@@ -10,50 +10,17 @@
 }
 
 .heading h1 {
+    color: var(--foreground);
+
     font-size: clamp(34px, 4vw, 49px);
+    font-weight: 700;
     letter-spacing: -0.055em;
     line-height: 1.12;
-    font-weight: 700;
-    color: var(--foreground);
 }
 
 .heading p {
-    font-size: 16px;
     margin-top: 5px;
+
     color: var(--text-body);
-}
-
-.favoriteButton,
-.messageButton {
-    font-family: inherit;
-    cursor: pointer;
-}
-
-.favoriteButton:disabled,
-.messageButton:disabled {
-    opacity: 0.65;
-    cursor: wait;
-}
-
-.favoriteButton[aria-busy="true"] svg,
-.messageButton[aria-busy="true"] svg {
-    animation: authenticationLoading 0.8s linear infinite;
-}
-
-@keyframes authenticationLoading {
-    from {
-        transform: rotate(0deg);
-    }
-
-    to {
-        transform: rotate(360deg);
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-    .favoriteButton[aria-busy="true"] svg,
-    .messageButton[aria-busy="true"] svg {
-        animation: none;
-    }
+    font-size: 16px;
 }

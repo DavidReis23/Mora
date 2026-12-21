@@ -1,14 +1,17 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
-import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+
 import { ShieldAlert, Trash2, X } from "lucide-react";
 
 import { createClient } from "@/lib/supabase/client";
+
 import styles from "./DeleteAccount.module.css";
 
 export default function DeleteAccount() {
-  const router = useRouter();
+  const submittingRef = useRef(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const passwordRef = useRef<HTMLInputElement>(null);
 
   const [open, setOpen] = useState(false);
   const [password, setPassword] = useState("");
@@ -18,25 +21,48 @@ export default function DeleteAccount() {
   const [error, setError] = useState("");
 
   const canDelete =
-    password.length > 0 && confirmation === "EXCLUIR" && accepted && !deleting;
+    password.length > 0 &&
+    password.length <= 1024 &&
+    confirmation === "EXCLUIR" &&
+    accepted &&
+    !deleting;
+
+  useEffect(() => {
+    if (open) {
+      passwordRef.current?.focus();
+    }
+  }, [open]);
 
   function closeForm() {
-    if (deleting) return;
+    if (submittingRef.current) return;
 
     setOpen(false);
     setPassword("");
     setConfirmation("");
     setAccepted(false);
     setError("");
+
+    triggerRef.current?.focus();
   }
 
   async function handleDelete(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    if (!canDelete) return;
+    if (!canDelete || submittingRef.current) return;
+
+    submittingRef.current = true;
+
+    const body = JSON.stringify({
+      password,
+      confirmation,
+      accepted,
+    });
 
     setDeleting(true);
     setError("");
+    setPassword("");
+
+    let deleted = false;
 
     try {
       const response = await fetch("/api/account/delete", {
@@ -46,36 +72,53 @@ export default function DeleteAccount() {
         },
         credentials: "same-origin",
         cache: "no-store",
-        body: JSON.stringify({
-          password,
-          confirmation,
-          accepted,
-        }),
+        body,
       });
 
-      const result: {
-        success?: boolean;
-        error?: string;
-      } = await response.json();
+      const result: unknown = await response.json().catch(() => null);
 
-      if (!response.ok || !result.success) {
-        setError(result.error || "Não foi possível excluir sua conta.");
+      const payload =
+        result && typeof result === "object" && !Array.isArray(result)
+          ? (result as Record<string, unknown>)
+          : null;
+
+      if (!response.ok || payload?.success !== true) {
+        setError(
+          typeof payload?.error === "string"
+            ? payload.error
+            : "Não foi possível confirmar o resultado da exclusão. Verifique sua conta antes de tentar novamente.",
+        );
+
         return;
       }
 
-      const supabase = createClient();
+      deleted = true;
+
+      setConfirmation("");
+      setAccepted(false);
 
       try {
-        await supabase.auth.signOut({ scope: "local" });
-      } catch {}
+        const { error: signOutError } = await createClient().auth.signOut({
+          scope: "local",
+        });
 
-      setPassword("");
-      router.replace("/login?conta=excluida");
-      router.refresh();
+        if (signOutError) {
+          console.warn("Não foi possível confirmar o encerramento da sessão.");
+        }
+      } catch {
+        console.warn("Falha ao encerrar a sessão local.");
+      }
+
+      window.location.replace("/login?conta=excluida");
     } catch {
-      setError("Não foi possível concluir a solicitação. Tente novamente.");
+      setError(
+        "Não foi possível confirmar o resultado da solicitação. Verifique sua conta antes de tentar novamente.",
+      );
     } finally {
-      setDeleting(false);
+      if (!deleted) {
+        submittingRef.current = false;
+        setDeleting(false);
+      }
     }
   }
 
@@ -84,11 +127,12 @@ export default function DeleteAccount() {
       <div className={styles.settingRow}>
         <div className={styles.settingInfo}>
           <span className={styles.icon}>
-            <Trash2 size={20} />
+            <Trash2 size={20} aria-hidden="true" />
           </span>
 
           <div>
             <h2>Excluir conta</h2>
+
             <p>Exclua permanentemente sua conta do Mora.</p>
           </div>
         </div>
@@ -96,6 +140,7 @@ export default function DeleteAccount() {
         <button
           type="button"
           className={styles.openButton}
+          ref={triggerRef}
           onClick={() => {
             if (open) {
               closeForm();
@@ -105,11 +150,11 @@ export default function DeleteAccount() {
           }}
           disabled={deleting}
           aria-expanded={open}
-          aria-controls="delete-account-form"
+          aria-controls={open ? "delete-account-form" : undefined}
         >
           {open ? (
             <>
-              <X size={16} />
+              <X size={16} aria-hidden="true" />
               Cancelar
             </>
           ) : (
@@ -121,9 +166,11 @@ export default function DeleteAccount() {
       {open && (
         <div id="delete-account-form" className={styles.expanded}>
           <div className={styles.warning}>
-            <ShieldAlert size={19} />
+            <ShieldAlert size={19} aria-hidden="true" />
+
             <div>
               <strong>Esta ação não poderá ser desfeita.</strong>
+
               <p>
                 Sua conta e as fotos de perfil serão excluídas. Confirme sua
                 identidade para continuar.
@@ -131,17 +178,19 @@ export default function DeleteAccount() {
             </div>
           </div>
 
-          <form onSubmit={handleDelete}>
+          <form onSubmit={handleDelete} aria-busy={deleting}>
             <div className={styles.formGrid}>
               <div className={styles.field}>
                 <label htmlFor="delete-password">Senha atual</label>
 
                 <input
                   id="delete-password"
+                  ref={passwordRef}
                   type="password"
                   autoComplete="current-password"
                   placeholder="Digite sua senha"
                   value={password}
+                  maxLength={1024}
                   onChange={(event) => setPassword(event.target.value)}
                   disabled={deleting}
                   required
@@ -158,6 +207,7 @@ export default function DeleteAccount() {
                   type="text"
                   placeholder="EXCLUIR"
                   autoComplete="off"
+                  spellCheck={false}
                   value={confirmation}
                   onChange={(event) => setConfirmation(event.target.value)}
                   disabled={deleting}
@@ -198,7 +248,8 @@ export default function DeleteAccount() {
                 className={styles.confirmButton}
                 disabled={!canDelete}
               >
-                <Trash2 size={16} />
+                <Trash2 size={16} aria-hidden="true" />
+
                 {deleting ? "Excluindo..." : "Excluir permanentemente"}
               </button>
             </div>
