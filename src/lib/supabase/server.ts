@@ -1,3 +1,5 @@
+import "server-only";
+
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 
@@ -14,13 +16,8 @@ export async function createClient() {
         },
 
         setAll(cookiesToSet) {
-          try {
-            cookiesToSet.forEach(({ name, value, options }) => {
-              cookieStore.set(name, value, options);
-            });
-          } catch {
-            // Em Server Components, cookies não podem ser
-            // alterados diretamente.
+          for (const { name, value, options } of cookiesToSet) {
+            cookieStore.set(name, value, options);
           }
         },
       },

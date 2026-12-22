@@ -53,6 +53,7 @@
 
     object-fit: cover;
     object-position: center;
+
     transform: translateY(-8%) scale(1.2);
 }
 
@@ -143,6 +144,11 @@
         color 0.2s ease;
 }
 
+.link svg,
+.logout svg {
+    flex-shrink: 0;
+}
+
 .link:hover {
     background: var(--accent-hover);
     color: var(--primary-dark);
@@ -160,7 +166,6 @@
     opacity: 0.6;
     cursor: wait;
 }
-
 
 .error {
     padding: 8px 12px;

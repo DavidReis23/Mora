@@ -1,5 +1,7 @@
 import type { ChangeEventHandler } from "react";
 
+import { MIN_PASSWORD_LENGTH } from "@/lib/auth/validation";
+
 import styles from "../AuthForm.module.css";
 
 type PasswordFieldProps = {
@@ -11,7 +13,6 @@ type PasswordFieldProps = {
   onToggle: () => void;
   onChange?: ChangeEventHandler<HTMLInputElement>;
   error?: string;
-  minLength?: number;
 };
 
 export default function PasswordField({
@@ -23,7 +24,6 @@ export default function PasswordField({
   onToggle,
   onChange,
   error,
-  minLength = 8,
 }: PasswordFieldProps) {
   return (
     <div className={styles.passwordField}>
@@ -33,7 +33,9 @@ export default function PasswordField({
         type={visible ? "text" : "password"}
         placeholder={placeholder}
         autoComplete={autoComplete}
-        minLength={minLength}
+        minLength={
+          autoComplete === "new-password" ? MIN_PASSWORD_LENGTH : undefined
+        }
         required
         onChange={onChange}
         aria-invalid={!!error}
@@ -46,7 +48,7 @@ export default function PasswordField({
         className={styles.passwordToggle}
         onClick={onToggle}
         aria-label={visible ? "Ocultar senha" : "Mostrar senha"}
-        aria-pressed={visible}
+        aria-controls={id}
       >
         {visible ? "Ocultar" : "Mostrar"}
       </button>

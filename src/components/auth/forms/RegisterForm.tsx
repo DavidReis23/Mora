@@ -10,7 +10,12 @@ import styles from "../AuthForm.module.css";
 
 import { registerAccount } from "@/lib/auth/authService";
 
-import { validateRegister, type RegisterErrors } from "@/lib/auth/validation";
+import {
+  MIN_PASSWORD_LENGTH,
+  validateRegister,
+  type RegisterData,
+  type RegisterErrors,
+} from "@/lib/auth/validation";
 
 export default function RegisterForm() {
   const [mostrarSenha, setMostrarSenha] = useState(false);
@@ -26,6 +31,7 @@ export default function RegisterForm() {
     setErrors((previous) => ({
       ...previous,
       [field]: undefined,
+      ...(field === "password" ? { confirmPassword: undefined } : {}),
     }));
 
     setMensagem("");
@@ -35,24 +41,16 @@ export default function RegisterForm() {
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
+    if (enviando) return;
+
     const dados = new FormData(event.currentTarget);
 
-    const nome = String(dados.get("fullName") ?? "").trim();
-
-    const email = String(dados.get("email") ?? "").trim();
-
-    const senha = String(dados.get("password") ?? "");
-
-    const confirmarSenha = String(dados.get("confirmPassword") ?? "");
-
-    const tipoConta = String(dados.get("accountType") ?? "");
-
-    const registerData = {
-      fullName: nome,
-      email,
-      password: senha,
-      confirmPassword: confirmarSenha,
-      accountType: tipoConta,
+    const registerData: RegisterData = {
+      fullName: String(dados.get("fullName") ?? "").trim(),
+      email: String(dados.get("email") ?? "").trim(),
+      password: String(dados.get("password") ?? ""),
+      confirmPassword: String(dados.get("confirmPassword") ?? ""),
+      accountType: String(dados.get("accountType") ?? ""),
     };
 
     const novosErros = validateRegister(registerData);
@@ -68,7 +66,7 @@ export default function RegisterForm() {
     setEnviando(true);
 
     try {
-      const { error } = await registerAccount(
+      const { data, error } = await registerAccount(
         registerData,
         window.location.origin,
       );
@@ -76,14 +74,15 @@ export default function RegisterForm() {
       if (error) {
         if (error.code === "email_address_not_authorized") {
           setErroGeral(
-            "O Supabase ainda não permite enviar e-mails " +
-              "para esse endereço. Utilize um e-mail " +
-              "autorizado do projeto.",
+            "O envio de e-mails para esse endereço ainda não está disponível. Utilize um endereço autorizado.",
           );
         } else if (error.code === "over_email_send_rate_limit") {
           setErroGeral(
-            "Limite de envio de e-mails atingido. " +
-              "Tente novamente mais tarde.",
+            "Limite de envio de e-mails atingido. Tente novamente mais tarde.",
+          );
+        } else if (error.status === 429) {
+          setErroGeral(
+            "Muitas tentativas de cadastro. Aguarde e tente novamente.",
           );
         } else if (error.code === "weak_password") {
           setErrors((previous) => ({
@@ -92,11 +91,15 @@ export default function RegisterForm() {
           }));
         } else {
           setErroGeral(
-            "Não foi possível concluir o cadastro. " +
-              "Verifique os dados e tente novamente.",
+            "Não foi possível concluir o cadastro. Verifique os dados e tente novamente.",
           );
         }
 
+        return;
+      }
+
+      if (data.session) {
+        setMensagem("Conta criada com sucesso! Sua sessão está ativa no Mora.");
         return;
       }
 
@@ -108,8 +111,7 @@ export default function RegisterForm() {
       );
     } catch {
       setErroGeral(
-        "Não foi possível conectar ao serviço. " +
-          "Verifique sua internet e tente novamente.",
+        "Não foi possível conectar ao serviço. Verifique sua conexão.",
       );
     } finally {
       setEnviando(false);
@@ -126,7 +128,12 @@ export default function RegisterForm() {
         Crie sua conta para encontrar, salvar ou anunciar imóveis.
       </p>
 
-      <form className={styles.form} onSubmit={handleSubmit} noValidate>
+      <form
+        className={styles.form}
+        onSubmit={handleSubmit}
+        aria-busy={enviando}
+        noValidate
+      >
         <fieldset
           className={styles.accountTypeField}
           aria-invalid={!!errors.accountType}
@@ -156,6 +163,7 @@ export default function RegisterForm() {
                 type="radio"
                 name="accountType"
                 value="cliente"
+                required
                 onChange={() => clearError("accountType")}
               />
 
@@ -170,6 +178,7 @@ export default function RegisterForm() {
                 type="radio"
                 name="accountType"
                 value="proprietario"
+                required
                 onChange={() => clearError("accountType")}
               />
 
@@ -236,7 +245,7 @@ export default function RegisterForm() {
             type={mostrarSenha ? "text" : "password"}
             placeholder="Repita sua senha"
             autoComplete="new-password"
-            minLength={8}
+            minLength={MIN_PASSWORD_LENGTH}
             required
             aria-invalid={!!errors.confirmPassword}
             aria-describedby={

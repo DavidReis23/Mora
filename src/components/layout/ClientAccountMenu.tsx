@@ -5,8 +5,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 
-import type { User } from "@supabase/supabase-js";
-
 import { ChevronDown, UserRound, Settings, LogOut } from "lucide-react";
 
 import { createClient } from "@/lib/supabase/client";
@@ -28,48 +26,51 @@ export default function ClientAccountMenu() {
   const supabase = useMemo(() => createClient(), []);
 
   const [profile, setProfile] = useState<Profile | null>(null);
+  const [failedAvatarUrl, setFailedAvatarUrl] = useState<string | null>(null);
 
   const name = profile?.name ?? DEFAULT_PROFILE_NAME;
   const email = profile?.email ?? "";
 
   const avatarUrl = useAvatarUrl(supabase, profile?.avatarPath ?? null);
+  const showAvatar = Boolean(avatarUrl && avatarUrl !== failedAvatarUrl);
 
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
 
   useEffect(() => {
     let active = true;
-
-    function updateAccount(user: User | null) {
-      if (!active) return;
-
-      setProfile(user ? getUserProfile(user) : null);
-    }
-
-    void supabase.auth
-      .getUser()
-      .then(({ data, error }) => {
-        if (!active) return;
-
-        if (!error) {
-          updateAccount(data.user);
-        }
-      })
-      .catch((error) => {
-        console.error("Erro ao carregar conta:", error);
-      });
+    let authChanged = false;
 
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((event, session) => {
+      if (!active || event === "INITIAL_SESSION") return;
+
       if (
         event === "USER_UPDATED" ||
         event === "SIGNED_IN" ||
-        event === "SIGNED_OUT"
+        event === "SIGNED_OUT" ||
+        event === "TOKEN_REFRESHED"
       ) {
-        updateAccount(session?.user ?? null);
+        authChanged = true;
+
+        setProfile(session?.user ? getUserProfile(session.user) : null);
       }
     });
+
+    void supabase.auth
+      .getUser()
+      .then(({ data, error }) => {
+        if (!active || authChanged) return;
+
+        setProfile(!error && data.user ? getUserProfile(data.user) : null);
+      })
+      .catch(() => {
+        if (!active || authChanged) return;
+
+        setProfile(null);
+        console.error("Não foi possível carregar os dados da conta.");
+      });
 
     return () => {
       active = false;
@@ -78,27 +79,34 @@ export default function ClientAccountMenu() {
   }, [supabase]);
 
   useEffect(() => {
-    function handleOutsideClick(event: PointerEvent) {
+    function handleOutside(event: Event) {
+      const menu = menuRef.current;
+
       if (
-        menuRef.current &&
+        menu?.open &&
         event.target instanceof Node &&
-        !menuRef.current.contains(event.target)
+        !menu.contains(event.target)
       ) {
-        menuRef.current.open = false;
+        menu.open = false;
       }
     }
 
     function handleEscape(event: KeyboardEvent) {
-      if (event.key === "Escape" && menuRef.current) {
-        menuRef.current.open = false;
-      }
+      const menu = menuRef.current;
+
+      if (event.key !== "Escape" || !menu?.open) return;
+
+      menu.open = false;
+      menu.querySelector("summary")?.focus();
     }
 
-    document.addEventListener("pointerdown", handleOutsideClick);
+    document.addEventListener("pointerdown", handleOutside);
+    document.addEventListener("focusin", handleOutside);
     document.addEventListener("keydown", handleEscape);
 
     return () => {
-      document.removeEventListener("pointerdown", handleOutsideClick);
+      document.removeEventListener("pointerdown", handleOutside);
+      document.removeEventListener("focusin", handleOutside);
       document.removeEventListener("keydown", handleEscape);
     };
   }, []);
@@ -116,7 +124,9 @@ export default function ClientAccountMenu() {
     setErrorMessage("");
 
     try {
-      const { error } = await supabase.auth.signOut();
+      const { error } = await supabase.auth.signOut({
+        scope: "global",
+      });
 
       if (error) {
         setErrorMessage("Não foi possível sair da conta.");
@@ -136,17 +146,18 @@ export default function ClientAccountMenu() {
 
   return (
     <details className={styles.wrapper} ref={menuRef}>
-      <summary className={styles.trigger} aria-label="Abrir menu Minha conta">
+      <summary className={styles.trigger} aria-label="Minha conta">
         <span className={styles.avatar}>
-          {avatarUrl ? (
+          {showAvatar && avatarUrl ? (
             <Image
               key={avatarUrl}
               src={avatarUrl}
-              alt="Foto de perfil"
+              alt=""
               width={36}
               height={36}
               loading="eager"
               unoptimized
+              onError={() => setFailedAvatarUrl(avatarUrl)}
               className={styles.avatarImage}
             />
           ) : (
@@ -170,7 +181,7 @@ export default function ClientAccountMenu() {
             className={styles.link}
             onClick={closeMenu}
           >
-            <UserRound size={18} />
+            <UserRound size={18} aria-hidden="true" />
             Meu perfil
           </Link>
 
@@ -179,7 +190,7 @@ export default function ClientAccountMenu() {
             className={styles.link}
             onClick={closeMenu}
           >
-            <Settings size={18} />
+            <Settings size={18} aria-hidden="true" />
             Configurações
           </Link>
         </div>
@@ -190,7 +201,7 @@ export default function ClientAccountMenu() {
           onClick={handleLogout}
           disabled={loading}
         >
-          <LogOut size={18} />
+          <LogOut size={18} aria-hidden="true" />
 
           {loading ? "Saindo..." : "Sair da conta"}
         </button>

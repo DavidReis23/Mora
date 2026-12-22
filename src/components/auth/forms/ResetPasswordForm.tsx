@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-
 import Link from "next/link";
 
 import FormField from "../fields/FormField";
@@ -9,24 +8,31 @@ import PasswordField from "../fields/PasswordField";
 
 import styles from "../AuthForm.module.css";
 
-import {
-  getCurrentUser,
-  updatePasswordAndSignOut,
-} from "@/lib/auth/authService";
+import { updatePasswordAndSignOut } from "@/lib/auth/authService";
+import { checkAuthentication } from "@/lib/auth/checkAuthentication";
 
 import {
   validatePasswordReset,
   type ResetPasswordErrors,
 } from "@/lib/auth/validation";
 
-type Etapa = "verificando" | "pronto" | "invalido" | "concluido";
+type Etapa =
+  | "verificando"
+  | "pronto"
+  | "invalido"
+  | "erro-verificacao"
+  | "concluido";
 
 export default function ResetPasswordForm() {
   const [etapa, setEtapa] = useState<Etapa>("verificando");
 
   const [mostrarSenha, setMostrarSenha] = useState(false);
+  const [mostrarConfirmacao, setMostrarConfirmacao] = useState(false);
+
+  const [tentativa, setTentativa] = useState(0);
 
   const [erro, setErro] = useState("");
+  const [avisoSessao, setAvisoSessao] = useState(false);
 
   const [errosCampos, setErrosCampos] = useState<ResetPasswordErrors>({});
 
@@ -36,19 +42,16 @@ export default function ResetPasswordForm() {
     let ativo = true;
 
     async function verificarSessao() {
-      try {
-        const {
-          data: { user },
-          error,
-        } = await getCurrentUser();
+      const status = await checkAuthentication();
 
-        if (ativo) {
-          setEtapa(!error && user ? "pronto" : "invalido");
-        }
-      } catch {
-        if (ativo) {
-          setEtapa("invalido");
-        }
+      if (!ativo) return;
+
+      if (status === "authenticated") {
+        setEtapa("pronto");
+      } else if (status === "unauthenticated") {
+        setEtapa("invalido");
+      } else {
+        setEtapa("erro-verificacao");
       }
     }
 
@@ -57,14 +60,12 @@ export default function ResetPasswordForm() {
     return () => {
       ativo = false;
     };
-  }, []);
+  }, [tentativa]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    if (etapa !== "pronto" || salvando) {
-      return;
-    }
+    if (etapa !== "pronto" || salvando) return;
 
     setErro("");
 
@@ -78,27 +79,38 @@ export default function ResetPasswordForm() {
 
     setErrosCampos(avisos);
 
-    if (avisos.senha || avisos.confirmacao) {
-      return;
-    }
+    if (avisos.senha || avisos.confirmacao) return;
 
     setSalvando(true);
 
     try {
-      const { error } = await updatePasswordAndSignOut(senha);
+      const { error, signOutFailed } = await updatePasswordAndSignOut(senha);
 
       if (error) {
-        setErro(
-          "Não foi possível alterar a senha. " +
-            "Solicite um novo link e tente novamente.",
-        );
+        if (error.code === "weak_password") {
+          setErrosCampos({
+            senha: "A senha não atende aos requisitos de segurança.",
+          });
+        } else if (error.code === "same_password") {
+          setErrosCampos({
+            senha: "Escolha uma senha diferente da atual.",
+          });
+        } else if (error.status === 429) {
+          setErro("Muitas tentativas. Aguarde antes de tentar novamente.");
+        } else {
+          setErro(
+            "Não foi possível alterar a senha. " +
+              "Tente novamente ou solicite um novo link.",
+          );
+        }
 
         return;
       }
 
+      setAvisoSessao(signOutFailed);
       setEtapa("concluido");
     } catch {
-      setErro("Ocorreu um problema de conexão. " + "Tente novamente.");
+      setErro("Ocorreu um problema de conexão. Tente novamente.");
     } finally {
       setSalvando(false);
     }
@@ -120,16 +132,37 @@ export default function ResetPasswordForm() {
 
       {etapa === "invalido" && (
         <>
-          <h2>Link inválido ou expirado</h2>
+          <h2>Sessão de recuperação indisponível</h2>
 
           <p className={styles.description} role="alert">
-            Este link não pode mais ser utilizado. Solicite uma nova recuperação
-            de senha.
+            Não encontramos uma sessão ativa. Solicite um novo link de
+            recuperação de senha.
           </p>
 
           <Link href="/recuperar-senha" className={styles.explore}>
             Solicitar novo link
           </Link>
+        </>
+      )}
+
+      {etapa === "erro-verificacao" && (
+        <>
+          <h2>Não foi possível verificar sua sessão</h2>
+
+          <p className={styles.description} role="alert">
+            Verifique sua conexão e tente novamente.
+          </p>
+
+          <button
+            type="button"
+            className={styles.submit}
+            onClick={() => {
+              setEtapa("verificando");
+              setTentativa((previous) => previous + 1);
+            }}
+          >
+            Tentar novamente
+          </button>
         </>
       )}
 
@@ -142,7 +175,12 @@ export default function ResetPasswordForm() {
             conta.
           </p>
 
-          <form className={styles.form} onSubmit={handleSubmit} noValidate>
+          <form
+            className={styles.form}
+            onSubmit={handleSubmit}
+            aria-busy={salvando}
+            noValidate
+          >
             <FormField
               id="newPassword"
               label="Nova senha"
@@ -173,8 +211,8 @@ export default function ResetPasswordForm() {
                 name="confirmPassword"
                 placeholder="Confirme sua nova senha"
                 autoComplete="new-password"
-                visible={mostrarSenha}
-                onToggle={() => setMostrarSenha((previous) => !previous)}
+                visible={mostrarConfirmacao}
+                onToggle={() => setMostrarConfirmacao((previous) => !previous)}
                 error={errosCampos.confirmacao}
                 onChange={() => {
                   setErro("");
@@ -204,8 +242,9 @@ export default function ResetPasswordForm() {
           <h2>Senha alterada!</h2>
 
           <p className={styles.message} role="status">
-            Sua senha foi atualizada com sucesso. Agora você pode entrar
-            novamente no Mora.
+            {avisoSessao
+              ? "Sua senha foi atualizada, mas não foi possível confirmar o encerramento das sessões. Saia da conta manualmente e entre novamente."
+              : "Sua senha foi atualizada com sucesso. Agora você pode entrar novamente no Mora."}
           </p>
 
           <Link href="/login" className={styles.explore}>

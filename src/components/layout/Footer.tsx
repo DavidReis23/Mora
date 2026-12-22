@@ -4,11 +4,9 @@ export default function Footer() {
   return (
     <footer className={styles.footer}>
       <div className={styles.container}>
-        <div className={styles.legal}>
-          <p>© 2026 Mora. Todos os direitos reservados.</p>
+        <p>© 2026 Mora. Todos os direitos reservados.</p>
 
-          <p>Mora — Mercado de Oportunidades Residenciais e Aluguéis.</p>
-        </div>
+        <p>Mora — Mercado de Oportunidades Residenciais e Aluguéis.</p>
       </div>
     </footer>
   );

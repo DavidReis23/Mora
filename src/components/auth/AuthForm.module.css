@@ -1,13 +1,6 @@
 .card {
     width: 100%;
-    max-width: 470px;
-    padding: 28px;
-
-    border: 1px solid var(--border-color);
-    border-radius: 20px;
-    background: var(--surface);
-
-    box-shadow: 0 12px 36px rgba(15, 23, 42, 0.08);
+    min-width: 0;
 }
 
 .eyebrow {
@@ -86,10 +79,7 @@
     background: var(--field-bg);
     color: var(--foreground);
 
-    font: inherit;
     font-size: 13px;
-
-    outline: none;
 }
 
 .field input:focus {
@@ -160,7 +150,6 @@
     color: var(--primary-dark);
     font-size: 12px;
     font-weight: 600;
-    text-decoration: none;
 }
 
 .forgotPassword a:hover,
@@ -178,7 +167,6 @@
     background: var(--action-bright);
     color: var(--on-action);
 
-    font: inherit;
     font-size: 14px;
     font-weight: 700;
 
@@ -186,7 +174,7 @@
     transition: background 0.2s ease;
 }
 
-.submit:hover {
+.submit:hover:not(:disabled) {
     background: var(--action-bright-hover);
 }
 
@@ -233,7 +221,6 @@
     font-size: 12px;
     font-weight: 600;
     text-align: center;
-    text-decoration: none;
 }
 
 .explore:hover {
@@ -269,39 +256,8 @@
     box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
 }
 
-.registerCard {
-    padding: 0;
-}
-
-.registerCard h2 {
-    margin: 7px 0 5px;
-    font-size: 25px;
-}
-
-.registerCard .description {
-    margin-bottom: 12px;
-    font-size: 13px;
-    line-height: 1.5;
-}
-
-.registerCard .form {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-}
-
-.registerCard .field {
-    gap: 4px;
-}
-
-.registerCard .field input {
-    height: 42px;
-}
-
 .accountTypeField {
     min-width: 0;
-    margin: 0;
-    padding: 0;
     border: none;
 }
 
@@ -312,10 +268,6 @@
     color: var(--foreground);
     font-size: 13px;
     font-weight: 600;
-}
-
-.accountTypeLegend .fieldHeading {
-    width: 100%;
 }
 
 .accountTypeOptions {
@@ -375,75 +327,67 @@
     outline-offset: 2px;
 }
 
-.registerCard .submit {
-    height: 44px;
-    margin-top: 3px;
-}
+@media (width > 600px) {
+    .registerCard h2 {
+        margin: 7px 0 5px;
+        font-size: 25px;
+    }
 
-.registerCard .signup {
-    margin-top: 12px;
+    .registerCard .description {
+        margin-bottom: 12px;
+        line-height: 1.5;
+    }
+
+    .registerCard .form {
+        gap: 9px;
+    }
+
+    .registerCard .field {
+        gap: 4px;
+    }
+
+    .registerCard .field input {
+        height: 42px;
+    }
+
+    .registerCard .submit {
+        margin-top: 3px;
+    }
+
+    .registerCard .signup {
+        margin-top: 12px;
+    }
 }
 
 @media (max-width: 600px) {
-
-    .card,
-    .registerCard {
-        width: 100%;
-        max-width: 100%;
-        padding: 0;
-    }
-
     .eyebrow {
-        font-size: 11px;
         letter-spacing: 1px;
     }
 
-    .card h2,
-    .registerCard h2 {
+    .card h2 {
         margin: 8px 0;
         font-size: 25px;
-        line-height: 1.2;
         letter-spacing: -0.5px;
     }
 
-    .description,
-    .registerCard .description {
+    .description {
         margin-bottom: 20px;
         font-size: 14px;
-        line-height: 1.55;
     }
 
-    .form,
-    .registerCard .form {
-        display: flex;
-        flex-direction: column;
+    .form {
         gap: 14px;
     }
 
-    .field,
-    .registerCard .field {
+    .field {
         gap: 6px;
-    }
-
-    .fieldHeading {
-        grid-template-columns: auto minmax(0, 1fr);
-        gap: 8px;
-        align-items: start;
     }
 
     .fieldHeading label {
         font-size: 14px;
-        line-height: 1.4;
     }
 
-    .fieldError {
-        font-size: 11px;
-        line-height: 1.4;
-    }
-
-    .field input,
-    .registerCard .field input {
-        width: 100%;
+    .field input {
         height: 48px;
         padding: 0 14px;
 
@@ -456,18 +400,13 @@
         font-size: 14px;
     }
 
-    .passwordField input,
-    .registerCard .passwordField input {
+    .passwordField input {
         padding-right: 88px;
     }
 
     .passwordToggle {
         right: 8px;
         font-size: 13px;
-    }
-
-    .rememberRow {
-        gap: 10px;
     }
 
     .rememberOption {
@@ -479,13 +418,7 @@
         height: 18px;
     }
 
-    .forgotPassword a {
-        font-size: 12px;
-    }
-
-    .submit,
-    .registerCard .submit {
-        width: 100%;
+    .submit {
         height: 48px;
         margin-top: 2px;
 
@@ -493,8 +426,7 @@
         font-size: 15px;
     }
 
-    .signup,
-    .registerCard .signup {
+    .signup {
         margin-top: 18px;
         font-size: 13px;
     }
@@ -518,21 +450,12 @@
     }
 
     .accountTypeOptions {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 10px;
     }
 
     .accountTypeOption {
         min-height: 80px;
         padding: 12px 10px;
-
-        gap: 8px;
-        border-radius: 10px;
-    }
-
-    .accountTypeOption input {
-        margin-top: 3px;
-        flex-shrink: 0;
     }
 
     .accountTypeOption strong {
@@ -542,20 +465,16 @@
 
     .accountTypeOption small {
         font-size: 12px;
-        line-height: 1.4;
     }
 
     .message,
     .generalError {
         font-size: 13px;
-        line-height: 1.5;
     }
 }
 
 @media (max-width: 360px) {
-
-    .card h2,
-    .registerCard h2 {
+    .card h2 {
         font-size: 23px;
     }
 

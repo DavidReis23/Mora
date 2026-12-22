@@ -48,9 +48,22 @@ export async function updatePasswordAndSignOut(password: string) {
     password,
   });
 
+  let signOutFailed = false;
+
   if (!result.error) {
-    await supabase.auth.signOut();
+    try {
+      const { error } = await supabase.auth.signOut({
+        scope: "global",
+      });
+
+      signOutFailed = Boolean(error);
+    } catch {
+      signOutFailed = true;
+    }
   }
 
-  return result;
+  return {
+    ...result,
+    signOutFailed,
+  };
 }

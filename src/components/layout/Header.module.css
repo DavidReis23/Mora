@@ -58,7 +58,7 @@
     gap: 12px;
 }
 
-.explore,
+.navLink,
 .login,
 .signup,
 .mobileMenuButton,
@@ -77,7 +77,7 @@
         background-color 0.2s ease;
 }
 
-.explore:hover,
+.navLink:hover,
 .login:hover {
     color: var(--primary-color);
 }
@@ -141,6 +141,8 @@
     display: none;
 }
 
+/* Responsividade */
+
 @media (max-width: 1000px) {
     .container {
         gap: 16px;
@@ -157,11 +159,11 @@
 }
 
 @media (max-width: 900px) {
-    .navigation:not(.clientNavigation) {
+    .publicNavigation {
         gap: 12px;
     }
 
-    .navigation:not(.clientNavigation) .explore {
+    .publicNavigation .navLink {
         display: none;
     }
 }
@@ -186,7 +188,7 @@
         height: 19px;
     }
 
-    .navigation:not(.clientNavigation) {
+    .publicNavigation {
         gap: 8px;
     }
 
@@ -213,7 +215,7 @@
         display: inline-flex;
     }
 
-    .clientNavigationOpen {
+    .clientNavigation.clientNavigationOpen {
         position: absolute;
         top: calc(100% + 12px);
         inset-inline: 0;
@@ -235,7 +237,7 @@
         box-shadow: 0 12px 24px rgb(0 0 0 / 12%);
     }
 
-    .clientNavigation .explore {
+    .clientNavigation .navLink {
         display: flex;
         justify-content: flex-start;
 
@@ -245,7 +247,7 @@
         border-radius: 8px;
     }
 
-    .clientNavigation .explore:hover {
+    .clientNavigation .navLink:hover {
         background: var(--accent-hover);
     }
 }
@@ -256,7 +258,7 @@
         font-size: 22px;
     }
 
-    .navigation:not(.clientNavigation) {
+    .publicNavigation {
         gap: 4px;
     }
 
@@ -268,7 +270,7 @@
 
 @media (prefers-reduced-motion: reduce) {
 
-    .explore,
+    .navLink,
     .login,
     .signup,
     .mobileMenuButton,

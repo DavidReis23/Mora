@@ -1,4 +1,6 @@
-export type Theme = "light" | "dark" | "system";
+type ResolvedTheme = "light" | "dark";
+
+export type Theme = ResolvedTheme | "system";
 
 const key = "mora-theme";
 const eventName = "mora-theme-change";
@@ -23,6 +25,8 @@ export const themeScript = `(() => {
 let temporaryTheme: Theme | undefined;
 
 export function getTheme(): Theme {
+  if (typeof window === "undefined") return "system";
+
   if (temporaryTheme) return temporaryTheme;
 
   try {
@@ -34,6 +38,15 @@ export function getTheme(): Theme {
   } catch {}
 
   return "system";
+}
+
+export function getResolvedTheme(
+  systemDark = typeof window !== "undefined" &&
+    window.matchMedia(darkQuery).matches,
+): ResolvedTheme {
+  const theme = getTheme();
+
+  return theme === "system" ? (systemDark ? "dark" : "light") : theme;
 }
 
 export function subscribeTheme(callback: () => void) {

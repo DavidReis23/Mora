@@ -31,13 +31,27 @@ export type RegisterData = {
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+export const MIN_PASSWORD_LENGTH = 8;
+
+function validateEmail(email: string): string {
+  if (!email.trim()) {
+    return "Informe seu e-mail.";
+  }
+
+  if (!emailPattern.test(email)) {
+    return "Digite um e-mail válido.";
+  }
+
+  return "";
+}
+
 export function validateLogin(data: LoginData): LoginErrors {
   const errors: LoginErrors = {};
 
-  if (!data.email) {
-    errors.email = "Informe seu e-mail.";
-  } else if (!emailPattern.test(data.email)) {
-    errors.email = "Digite um e-mail válido.";
+  const emailError = validateEmail(data.email);
+
+  if (emailError) {
+    errors.email = emailError;
   }
 
   if (!data.password) {
@@ -50,18 +64,24 @@ export function validateLogin(data: LoginData): LoginErrors {
 export function validateRegister(data: RegisterData): RegisterErrors {
   const errors: RegisterErrors = {};
 
-  if (data.fullName.length < 3) {
+  const fullName = data.fullName.trim();
+
+  if (fullName.length < 3) {
     errors.fullName = "Digite seu nome completo.";
-  } else if (data.fullName.includes("@")) {
+  } else if (fullName.includes("@")) {
     errors.fullName = "Informe seu nome, não um e-mail.";
   }
 
-  if (!emailPattern.test(data.email)) {
-    errors.email = "Digite um e-mail válido.";
+  const emailError = validateEmail(data.email);
+
+  if (emailError) {
+    errors.email = emailError;
   }
 
-  if (data.password.length < 8) {
-    errors.password = "Sua senha deve ter pelo menos 8 caracteres.";
+  if (!data.password) {
+    errors.password = "Informe sua senha.";
+  } else if (data.password.length < MIN_PASSWORD_LENGTH) {
+    errors.password = `Sua senha deve ter pelo menos ${MIN_PASSWORD_LENGTH} caracteres.`;
   }
 
   if (!data.confirmPassword) {
@@ -78,15 +98,7 @@ export function validateRegister(data: RegisterData): RegisterErrors {
 }
 
 export function validateRecoveryEmail(email: string): string {
-  if (!email) {
-    return "Informe seu e-mail.";
-  }
-
-  if (!emailPattern.test(email)) {
-    return "Digite um e-mail válido.";
-  }
-
-  return "";
+  return validateEmail(email);
 }
 
 export function validatePasswordReset(
@@ -97,8 +109,8 @@ export function validatePasswordReset(
 
   if (!senha) {
     errors.senha = "Informe sua nova senha.";
-  } else if (senha.length < 8) {
-    errors.senha = "Use pelo menos 8 caracteres.";
+  } else if (senha.length < MIN_PASSWORD_LENGTH) {
+    errors.senha = `Use pelo menos ${MIN_PASSWORD_LENGTH} caracteres.`;
   }
 
   if (!confirmarSenha) {

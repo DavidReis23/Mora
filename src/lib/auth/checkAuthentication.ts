@@ -1,18 +1,26 @@
-import { createClient } from "@/lib/supabase/client";
+import { getCurrentUser } from "./authService";
 
 export type AuthenticationStatus =
   | "authenticated"
   | "unauthenticated"
   | "error";
 
+const INVALID_SESSION_CODES = new Set([
+  "session_not_found",
+  "session_expired",
+  "refresh_token_not_found",
+  "user_not_found",
+]);
+
 export async function checkAuthentication(): Promise<AuthenticationStatus> {
   try {
-    const supabase = createClient();
-
-    const { data, error } = await supabase.auth.getUser();
+    const { data, error } = await getCurrentUser();
 
     if (error) {
-      if (error.name === "AuthSessionMissingError") {
+      if (
+        error.name === "AuthSessionMissingError" ||
+        (error.code && INVALID_SESSION_CODES.has(error.code))
+      ) {
         return "unauthenticated";
       }
 

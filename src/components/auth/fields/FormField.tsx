@@ -17,7 +17,6 @@ export default function FormField({
 }: FormFieldProps) {
   return (
     <div className={styles.field}>
-      {/* RÓTULO E ERRO NA MESMA LINHA */}
       <div className={styles.fieldHeading}>
         <label htmlFor={id}>{label}</label>
 
@@ -28,7 +27,6 @@ export default function FormField({
         )}
       </div>
 
-      {/* CAMPO DE ENTRADA */}
       {children}
     </div>
   );

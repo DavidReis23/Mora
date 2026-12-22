@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-
 import Link from "next/link";
 
 import FormField from "../fields/FormField";
@@ -13,6 +12,8 @@ import { signInWithEmail } from "@/lib/auth/authService";
 import { getPostLoginDestination } from "@/lib/auth/redirect";
 
 import { validateLogin, type LoginErrors } from "@/lib/auth/validation";
+
+const REMEMBERED_EMAIL_KEY = "mora:email-lembrado";
 
 export default function LoginForm() {
   const [mostrarSenha, setMostrarSenha] = useState(false);
@@ -29,7 +30,7 @@ export default function LoginForm() {
 
   useEffect(() => {
     try {
-      const emailSalvo = localStorage.getItem("mora:email-lembrado");
+      const emailSalvo = localStorage.getItem(REMEMBERED_EMAIL_KEY);
 
       if (emailSalvo && emailInputRef.current && rememberRef.current) {
         emailInputRef.current.value = emailSalvo;
@@ -51,11 +52,13 @@ export default function LoginForm() {
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
+    if (entrando) return;
+
     const dados = new FormData(event.currentTarget);
 
     const email = String(dados.get("email") ?? "").trim();
-
     const senha = String(dados.get("password") ?? "");
+    const lembrarEmail = dados.has("rememberMe");
 
     const novosErros = validateLogin({
       email,
@@ -81,33 +84,41 @@ export default function LoginForm() {
       if (error) {
         if (error.code === "email_not_confirmed") {
           setErroGeral(
-            "Confirme seu e-mail antes de entrar. " +
-              "Verifique sua caixa de entrada.",
+            "Confirme seu e-mail antes de entrar. Verifique sua caixa de entrada.",
           );
         } else if (error.code === "invalid_credentials") {
           setErroGeral(
-            "E-mail ou senha incorretos. " + "Verifique e tente novamente.",
+            "E-mail ou senha incorretos. Verifique e tente novamente.",
+          );
+        } else if (error.status === 429) {
+          setErroGeral(
+            "Muitas tentativas de login. Aguarde e tente novamente.",
           );
         } else {
           setErroGeral(
-            "Não foi possível entrar na sua conta. " + "Tente novamente.",
+            "Não foi possível entrar na sua conta. Tente novamente.",
           );
         }
 
         return;
       }
 
+      if (!data.user || !data.session) {
+        setErroGeral("Não foi possível iniciar sua sessão. Tente novamente.");
+        return;
+      }
+
       try {
-        if (rememberRef.current?.checked) {
-          localStorage.setItem("mora:email-lembrado", email);
+        if (lembrarEmail) {
+          localStorage.setItem(REMEMBERED_EMAIL_KEY, email);
         } else {
-          localStorage.removeItem("mora:email-lembrado");
+          localStorage.removeItem(REMEMBERED_EMAIL_KEY);
         }
       } catch {}
 
       const destination = getPostLoginDestination(
         window.location.search,
-        data.user?.user_metadata.account_type,
+        data.user.user_metadata?.account_type,
       );
 
       if (destination) {
@@ -116,11 +127,11 @@ export default function LoginForm() {
       }
 
       setMensagem(
-        "Login realizado com sucesso! " + "Sua sessão está ativa no Mora.",
+        "Login realizado com sucesso! Sua sessão está ativa no Mora.",
       );
     } catch {
       setErroGeral(
-        "Não foi possível conectar ao serviço. " + "Verifique sua conexão.",
+        "Não foi possível conectar ao serviço. Verifique sua conexão.",
       );
     } finally {
       setEntrando(false);
@@ -138,7 +149,12 @@ export default function LoginForm() {
         reservas.
       </p>
 
-      <form className={styles.form} onSubmit={handleSubmit} noValidate>
+      <form
+        className={styles.form}
+        onSubmit={handleSubmit}
+        aria-busy={entrando}
+        noValidate
+      >
         <FormField id="email" label="E-mail" error={errors.email}>
           <input
             ref={emailInputRef}
@@ -172,7 +188,7 @@ export default function LoginForm() {
           <label className={styles.rememberOption}>
             <input ref={rememberRef} type="checkbox" name="rememberMe" />
 
-            <span>Lembrar de mim</span>
+            <span>Lembrar meu e-mail</span>
           </label>
 
           <div className={styles.forgotPassword}>

@@ -1,26 +1,47 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { Suspense, useState, type FormEvent } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 
 import FormField from "../fields/FormField";
 
 import styles from "../AuthForm.module.css";
 
 import { requestPasswordReset } from "@/lib/auth/authService";
-
 import { validateRecoveryEmail } from "@/lib/auth/validation";
+
+function RecoveryLinkNotice() {
+  const params = useSearchParams();
+
+  if (params.get("erro") !== "link") return null;
+
+  return (
+    <p className={styles.generalError} role="alert">
+      Não foi possível validar o link de recuperação. Solicite um novo link.
+    </p>
+  );
+}
 
 export default function PasswordRecoveryForm() {
   const [email, setEmail] = useState("");
-  const [erro, setErro] = useState("");
+
+  const [erroEmail, setErroEmail] = useState("");
+  const [erroGeral, setErroGeral] = useState("");
+
+  const [mostrarAvisoLink, setMostrarAvisoLink] = useState(true);
+
   const [mensagem, setMensagem] = useState("");
   const [enviando, setEnviando] = useState(false);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    setErro("");
+    if (enviando) return;
+
+    setErroEmail("");
+    setErroGeral("");
+    setMostrarAvisoLink(false);
     setMensagem("");
 
     const endereco = email.trim();
@@ -28,7 +49,7 @@ export default function PasswordRecoveryForm() {
     const erroValidacao = validateRecoveryEmail(endereco);
 
     if (erroValidacao) {
-      setErro(erroValidacao);
+      setErroEmail(erroValidacao);
       return;
     }
 
@@ -41,24 +62,15 @@ export default function PasswordRecoveryForm() {
       );
 
       if (error) {
-        console.error("Erro do Supabase:", {
-          codigo: error.code,
-          status: error.status,
-          mensagem: error.message,
-        });
-
         if (error.status === 429) {
-          setErro(
+          setErroGeral(
             "Muitas solicitações de recuperação. " +
               "Aguarde antes de tentar novamente.",
           );
         } else if (error.code === "email_address_not_authorized") {
-          setErro(
-            "Este e-mail não está autorizado para envio " +
-              "pelo serviço de testes do Supabase.",
-          );
+          setErroGeral("O envio para esse endereço ainda não está disponível.");
         } else {
-          setErro(
+          setErroGeral(
             "Não foi possível enviar o e-mail de recuperação. " +
               "Tente novamente mais tarde.",
           );
@@ -69,10 +81,11 @@ export default function PasswordRecoveryForm() {
 
       setMensagem(
         "Se existir uma conta com esse e-mail, você receberá " +
-          "um link para redefinir sua senha. Confira também o spam.",
+          "um link para redefinir sua senha. Abra-o no mesmo navegador " +
+          "e confira também a pasta de spam.",
       );
     } catch {
-      setErro(
+      setErroGeral(
         "Não foi possível conectar ao serviço. " +
           "Verifique sua conexão e tente novamente.",
       );
@@ -92,8 +105,13 @@ export default function PasswordRecoveryForm() {
         sua conta.
       </p>
 
-      <form className={styles.form} onSubmit={handleSubmit} noValidate>
-        <FormField id="recoveryEmail" label="E-mail" error={erro}>
+      <form
+        className={styles.form}
+        onSubmit={handleSubmit}
+        aria-busy={enviando}
+        noValidate
+      >
+        <FormField id="recoveryEmail" label="E-mail" error={erroEmail}>
           <input
             id="recoveryEmail"
             name="email"
@@ -101,14 +119,18 @@ export default function PasswordRecoveryForm() {
             placeholder="Digite seu e-mail"
             autoComplete="email"
             value={email}
+            required
+            disabled={enviando}
             onChange={(event) => {
               setEmail(event.target.value);
-              setErro("");
+              setErroEmail("");
+              setErroGeral("");
+              setMostrarAvisoLink(false);
               setMensagem("");
             }}
-            aria-invalid={!!erro}
-            aria-describedby={erro ? "recoveryEmail-error" : undefined}
-            className={erro ? styles.inputError : ""}
+            aria-invalid={!!erroEmail}
+            aria-describedby={erroEmail ? "recoveryEmail-error" : undefined}
+            className={erroEmail ? styles.inputError : ""}
           />
         </FormField>
 
@@ -116,6 +138,18 @@ export default function PasswordRecoveryForm() {
           {enviando ? "Enviando..." : "Enviar link de recuperação"}
         </button>
       </form>
+
+      {mostrarAvisoLink && (
+        <Suspense fallback={null}>
+          <RecoveryLinkNotice />
+        </Suspense>
+      )}
+
+      {erroGeral && (
+        <p className={styles.generalError} role="alert">
+          {erroGeral}
+        </p>
+      )}
 
       {mensagem && (
         <p className={styles.message} role="status">
