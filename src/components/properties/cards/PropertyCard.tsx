@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import PropertyActionButton from "../actions/PropertyActionButton";
+
 import type { Property } from "@/types/property";
 
 import {
@@ -18,11 +19,13 @@ import styles from "./PropertyCard.module.css";
 type PropertyCardProps = {
   property: Property;
   showActions?: boolean;
+  showFavorite?: boolean;
 };
 
 export default function PropertyCard({
   property,
   showActions = false,
+  showFavorite = showActions,
 }: PropertyCardProps) {
   const priceSuffix = formatPriceUnit(property.priceUnit);
 
@@ -44,9 +47,10 @@ export default function PropertyCard({
           {purposeLabels[property.purpose]}
         </span>
 
-        {showActions && (
+        {showFavorite && (
           <PropertyActionButton
             action="favorite"
+            propertyId={property.id}
             propertyTitle={property.title}
             className={styles.favoriteButton}
             iconOnly
@@ -101,6 +105,7 @@ export default function PropertyCard({
 
             <PropertyActionButton
               action="message"
+              propertyId={property.id}
               propertyTitle={property.title}
               className={styles.messageButton}
             />

@@ -14,7 +14,7 @@ import styles from "./PropertyContactPanel.module.css";
 type PropertyContactPanelProps = {
   property: Pick<
     Property,
-    "title" | "purpose" | "price" | "priceUnit" | "advertiser"
+    "id" | "title" | "purpose" | "price" | "priceUnit" | "advertiser"
   >;
 };
 
@@ -42,20 +42,18 @@ export default function PropertyContactPanel({
       <div className={styles.contactActions}>
         <PropertyActionButton
           action="message"
+          propertyId={property.id}
           propertyTitle={property.title}
           className={styles.messageButton}
         />
 
         <PropertyActionButton
           action="favorite"
+          propertyId={property.id}
           propertyTitle={property.title}
           className={styles.favoriteButton}
         />
       </div>
-
-      <p className={styles.contactHint}>
-        Entre na sua conta para salvar imóveis e conversar com os anunciantes.
-      </p>
     </aside>
   );
 }

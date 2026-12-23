@@ -1,0 +1,375 @@
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    align-self: flex-end;
+    flex-shrink: 0;
+
+    width: fit-content;
+    min-width: 0;
+    max-width: 85%;
+}
+
+.messageRow {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+
+    min-width: 0;
+    max-width: 100%;
+}
+
+.bubble {
+    min-width: 0;
+    max-width: 100%;
+    padding: 10px 14px;
+
+    box-sizing: border-box;
+
+    border-radius: 12px 12px 3px 12px;
+
+    background: var(--action);
+    color: var(--on-action);
+}
+
+.text {
+    font-size: 13px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.time {
+    display: block;
+
+    margin-top: 4px;
+
+    font-size: 10px;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+
+    opacity: 0.85;
+}
+
+.messageMetadata {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 5px;
+
+    margin-top: 4px;
+}
+
+.messageMetadata .time {
+    margin: 0;
+}
+
+.actionTrigger {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+
+    width: 30px;
+    height: 30px;
+    padding: 0;
+
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+
+    background: var(--surface);
+    color: var(--text-secondary);
+
+    opacity: 0;
+
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+}
+
+.wrapper:hover .actionTrigger,
+.wrapper:focus-within .actionTrigger,
+.actionTrigger[aria-expanded="true"] {
+    opacity: 1;
+}
+
+.actionTrigger:hover {
+    background: var(--accent-hover);
+    color: var(--primary-dark);
+}
+
+.menu,
+.deletePanel {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+
+    width: 195px;
+    max-width: 100%;
+    margin-top: 6px;
+    padding: 6px;
+
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+
+    background: var(--surface);
+
+    box-shadow: 0 8px 20px rgb(0 0 0 / 10%);
+}
+
+.menu button,
+.deletePanel button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    min-height: 38px;
+    padding: 9px 12px;
+
+    border: 0;
+    border-radius: 6px;
+
+    background: transparent;
+    color: var(--foreground);
+
+    font: inherit;
+    font-size: 13px;
+    text-align: left;
+
+    cursor: pointer;
+}
+
+.menu button:hover,
+.deletePanel button:hover {
+    background: var(--surface-light);
+}
+
+.menu .dangerAction,
+.deletePanel .dangerAction {
+    color: var(--danger);
+}
+
+.menu .dangerAction:hover,
+.deletePanel .dangerAction:hover {
+    background: var(--danger-soft);
+}
+
+.quotedMessage {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    min-width: 0;
+    margin-bottom: 8px;
+    padding: 9px 10px;
+
+    border-left: 3px solid currentColor;
+    border-radius: 6px;
+
+    background: rgb(0 0 0 / 15%);
+
+    color: inherit;
+}
+
+.quotedMessage strong {
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.quotedMessage span {
+    display: -webkit-box;
+
+    overflow: hidden;
+    overflow-wrap: anywhere;
+
+    font-size: 12px;
+    line-height: 1.4;
+
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+
+    opacity: 0.85;
+}
+
+.quotedMessage svg {
+    display: inline-block;
+
+    margin-right: 5px;
+
+    vertical-align: middle;
+}
+
+.reactionPicker {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 3px;
+
+    width: max-content;
+    max-width: 100%;
+    margin-top: 6px;
+    padding: 6px;
+
+    border: 1px solid var(--border-color);
+    border-radius: 30px;
+
+    background: var(--surface);
+
+    box-shadow: 0 6px 18px rgb(0 0 0 / 10%);
+}
+
+.reactionPicker button {
+    display: grid;
+    place-items: center;
+
+    width: 33px;
+    height: 33px;
+    padding: 0;
+
+    border: 0;
+    border-radius: 50%;
+
+    background: transparent;
+
+    font-size: 21px;
+
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+.reactionPicker button:hover {
+    transform: scale(1.15);
+}
+
+.reactionPicker .selectedReaction {
+    background: var(--accent-selected);
+}
+
+.reactionBadge {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+
+    min-height: 24px;
+    margin-top: -5px;
+    margin-right: 7px;
+    padding: 2px 7px;
+
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+
+    background: var(--surface);
+    color: var(--text-secondary);
+
+    font: inherit;
+
+    cursor: pointer;
+}
+
+.reactionBadge span {
+    font-size: 14px;
+}
+
+.reactionBadge small {
+    font-size: 10px;
+}
+
+.deletePanel {
+    width: 235px;
+    padding: 12px;
+}
+
+.deletePanel strong {
+    color: var(--foreground);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.deletePanel p {
+    margin-bottom: 5px;
+
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.deletedBubble {
+    background: var(--action);
+    color: var(--on-action);
+}
+
+.deletedMessage {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    font-size: 13px;
+    font-style: italic;
+    line-height: 1.5;
+}
+
+.deletedMessage svg {
+    flex-shrink: 0;
+}
+
+.feedback {
+    margin-top: 5px;
+
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+.wrapper button:focus-visible {
+    outline: 2px solid var(--focus-color);
+    outline-offset: 2px;
+}
+
+@media (hover: none),
+(max-width: 760px) {
+    .actionTrigger {
+        opacity: 1;
+    }
+}
+
+@media (max-width: 760px) {
+    .wrapper {
+        max-width: 95%;
+    }
+
+    .messageRow {
+        gap: 5px;
+    }
+
+    .actionTrigger {
+        width: 26px;
+        height: 30px;
+    }
+}
+
+@media (max-width: 380px) {
+    .bubble {
+        padding: 8px 10px;
+    }
+
+    .reactionPicker button {
+        width: 29px;
+        height: 29px;
+
+        font-size: 19px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .actionTrigger,
+    .reactionPicker button {
+        transition: none;
+    }
+
+    .reactionPicker button:hover {
+        transform: none;
+    }
+}

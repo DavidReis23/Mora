@@ -25,8 +25,8 @@ const navigationLinks = {
   client: [
     { href: "/cliente", label: "Início" },
     { href: "/imoveis", label: "Explorar imóveis" },
-    { href: "/cliente?secao=favoritos", label: "Favoritos" },
-    { href: "/cliente?secao=mensagens", label: "Mensagens" },
+    { href: "/cliente/favoritos", label: "Favoritos" },
+    { href: "/cliente/mensagens", label: "Mensagens" },
   ],
 } as const;
 

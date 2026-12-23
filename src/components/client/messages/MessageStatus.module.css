@@ -1,0 +1,29 @@
+.indicator {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 16px;
+    height: 16px;
+
+    color: inherit;
+}
+
+.local,
+.sending {
+    opacity: 0.8;
+}
+
+.sent,
+.delivered {
+    opacity: 0.85;
+}
+
+.read {
+    color: #7dd3fc;
+}
+
+.error {
+    color: #fca5a5;
+}
