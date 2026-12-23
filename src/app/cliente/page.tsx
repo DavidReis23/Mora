@@ -1,5 +1,5 @@
-import { redirect } from "next/navigation";
+import ClientHome from "@/components/client/home/ClientHome";
 
 export default function ClientPage() {
-  redirect("/cliente/perfil");
+  return <ClientHome />;
 }

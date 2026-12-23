@@ -10,6 +10,7 @@ export default function ClientLayout({ children }: ClientLayoutProps) {
   return (
     <>
       <Header variant="client" />
+
       {children}
     </>
   );

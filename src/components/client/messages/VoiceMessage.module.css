@@ -1,0 +1,312 @@
+.player {
+    display: grid;
+    align-items: center;
+    column-gap: 12px;
+    row-gap: 2px;
+
+    width: 320px;
+    max-width: 100%;
+    min-width: 0;
+
+    color: inherit;
+}
+
+.sent {
+    grid-template-columns: 48px 30px minmax(0, 1fr);
+    grid-template-areas:
+        "identity play track"
+        ". . metadata";
+}
+
+.received {
+    grid-template-columns: 30px minmax(0, 1fr) 48px;
+    grid-template-areas:
+        "play track identity"
+        ". metadata .";
+}
+
+.identity {
+    grid-area: identity;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 48px;
+}
+
+.avatar {
+    position: relative;
+
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+
+    width: 48px;
+    height: 48px;
+    aspect-ratio: 1;
+
+    border-radius: 50%;
+
+    background: rgb(255 255 255 / 15%);
+    color: inherit;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.avatarImage {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+.micBadge {
+    position: absolute;
+    right: -2px;
+    bottom: -2px;
+    z-index: 1;
+
+    display: grid;
+    place-items: center;
+
+    width: 19px;
+    height: 19px;
+
+    border-radius: 50%;
+
+    background: var(--surface);
+    color: var(--primary-dark);
+}
+
+.speed {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 27px;
+    padding: 0;
+
+    border: 0;
+    border-radius: 20px;
+
+    background: rgb(0 0 0 / 25%);
+    color: inherit;
+
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.speed:hover {
+    background: rgb(0 0 0 / 35%);
+}
+
+.playButton {
+    grid-area: play;
+
+    display: grid;
+    place-items: center;
+
+    width: 30px;
+    height: 40px;
+    padding: 0;
+
+    border: 0;
+    border-radius: 8px;
+
+    background: transparent;
+    color: inherit;
+
+    cursor: pointer;
+}
+
+.track {
+    grid-area: track;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    min-width: 0;
+    height: 40px;
+
+    border-radius: 5px;
+}
+
+.waveform {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2px;
+
+    width: 100%;
+    height: 100%;
+}
+
+.bar {
+    flex: 1;
+
+    min-width: 1px;
+    max-width: 4px;
+
+    border-radius: 4px;
+
+    background: currentColor;
+    opacity: 0.48;
+}
+
+.bar.played {
+    opacity: 1;
+}
+
+.fallbackTrack {
+    width: 100%;
+    height: 3px;
+
+    border-radius: 4px;
+
+    background: currentColor;
+    opacity: 0.35;
+}
+
+.progressIndicator {
+    position: absolute;
+    top: 50%;
+
+    width: 10px;
+    height: 10px;
+
+    transform: translate(-50%, -50%);
+
+    border-radius: 50%;
+
+    background: currentColor;
+
+    pointer-events: none;
+}
+
+.seekInput {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+    margin: 0;
+
+    opacity: 0;
+
+    cursor: pointer;
+}
+
+.seekInput:disabled {
+    cursor: default;
+}
+
+.metadata {
+    grid-area: metadata;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+
+    min-width: 0;
+
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+
+    opacity: 0.85;
+}
+
+.metadata time {
+    margin: 0;
+
+    font: inherit;
+    opacity: 1;
+}
+
+.delivery {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 5px;
+
+    margin-left: auto;
+
+    white-space: nowrap;
+}
+
+.error {
+    grid-column: 1 / -1;
+
+    margin-top: 4px;
+
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.playButton:focus-visible,
+.speed:focus-visible,
+.track:focus-within {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .player {
+        width: 280px;
+        column-gap: 8px;
+    }
+
+    .waveform {
+        gap: 1px;
+    }
+}
+
+@media (max-width: 380px) {
+    .player {
+        column-gap: 6px;
+    }
+
+    .sent {
+        grid-template-columns: 42px 26px minmax(0, 1fr);
+    }
+
+    .received {
+        grid-template-columns: 26px minmax(0, 1fr) 42px;
+    }
+
+    .identity,
+    .avatar {
+        width: 42px;
+        height: 42px;
+    }
+
+    .speed {
+        width: 42px;
+        font-size: 11px;
+    }
+
+    .playButton {
+        width: 26px;
+    }
+
+    .delivery {
+        gap: 3px;
+    }
+}

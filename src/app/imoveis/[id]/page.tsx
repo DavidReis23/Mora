@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 
 import { ArrowLeft } from "lucide-react";
 
-import Header from "@/components/layout/Header";
+import PropertyHeader from "@/components/layout/PropertyHeader";
 import Footer from "@/components/layout/Footer";
 
 import PropertyGallery from "@/components/properties/gallery/PropertyGallery";
@@ -43,7 +43,7 @@ export function generateStaticParams() {
 export default function PropertyPage({ params }: PropertyPageProps) {
   return (
     <>
-      <Header />
+      <PropertyHeader />
 
       <Suspense
         fallback={
