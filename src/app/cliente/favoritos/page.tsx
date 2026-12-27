@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+
 import { Heart } from "lucide-react";
 
 import PropertyCard from "@/components/properties/cards/PropertyCard";
@@ -64,7 +65,12 @@ export default function FavoritesPage() {
                 const property = catalog.get(id);
 
                 return property ? (
-                  <PropertyCard key={id} property={property} showFavorite />
+                  <PropertyCard
+                    key={id}
+                    property={property}
+                    showFavorite
+                    origin="favoritos"
+                  />
                 ) : (
                   <div key={id} className={styles.notice}>
                     <p>Este anúncio não está mais disponível.</p>

@@ -5,7 +5,14 @@ import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 
-import { ChevronDown, UserRound, Settings, LogOut } from "lucide-react";
+import {
+  ChevronDown,
+  UserRound,
+  History,
+  Settings,
+  CircleHelp,
+  LogOut,
+} from "lucide-react";
 
 import { createClient } from "@/lib/supabase/client";
 import { useAvatarUrl } from "@/hooks/useAvatarUrl";
@@ -153,8 +160,8 @@ export default function ClientAccountMenu() {
               key={avatarUrl}
               src={avatarUrl}
               alt=""
-              width={36}
-              height={36}
+              fill
+              sizes="36px"
               loading="eager"
               unoptimized
               onError={() => setFailedAvatarUrl(avatarUrl)}
@@ -186,12 +193,30 @@ export default function ClientAccountMenu() {
           </Link>
 
           <Link
+            href="/cliente/historico"
+            className={styles.link}
+            onClick={closeMenu}
+          >
+            <History size={18} aria-hidden="true" />
+            Histórico de visualizações
+          </Link>
+
+          <Link
             href="/cliente/configuracoes"
             className={styles.link}
             onClick={closeMenu}
           >
             <Settings size={18} aria-hidden="true" />
             Configurações
+          </Link>
+
+          <Link
+            href="/cliente/ajuda"
+            className={styles.link}
+            onClick={closeMenu}
+          >
+            <CircleHelp size={18} aria-hidden="true" />
+            Ajuda e suporte
           </Link>
         </div>
 

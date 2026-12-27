@@ -80,8 +80,8 @@ export default function ClientProfile() {
                       key={photoUrl}
                       src={photoUrl}
                       alt="Foto de perfil"
-                      width={132}
-                      height={132}
+                      fill
+                      sizes="(max-width: 640px) 112px, 124px"
                       loading="eager"
                       unoptimized
                       className={styles.avatarImage}

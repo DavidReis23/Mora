@@ -4,13 +4,12 @@ import type { Property } from "@/types/property";
 
 import { typeLabels } from "@/constants/propertyOptions";
 
+import PropertyShareButton from "../actions/PropertyShareButton";
+
 import styles from "./PropertyHeading.module.css";
 
 type PropertyHeadingProps = {
-  property: Pick<
-    Property,
-    "type" | "title" | "neighborhood" | "city" | "state"
-  >;
+  property: Property;
 };
 
 export default function PropertyHeading({ property }: PropertyHeadingProps) {
@@ -18,10 +17,14 @@ export default function PropertyHeading({ property }: PropertyHeadingProps) {
     <section className={styles.heading}>
       <span className={styles.type}>{typeLabels[property.type]}</span>
 
-      <h1>{property.title}</h1>
+      <div className={styles.titleRow}>
+        <h1>{property.title}</h1>
 
-      <p>
-        <MapPin size={18} />
+        <PropertyShareButton property={property} />
+      </div>
+
+      <p className={styles.location}>
+        <MapPin size={18} aria-hidden="true" />
         {property.neighborhood} · {property.city} - {property.state}
       </p>
     </section>

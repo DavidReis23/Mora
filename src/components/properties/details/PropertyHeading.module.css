@@ -12,15 +12,28 @@
     font-weight: 600;
 }
 
-.heading h1 {
+.titleRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.titleRow h1 {
+    flex: 1;
+
+    min-width: 0;
+
     color: var(--foreground);
     font-size: clamp(26px, 4vw, 36px);
     font-weight: 700;
     line-height: 1.2;
     letter-spacing: -0.03em;
+
+    overflow-wrap: anywhere;
 }
 
-.heading p {
+.location {
     display: flex;
     align-items: center;
     gap: 6px;
@@ -29,4 +42,30 @@
 
     color: var(--text-secondary);
     font-size: 14px;
+}
+
+.location svg {
+    flex-shrink: 0;
+}
+
+@media (max-width: 760px) {
+    .titleRow {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .titleRow h1 {
+        font-size: 26px;
+    }
+
+    .location {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 380px) {
+    .titleRow h1 {
+        font-size: 24px;
+    }
 }

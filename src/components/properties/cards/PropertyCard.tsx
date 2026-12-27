@@ -20,22 +20,28 @@ type PropertyCardProps = {
   property: Property;
   showActions?: boolean;
   showFavorite?: boolean;
+  origin?: "historico" | "favoritos" | "cliente";
 };
 
 export default function PropertyCard({
   property,
   showActions = false,
   showFavorite = showActions,
+  origin,
 }: PropertyCardProps) {
   const priceSuffix = formatPriceUnit(property.priceUnit);
 
   const imageUrl = propertyImages[property.type];
 
+  const propertyHref = `/imoveis/${property.id}${
+    origin ? `?origem=${origin}` : ""
+  }`;
+
   return (
     <article className={styles.card}>
       <div className={styles.imageArea}>
         <Link
-          href={`/imoveis/${property.id}`}
+          href={propertyHref}
           aria-label={`Ver detalhes de ${property.title}`}
           className={styles.imageLink}
           style={{
@@ -64,7 +70,7 @@ export default function PropertyCard({
         <span className={styles.type}>{typeLabels[property.type]}</span>
 
         <h2 className={styles.title}>
-          <Link href={`/imoveis/${property.id}`} className={styles.titleLink}>
+          <Link href={propertyHref} className={styles.titleLink}>
             {property.title}
           </Link>
         </h2>

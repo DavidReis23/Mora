@@ -1,0 +1,223 @@
+.wrapper {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.trigger {
+    position: relative;
+
+    display: grid;
+    place-items: center;
+
+    width: 44px;
+    height: 44px;
+    padding: 0;
+
+    border: 0;
+    border-radius: 9px;
+
+    background: transparent;
+    color: var(--primary-dark);
+
+    list-style: none;
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+.trigger::-webkit-details-marker {
+    display: none;
+}
+
+.trigger::marker {
+    content: "";
+}
+
+.trigger:hover,
+.wrapper[open] .trigger {
+    background: var(--accent-hover);
+}
+
+.badge {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 19px;
+    height: 19px;
+    padding: 0 4px;
+
+    border: 2px solid var(--surface);
+    border-radius: 20px;
+
+    background: #dc2626;
+    color: #ffffff;
+
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.dropdown {
+    position: absolute;
+    top: calc(50% + var(--header-height, 80px) / 2 + 12px);
+    right: 0;
+    z-index: 1100;
+
+    display: flex;
+    flex-direction: column;
+
+    width: min(370px, calc(100vw - 32px));
+    max-height: calc(100dvh - var(--header-height, 80px) - 24px);
+
+    overflow: hidden;
+
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+
+    background: var(--surface);
+
+    box-shadow: 0 14px 35px rgb(0 0 0 / 15%);
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    gap: 12px;
+
+    padding: 16px;
+
+    border-bottom: 1px solid var(--border-color);
+}
+
+.header h2 {
+    margin-bottom: 4px;
+
+    color: var(--foreground);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.header span {
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+.markAllButton {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+
+    width: 36px;
+    height: 36px;
+    padding: 0;
+
+    border: 0;
+    border-radius: 8px;
+
+    background: var(--accent-soft);
+    color: var(--primary-dark);
+
+    cursor: pointer;
+}
+
+.markAllButton:hover:not(:disabled) {
+    background: var(--accent-hover);
+}
+
+.markAllButton:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+.demoNotice {
+    padding: 7px 16px;
+
+    border-bottom: 1px solid var(--border-color);
+
+    background: var(--surface-light);
+    color: var(--text-secondary);
+
+    font-size: 11px;
+}
+
+.notificationList {
+    flex: 1;
+
+    min-height: 0;
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.footer {
+    flex-shrink: 0;
+
+    padding: 8px;
+
+    border-top: 1px solid var(--border-color);
+}
+
+.viewAll {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 38px;
+    padding: 8px;
+
+    border-radius: 8px;
+
+    color: var(--primary-dark);
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.viewAll:hover {
+    background: var(--accent-hover);
+}
+
+.trigger:focus-visible,
+.markAllButton:focus-visible,
+.viewAll:focus-visible {
+    outline: 2px solid var(--focus-color);
+    outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+    .wrapper {
+        position: static;
+    }
+
+    .dropdown {
+        top: calc(100% + 12px);
+        right: 0;
+        left: 0;
+
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .trigger {
+        position: relative;
+
+        width: 42px;
+        height: 42px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .trigger {
+        transition: none;
+    }
+}
