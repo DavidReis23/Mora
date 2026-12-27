@@ -8,6 +8,7 @@ import { changeTheme, getResolvedTheme } from "@/lib/theme";
 
 import Logo from "@/components/brand/Logo";
 import ClientAccountMenu from "./ClientAccountMenu";
+import ClientNotificationsMenu from "./ClientNotificationsMenu";
 
 import styles from "./Header.module.css";
 
@@ -180,6 +181,8 @@ export default function Header({ variant = "public" }: HeaderProps) {
                 <Menu size={22} aria-hidden="true" />
               )}
             </button>
+
+            <ClientNotificationsMenu />
 
             <ClientAccountMenu />
           </div>

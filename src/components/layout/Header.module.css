@@ -250,6 +250,10 @@
     .clientNavigation .navLink:hover {
         background: var(--accent-hover);
     }
+
+    .clientActions {
+        gap: 6px;
+    }
 }
 
 @media (max-width: 380px) {

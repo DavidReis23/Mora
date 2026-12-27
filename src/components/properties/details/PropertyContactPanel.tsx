@@ -8,6 +8,7 @@ import {
 
 import PropertyAdvertiser from "../cards/PropertyAdvertiser";
 import PropertyActionButton from "../actions/PropertyActionButton";
+import PropertyReportButton from "../actions/PropertyReportButton";
 
 import styles from "./PropertyContactPanel.module.css";
 
@@ -53,6 +54,8 @@ export default function PropertyContactPanel({
           propertyTitle={property.title}
           className={styles.favoriteButton}
         />
+
+        <PropertyReportButton propertyTitle={property.title} />
       </div>
     </aside>
   );

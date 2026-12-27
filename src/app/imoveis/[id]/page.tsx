@@ -1,10 +1,6 @@
 import { Suspense } from "react";
 
-import Link from "next/link";
-
 import { notFound } from "next/navigation";
-
-import { ArrowLeft } from "lucide-react";
 
 import PropertyHeader from "@/components/layout/PropertyHeader";
 import Footer from "@/components/layout/Footer";
@@ -17,6 +13,8 @@ import PropertyFeatures from "@/components/properties/details/PropertyFeatures";
 import PropertyDescription from "@/components/properties/details/PropertyDescription";
 import PropertyLocation from "@/components/properties/details/PropertyLocation";
 import SimilarProperties from "@/components/properties/details/SimilarProperties";
+import PropertyViewTracker from "@/components/properties/details/PropertyViewTracker";
+import PropertyBackLink from "@/components/properties/details/PropertyBackLink";
 
 import { properties } from "@/mocks/properties";
 
@@ -75,15 +73,17 @@ async function PropertyDetails({ params }: PropertyPageProps) {
 
   return (
     <main className={styles.main}>
-      <Link href="/imoveis" className={styles.backLink}>
-        <ArrowLeft size={18} />
-        Voltar aos imóveis
-      </Link>
+      <PropertyBackLink className={styles.backLink} />
+
+      <PropertyViewTracker
+        key={`tracker-${property.id}`}
+        propertyId={property.id}
+      />
 
       <PropertyHeading property={property} />
 
       <PropertyGallery
-        key={property.id}
+        key={`gallery-${property.id}`}
         images={galleryImages}
         title={property.title}
       />

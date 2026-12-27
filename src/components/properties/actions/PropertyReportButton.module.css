@@ -1,0 +1,452 @@
+.reportButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    width: fit-content;
+    min-height: 36px;
+    margin: 0 auto;
+    padding: 6px 10px;
+
+    border: 0;
+    border-radius: 7px;
+
+    background: transparent;
+    color: var(--text-secondary);
+
+    font: inherit;
+    font-size: 12px;
+
+    cursor: pointer;
+
+    transition:
+        color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.reportButton:hover {
+    background: var(--danger-soft);
+    color: var(--danger);
+}
+
+.dialog {
+    position: fixed;
+    inset: 0;
+
+    width: min(460px, calc(100% - 32px));
+    max-height: calc(100dvh - 32px);
+
+    margin: auto;
+    padding: 0;
+
+    overflow-y: auto;
+
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+
+    background: var(--surface);
+    color: var(--foreground);
+
+    box-shadow: 0 24px 60px rgb(0 0 0 / 25%);
+}
+
+.dialog::backdrop {
+    background: rgb(0 0 0 / 55%);
+    backdrop-filter: blur(3px);
+}
+
+.content {
+    padding: 24px;
+}
+
+/* Cabeçalho */
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    margin-bottom: 10px;
+}
+
+.header h2 {
+    color: var(--foreground);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.closeButton {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+
+    width: 34px;
+    height: 34px;
+    padding: 0;
+
+    border: 0;
+    border-radius: 8px;
+
+    background: transparent;
+    color: var(--text-secondary);
+
+    cursor: pointer;
+}
+
+.closeButton:hover {
+    background: var(--surface-light);
+    color: var(--foreground);
+}
+
+.description {
+    margin-bottom: 18px;
+
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.property {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    margin-bottom: 20px;
+    padding: 12px 14px;
+
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+
+    background: var(--surface-light);
+}
+
+.property span {
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+.property strong {
+    color: var(--foreground);
+    font-size: 14px;
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.reasonField {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+
+    border: 0;
+}
+
+.reasonField legend {
+    margin-bottom: 9px;
+
+    color: var(--foreground);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.reasons {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.reason {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    min-height: 40px;
+    padding: 9px 12px;
+
+    border: 1px solid var(--control-border);
+    border-radius: 8px;
+
+    background: var(--surface);
+    color: var(--foreground);
+
+    font-size: 13px;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.reason:hover {
+    background: var(--surface-light);
+}
+
+.reason:has(input:checked) {
+    border-color: var(--primary-color);
+    background: var(--accent-soft);
+}
+
+.reason input {
+    flex-shrink: 0;
+
+    width: 16px;
+    height: 16px;
+    margin: 0;
+
+    accent-color: var(--primary-color);
+}
+
+.descriptionField {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.descriptionField label {
+    color: var(--foreground);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.descriptionField label span {
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.descriptionField textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 90px;
+    max-height: 180px;
+    padding: 12px;
+
+    border: 1px solid var(--control-border);
+    border-radius: 9px;
+
+    background: var(--field-bg);
+    color: var(--foreground);
+
+    font: inherit;
+    font-size: 13px;
+    line-height: 1.5;
+
+    resize: vertical;
+}
+
+.descriptionField textarea::placeholder {
+    color: var(--placeholder);
+}
+
+.descriptionField textarea:focus {
+    border-color: var(--primary-color);
+    outline: 2px solid var(--focus-color);
+}
+
+.characterCount {
+    color: var(--text-secondary);
+    font-size: 11px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.error {
+    color: var(--danger);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+
+    padding: 11px 12px;
+
+    border-radius: 8px;
+
+    background: var(--surface-light);
+    color: var(--text-secondary);
+}
+
+.notice svg {
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.notice p {
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.cancelButton,
+.submitButton,
+.finishButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 42px;
+    padding: 10px 12px;
+
+    border: 1px solid transparent;
+    border-radius: 9px;
+
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+.cancelButton {
+    border-color: var(--control-border);
+
+    background: var(--surface);
+    color: var(--foreground);
+}
+
+.cancelButton:hover {
+    background: var(--surface-light);
+}
+
+.submitButton {
+    background: var(--danger-action);
+    color: var(--on-action);
+}
+
+.submitButton:hover {
+    background: var(--danger-action-hover);
+}
+
+.success {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+
+    padding: 20px 6px 6px;
+
+    text-align: center;
+}
+
+.successIcon {
+    display: grid;
+    place-items: center;
+
+    width: 72px;
+    height: 72px;
+
+    border-radius: 50%;
+
+    background: var(--accent-soft);
+    color: var(--primary-dark);
+}
+
+.success h3 {
+    color: var(--foreground);
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.success p {
+    max-width: 310px;
+
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.finishButton {
+    width: 100%;
+    margin-top: 8px;
+
+    background: var(--action);
+    color: var(--on-action);
+}
+
+.finishButton:hover {
+    background: var(--action-hover);
+}
+
+.reportButton:focus-visible,
+.closeButton:focus-visible,
+.cancelButton:focus-visible,
+.submitButton:focus-visible,
+.finishButton:focus-visible,
+.reason:focus-within {
+    outline: 2px solid var(--focus-color);
+    outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+    .content {
+        padding: 20px;
+    }
+
+    .header h2 {
+        font-size: 18px;
+    }
+
+    .reason {
+        min-height: 44px;
+    }
+
+    .descriptionField textarea {
+        font-size: 16px;
+    }
+
+    .cancelButton,
+    .submitButton,
+    .finishButton {
+        min-height: 44px;
+    }
+}
+
+@media (max-width: 380px) {
+    .content {
+        padding: 16px;
+    }
+
+    .form {
+        gap: 12px;
+    }
+
+    .actions {
+        gap: 8px;
+    }
+
+    .submitButton,
+    .cancelButton {
+        font-size: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .reportButton,
+    .reason,
+    .cancelButton,
+    .submitButton,
+    .finishButton {
+        transition: none;
+    }
+}
