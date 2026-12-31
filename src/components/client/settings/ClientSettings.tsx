@@ -18,6 +18,7 @@ import { changeTheme, getTheme, subscribeTheme } from "@/lib/theme";
 
 import styles from "./ClientSettings.module.css";
 import DeleteAccount from "./DeleteAccount";
+import PrivacySettings from "@/components/privacy/PrivacySettings";
 
 type Feedback = {
   type: "success" | "error";
@@ -288,6 +289,8 @@ export default function ClientSettings() {
               </div>
             )}
           </section>
+
+          <PrivacySettings />
 
           <DeleteAccount />
         </div>

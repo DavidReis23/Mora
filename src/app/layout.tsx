@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 
 import ThemeSync from "@/components/layout/ThemeSync";
+import CookieBanner from "@/components/privacy/CookieBanner";
+
 import { themeScript } from "@/lib/theme";
 
 import "./globals.css";
@@ -40,7 +42,10 @@ export default function RootLayout({
 
       <body>
         <ThemeSync />
+
         {children}
+
+        <CookieBanner />
       </body>
     </html>
   );

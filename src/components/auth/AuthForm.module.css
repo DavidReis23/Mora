@@ -327,6 +327,103 @@
     outline-offset: 2px;
 }
 
+/* Termos de uso e privacidade */
+
+.termsField {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    margin: 5px 0;
+}
+
+.termsOption {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+
+    color: var(--text-body);
+
+    font-size: 12px;
+    line-height: 1.6;
+
+    cursor: pointer;
+}
+
+.termsOption input {
+    flex-shrink: 0;
+
+    width: 16px;
+    height: 16px;
+
+    margin-top: 2px;
+
+    accent-color: var(--primary-dark);
+
+    cursor: pointer;
+}
+
+.termsOption input:focus-visible {
+    outline: 2px solid var(--focus-color);
+    outline-offset: 3px;
+}
+
+.termsDescription {
+    padding-left: 25px;
+
+    color: var(--text-secondary);
+
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.termsDescription a {
+    color: var(--primary-dark);
+
+    font-weight: 600;
+
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.termsDescription a:hover {
+    color: var(--primary-color);
+}
+
+.termsError {
+    padding-left: 25px;
+
+    color: var(--danger);
+
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+    .termsField {
+        gap: 6px;
+    }
+
+    .termsOption,
+    .termsDescription {
+        font-size: 13px;
+    }
+
+    .termsOption input {
+        width: 18px;
+        height: 18px;
+    }
+
+    .termsDescription,
+    .termsError {
+        padding-left: 27px;
+    }
+
+    .termsError {
+        font-size: 12px;
+    }
+}
+
 @media (width > 600px) {
     .registerCard h2 {
         margin: 7px 0 5px;

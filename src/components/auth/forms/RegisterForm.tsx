@@ -51,6 +51,7 @@ export default function RegisterForm() {
       password: String(dados.get("password") ?? ""),
       confirmPassword: String(dados.get("confirmPassword") ?? ""),
       accountType: String(dados.get("accountType") ?? ""),
+      acceptedTerms: dados.get("acceptedTerms") === "true",
     };
 
     const novosErros = validateRegister(registerData);
@@ -255,6 +256,46 @@ export default function RegisterForm() {
             onChange={() => clearError("confirmPassword")}
           />
         </FormField>
+
+        <div className={styles.termsField}>
+          <label className={styles.termsOption}>
+            <input
+              id="acceptedTerms"
+              name="acceptedTerms"
+              type="checkbox"
+              value="true"
+              required
+              disabled={enviando}
+              aria-invalid={!!errors.acceptedTerms}
+              aria-describedby={
+                errors.acceptedTerms
+                  ? "terms-description terms-error"
+                  : "terms-description"
+              }
+              onChange={() => clearError("acceptedTerms")}
+            />
+
+            <span>Li e aceito os Termos de Uso.</span>
+          </label>
+
+          <p id="terms-description" className={styles.termsDescription}>
+            Consulte os{" "}
+            <Link href="/termos" target="_blank" rel="noopener noreferrer">
+              Termos de Uso
+            </Link>{" "}
+            e a{" "}
+            <Link href="/privacidade" target="_blank" rel="noopener noreferrer">
+              Política de Privacidade
+            </Link>
+            .
+          </p>
+
+          {errors.acceptedTerms && (
+            <p id="terms-error" className={styles.termsError} role="alert">
+              {errors.acceptedTerms}
+            </p>
+          )}
+        </div>
 
         <button type="submit" className={styles.submit} disabled={enviando}>
           {enviando ? "Criando conta..." : "Criar conta"}

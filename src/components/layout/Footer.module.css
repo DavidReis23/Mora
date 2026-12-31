@@ -1,14 +1,16 @@
 .footer {
     width: 100%;
 
-    background-color: var(--surface);
     border-top: 1px solid var(--border-color);
+
+    background: var(--surface);
 }
 
 .container {
     display: flex;
-    flex-direction: column;
-    gap: 6px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
 
     width: calc(100% - 2 * var(--page-spacing));
     max-width: var(--container-width);
@@ -17,18 +19,98 @@
     padding: 28px 0 32px;
 }
 
-.container p {
+.information {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.information p {
     color: var(--text-secondary);
+
     font-size: 12px;
     line-height: 1.6;
 }
 
+.legalLinks {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+}
+
+.legalLinks a,
+.legalLinks button {
+    padding: 0;
+
+    border: 0;
+
+    background: transparent;
+    color: var(--text-secondary);
+
+    font: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.6;
+
+    cursor: pointer;
+
+    transition: color 0.2s ease;
+}
+
+.legalLinks a:hover,
+.legalLinks button:hover {
+    color: var(--primary-dark);
+
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.legalLinks a:focus-visible,
+.legalLinks button:focus-visible {
+    outline: 2px solid var(--focus-color);
+    outline-offset: 4px;
+
+    border-radius: 2px;
+}
+
+@media (max-width: 900px) {
+    .container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+    }
+}
+
 @media (max-width: 640px) {
     .container {
+        align-items: center;
+        gap: 16px;
+
         padding: 26px 0;
+
+        text-align: center;
     }
 
-    .container p {
+    .information p {
         font-size: 11px;
+    }
+
+    .legalLinks {
+        justify-content: center;
+        gap: 10px 16px;
+    }
+
+    .legalLinks a,
+    .legalLinks button {
+        font-size: 11px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .legalLinks a,
+    .legalLinks button {
+        transition: none;
     }
 }
