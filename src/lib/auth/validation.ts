@@ -9,6 +9,7 @@ export type RegisterErrors = {
   password?: string;
   confirmPassword?: string;
   accountType?: string;
+  acceptedTerms?: string;
 };
 
 export type ResetPasswordErrors = {
@@ -27,6 +28,7 @@ export type RegisterData = {
   password: string;
   confirmPassword: string;
   accountType: string;
+  acceptedTerms: boolean;
 };
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -92,6 +94,11 @@ export function validateRegister(data: RegisterData): RegisterErrors {
 
   if (data.accountType !== "cliente" && data.accountType !== "proprietario") {
     errors.accountType = "Escolha o tipo de conta.";
+  }
+
+  if (!data.acceptedTerms) {
+    errors.acceptedTerms =
+      "Você precisa aceitar os Termos de Uso para continuar.";
   }
 
   return errors;
